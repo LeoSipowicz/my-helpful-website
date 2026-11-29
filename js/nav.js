@@ -89,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'lorem-ipsum': 'placeholder dummy text generator',
       'list-randomizer': 'random picker name shuffle draw',
       'json-formatter': 'beautify validate minify pretty print',
+      'csv-json-converter': 'csv json convert table spreadsheet comma delimited parse export',
       'base64-encoder': 'encode decode data uri file',
       'url-encoder': 'percent encode decode link',
       'html-entity-encoder': 'escape entities special characters',

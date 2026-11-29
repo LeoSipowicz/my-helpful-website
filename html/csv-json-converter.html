@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>CSV to JSON Converter - Free Online CSV &amp; JSON Tool</title>
+  <meta name="description" content="Convert CSV to JSON or JSON to CSV in your browser. Handles quoted fields, custom delimiters, and type detection. Free and private." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/csv-json-converter.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="CSV to JSON Converter - Free Online CSV &amp; JSON Tool" />
+  <meta property="og:description" content="Convert CSV to JSON or JSON to CSV in your browser. Handles quoted fields, custom delimiters, and type detection. Free and private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/csv-json-converter.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CSV to JSON Converter - Free Online CSV &amp; JSON Tool" />
+  <meta name="twitter:description" content="Convert CSV to JSON or JSON to CSV in your browser. Handles quoted fields, custom delimiters, and type detection. Free and private." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CSV & JSON Converter",
+      "item": "https://www.helpful-website.com/html/csv-json-converter.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV & JSON Converter",
+    "applicationCategory": "DeveloperApplication",
+    "description": "A browser-based tool to convert CSV to JSON and JSON to CSV, with delimiter detection, header handling, and type detection.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      border: 2px solid var(--onyx);
+      width: max-content;
+      max-width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .mode-switch button {
+      border: none;
+      border-right: 2px solid var(--onyx);
+      margin: 0;
+    }
+    .mode-switch button:last-child { border-right: none; }
+    .mode-switch button[aria-pressed="true"] {
+      background: var(--onyx);
+      color: var(--sand);
+    }
+    .conv-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+      align-items: flex-end;
+    }
+    .conv-options .form-group { flex: 1 1 190px; min-width: 0; }
+    .conv-options .checkbox-label { margin-bottom: 0.6rem; }
+    .conv-options select { margin-bottom: 0.6rem; }
+    .conv-note {
+      font-size: 0.85rem;
+      margin: -0.5rem 0 1rem 0;
+    }
+    .conv-status {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+      min-height: 1.2em;
+      margin-bottom: 0.5rem;
+    }
+    .conv-error {
+      border: 2px solid #c0392b;
+      color: #c0392b;
+      padding: 0.65rem 0.85rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      word-break: break-word;
+    }
+    .conv-feedback {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .conv-output {
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      white-space: pre;
+      overflow: auto;
+    }
+    @media (max-width: 480px) {
+      .mode-switch { width: 100%; }
+      .mode-switch button { flex: 1 1 auto; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+  <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+            <li><a href="image-converter.html">Image Converter</a></li>
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="color-palette.html">Color Palette</a></li>
+            <li><a href="color-replacer.html">Color Replacer</a></li>
+            <li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+            <li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+            <li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+            <li><a href="base64-encoder.html">Base64 Encoder</a></li>
+            <li><a href="url-encoder.html">URL Encoder</a></li>
+            <li><a href="html-entity-encoder.html">HTML Entities</a></li>
+            <li><a href="uuid-generator.html">UUID Generator</a></li>
+            <li><a href="color-converter.html">Color Converter</a></li>
+            <li><a href="markdown-editor.html">Markdown Editor</a></li>
+            <li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+            <li><a href="number-base-converter.html">Number Base Converter</a></li>
+            <li><a href="random-number-generator.html">Random Number Generator</a></li>
+            <li><a href="date-calculator.html">Date Calculator</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+            <li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">CSV &amp; JSON Converter</span></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2>CSV &amp; JSON Converter</h2>
+      <p>Convert a spreadsheet export to JSON, or turn a JSON array into a CSV file. Paste your data, adjust the options, and copy or download the result. Everything runs in your browser, so your data is never uploaded.</p>
+    </section>
+
+    <section>
+      <div class="mode-switch" role="group" aria-label="Conversion direction">
+        <button type="button" id="mode-csv-json" aria-pressed="true">CSV to JSON</button>
+        <button type="button" id="mode-json-csv" aria-pressed="false">JSON to CSV</button>
+      </div>
+
+      <div id="panel-csv-json">
+        <div class="form-group">
+          <label for="csv-input">CSV input</label>
+          <textarea id="csv-input" rows="9" spellcheck="false" placeholder="name,role,city&#10;Ada Lovelace,Engineer,London&#10;Grace Hopper,Admiral,New York"></textarea>
+        </div>
+
+        <div class="conv-options">
+          <div class="form-group">
+            <label for="csv-delimiter">Delimiter</label>
+            <select id="csv-delimiter">
+              <option value="auto">Auto-detect</option>
+              <option value="comma">Comma</option>
+              <option value="tab">Tab</option>
+              <option value="semicolon">Semicolon</option>
+              <option value="pipe">Pipe</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label"><input type="checkbox" id="csv-header" checked /> First row is a header</label>
+            <label class="checkbox-label"><input type="checkbox" id="csv-infer" checked /> Detect numbers and booleans</label>
+          </div>
+        </div>
+        <p class="conv-note">Quoted fields, escaped quotes, and line breaks inside cells are handled. Turn off header mode to get an array of arrays.</p>
+
+        <div class="conv-status" id="csv-status" aria-live="polite"></div>
+        <div class="conv-error" id="csv-error" role="alert" hidden></div>
+
+        <div class="form-group">
+          <label for="json-output">JSON output</label>
+          <textarea id="json-output" class="conv-output" rows="12" readonly spellcheck="false" placeholder="Converted JSON will appear here."></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="csv-copy" class="btn-primary">Copy JSON</button>
+          <button type="button" id="csv-download">Download .json</button>
+          <button type="button" id="csv-sample">Load sample</button>
+          <button type="button" id="csv-clear">Clear</button>
+          <span class="conv-feedback" id="csv-feedback" hidden>Copied!</span>
+        </div>
+      </div>
+
+      <div id="panel-json-csv" hidden>
+        <div class="form-group">
+          <label for="json-input">JSON input</label>
+          <textarea id="json-input" rows="9" spellcheck="false" placeholder='[{"name":"Ada Lovelace","role":"Engineer"},{"name":"Grace Hopper","role":"Admiral"}]'></textarea>
+        </div>
+
+        <div class="conv-options">
+          <div class="form-group">
+            <label class="checkbox-label"><input type="checkbox" id="json-header" checked /> Include a header row</label>
+          </div>
+        </div>
+        <p class="conv-note">Use an array of objects, an array of arrays, or a single object. Keys become columns, and nested values are written as compact JSON.</p>
+
+        <div class="conv-status" id="json-status" aria-live="polite"></div>
+        <div class="conv-error" id="json-error" role="alert" hidden></div>
+
+        <div class="form-group">
+          <label for="csv-output">CSV output</label>
+          <textarea id="csv-output" class="conv-output" rows="12" readonly spellcheck="false" placeholder="Converted CSV will appear here."></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="json-copy" class="btn-primary">Copy CSV</button>
+          <button type="button" id="json-download">Download .csv</button>
+          <button type="button" id="json-sample">Load sample</button>
+          <button type="button" id="json-clear">Clear</button>
+          <span class="conv-feedback" id="json-feedback" hidden>Copied!</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="json-formatter.html">JSON Formatter</a>
+          <span>Validate or pretty-print the JSON you just generated.</span>
+        </li>
+        <li>
+          <a href="text-diff.html">Text Diff</a>
+          <span>Compare two CSV exports to see what changed.</span>
+        </li>
+        <li>
+          <a href="base64-encoder.html">Base64 Encoder</a>
+          <span>Encode a JSON payload for an API or data URI.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/csv-json-converter.js"></script>
+</body>
+</html>
