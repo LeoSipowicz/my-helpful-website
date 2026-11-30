@@ -378,6 +378,20 @@ li { margin-bottom: 0.4rem; }
   padding: 0.15rem 0.3rem;
   border: 1px solid var(--onyx);
 }
+.palette-share {
+  display: block;
+  background: var(--onyx);
+  color: var(--sand);
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--onyx);
+}
+.palette-note {
+  border: 2px solid var(--onyx);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
 
 /* ── Size Info ── */
 #size-info p { font-size: 0.95rem; }

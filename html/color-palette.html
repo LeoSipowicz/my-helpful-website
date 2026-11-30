@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Color Palette Extractor - Extract Colors From Images</title>
-  <meta name="description" content="Extract the dominant colors from any image and get their hex codes. Free, browser-based color palette generator." />
+  <meta name="description" content="Extract the dominant colors from any image, including transparent PNGs, and get accurate hex codes with each color's share. Free and browser-based." />
   <link rel="canonical" href="https://www.helpful-website.com/html/color-palette.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Color Palette Extractor - Extract Colors From Images" />
-  <meta property="og:description" content="Extract the dominant colors from any image and get their hex codes. Free, browser-based color palette generator." />
+  <meta property="og:description" content="Extract the dominant colors from any image, including transparent PNGs, and get accurate hex codes with each color's share. Free and browser-based." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/color-palette.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Color Palette Extractor - Extract Colors From Images" />
-  <meta name="twitter:description" content="Extract the dominant colors from any image and get their hex codes. Free, browser-based color palette generator." />
+  <meta name="twitter:description" content="Extract the dominant colors from any image, including transparent PNGs, and get accurate hex codes with each color's share. Free and browser-based." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Color Palette Extractor",
     "applicationCategory": "MultimediaApplication",
-    "description": "A browser-based tool to extract dominant colors from images.",
+    "description": "A browser-based tool to extract dominant colors from images, with transparent areas ignored.",
     "operatingSystem": "All",
     "browserRequirements": "Requires browser with Canvas API support",
     "offers": {
@@ -158,7 +158,7 @@
     </nav>
     <section>
       <h2>Color Palette Extractor</h2>
-      <p>Upload an image and discover its dominant colors. Click any color to copy its hex code.</p>
+      <p>Upload an image to see its dominant colors and how much of the image each one covers. Click a color to copy its hex code. Transparent areas are ignored, so logos and transparent PNGs work too.</p>
     </section>
 
     <section id="upload">
@@ -168,6 +168,7 @@
 
     <section id="results-section" style="display:none;">
       <h3>Dominant Colors</h3>
+      <p id="palette-note" class="palette-note" style="display:none;"></p>
       <div id="palette" class="palette-grid"></div>
       <p id="copy-feedback" style="display:none;">Color copied to clipboard!</p>
     </section>
