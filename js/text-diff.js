@@ -2,7 +2,9 @@ const inputA = document.getElementById('input-a');
 const inputB = document.getElementById('input-b');
 const compareBtn = document.getElementById('compare-btn');
 const swapBtn = document.getElementById('swap-btn');
+const exampleBtn = document.getElementById('example-btn');
 const clearBtn = document.getElementById('clear-btn');
+const diffLegend = document.getElementById('diff-legend');
 const diffResult = document.getElementById('diff-result');
 const diffMeta = document.getElementById('diff-meta');
 const diffWarning = document.getElementById('diff-warning');
@@ -312,6 +314,7 @@ function hideResults() {
   diffResult.style.display = 'none';
   diffMeta.style.display = 'none';
   diffWarning.style.display = 'none';
+  if (diffLegend) diffLegend.style.display = 'none';
   diffResult.innerHTML = '';
   lastOps = null;
 }
@@ -333,6 +336,10 @@ function renderDiff() {
     diffWarning.style.display = '';
   } else {
     diffWarning.style.display = 'none';
+  }
+
+  if (diffLegend) {
+    diffLegend.style.display = (added === 0 && removed === 0) ? 'none' : '';
   }
 
   if (added === 0 && removed === 0) {
@@ -378,7 +385,16 @@ function compareTexts() {
   renderDiff();
 }
 
+const EXAMPLE_A = 'The new dashboard makes it easy to track your monthly spending.\nYou can sort expenses by category and export the results.\nReports are available for the current year.';
+const EXAMPLE_B = 'The new dashboard makes it easy to track your weekly spending.\nYou can filter expenses by category and export the results.\nReports are available for the current and previous year.';
+
 compareBtn.addEventListener('click', compareTexts);
+
+exampleBtn.addEventListener('click', () => {
+  inputA.value = EXAMPLE_A;
+  inputB.value = EXAMPLE_B;
+  compareTexts();
+});
 
 swapBtn.addEventListener('click', () => {
   const temp = inputA.value;

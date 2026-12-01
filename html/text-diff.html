@@ -7,14 +7,14 @@
   <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-  <title>Text Diff - Free Online Text Comparison Tool</title>
-  <meta name="description" content="Compare two texts and see the differences instantly. Unified or side-by-side views highlight changed words. Ignore case or whitespace. Free and private." />
+  <title>Text Diff - Compare Two Texts Online</title>
+  <meta name="description" content="Compare two texts online and see the differences instantly. Unified or side-by-side views highlight changed words. Ignore case or whitespace. Free and private." />
   <link rel="canonical" href="https://www.helpful-website.com/html/text-diff.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
-  <meta property="og:title" content="Text Diff - Free Online Text Comparison Tool" />
-  <meta property="og:description" content="Compare two texts with a unified or side-by-side view. Changed words are highlighted, and you can ignore case or whitespace. Free and private." />
+  <meta property="og:title" content="Text Diff - Compare Two Texts Online" />
+  <meta property="og:description" content="Compare two texts online with a unified or side-by-side view. Changed words are highlighted, and you can ignore case or whitespace. Free and private." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/text-diff.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Text Diff - Free Online Text Comparison Tool" />
-  <meta name="twitter:description" content="Compare two texts with a unified or side-by-side view. Changed words are highlighted, and you can ignore case or whitespace. Free and private." />
+  <meta name="twitter:title" content="Text Diff - Compare Two Texts Online" />
+  <meta name="twitter:description" content="Compare two texts online with a unified or side-by-side view. Changed words are highlighted, and you can ignore case or whitespace. Free and private." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +61,34 @@
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Is my text sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The comparison runs entirely in your browser, so the text stays on your device."
+      }
+    },{
+      "@type": "Question",
+      "name": "How much text can I compare at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool compares normal documents quickly. Very large inputs switch to a simpler comparison and show a warning, so compare a few thousand lines at a time for the most precise result."
+      }
+    },{
+      "@type": "Question",
+      "name": "Which view should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unified is easier to copy into an email. Side by side is easier when you need to read both versions at the same line."
+      }
+    }]
   }
   </script>
   <!-- Google tag (gtag.js) -->
@@ -169,6 +197,39 @@
       font-size: 0.9rem;
       margin-bottom: 1rem;
     }
+    .diff-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 1.1rem;
+      font-size: 0.82rem;
+      margin-bottom: 0.75rem;
+    }
+    .diff-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-chip {
+      display: inline-block;
+      min-width: 1.15rem;
+      height: 1.15rem;
+      line-height: 1.15rem;
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      border: 1px solid var(--onyx);
+    }
+    .legend-add { background: rgba(39,174,96,0.25); }
+    .legend-remove { background: rgba(192,57,43,0.25); }
+    .legend-same { background: rgba(21,21,21,0.06); }
+    .tool-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .tool-guide ol { margin-bottom: 1.25rem; }
+    .tool-faq { margin: 0; }
+    .tool-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .tool-faq dd { margin: 0.2rem 0 0 0; }
   </style>
 <script src="../js/nav.js" defer></script></head>
 <body>
@@ -281,15 +342,37 @@
       <div class="btn-group">
         <button id="compare-btn" class="btn-primary">Compare</button>
         <button id="swap-btn">Swap</button>
+        <button id="example-btn">Load example</button>
         <button id="clear-btn">Clear</button>
       </div>
 
       <div id="diff-warning" style="display:none;"></div>
       <div class="diff-meta" id="diff-meta" aria-live="polite" style="display:none;"></div>
+      <div class="diff-legend" id="diff-legend" style="display:none;">
+        <span><span class="legend-chip legend-add">+</span> Added in the revised text</span>
+        <span><span class="legend-chip legend-remove">&minus;</span> Removed from the original</span>
+        <span><span class="legend-chip legend-same"> </span> Unchanged</span>
+      </div>
       <div class="diff-result" id="diff-result" role="region" aria-label="Diff result" style="display:none;"></div>
     </section>
 
-
+    <section class="tool-guide">
+      <h2>How to compare two texts</h2>
+      <ol>
+        <li>Paste the original text and the revised text into the two boxes.</li>
+        <li>Choose <strong>Unified</strong> for one continuous view or <strong>Side by side</strong> to line up both versions.</li>
+        <li>Turn on <strong>Ignore case</strong> or <strong>Ignore whitespace</strong> when those differences should not count, then select Compare.</li>
+      </ol>
+      <h3>Common questions</h3>
+      <dl class="tool-faq">
+        <dt>Is my text sent anywhere?</dt>
+        <dd>No. The comparison runs entirely in your browser, so the text stays on your device.</dd>
+        <dt>How much text can I compare at once?</dt>
+        <dd>The tool compares normal documents quickly. Very large inputs switch to a simpler comparison and show a warning, so compare a few thousand lines at a time for the most precise result.</dd>
+        <dt>Which view should I use?</dt>
+        <dd>Unified is easier to copy into an email. Side by side is easier when you need to read both versions at the same line.</dd>
+      </dl>
+    </section>
 
     <section class="related-tools">
       <h2>Related tools</h2>
