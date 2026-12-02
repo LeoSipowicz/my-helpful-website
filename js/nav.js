@@ -95,6 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'html-entity-encoder': 'escape entities special characters',
       'uuid-generator': 'guid unique id bulk',
       'color-converter': 'hex rgb hsl colour',
+      'color-contrast-checker': 'contrast wcag accessibility readability text background ratio',
       'markdown-editor': 'markdown preview html',
       'timestamp-converter': 'unix epoch time date',
       'number-base-converter': 'binary octal decimal hex',

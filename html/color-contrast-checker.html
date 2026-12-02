@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Color Contrast Checker - WCAG AA &amp; AAA Test</title>
+  <meta name="description" content="Check the contrast ratio between text and background colors and see if they pass WCAG AA and AAA. Get an accessible color suggestion instantly." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/color-contrast-checker.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Color Contrast Checker - WCAG AA &amp; AAA Test" />
+  <meta property="og:description" content="Check the contrast ratio between text and background colors and see if they pass WCAG AA and AAA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/color-contrast-checker.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Color Contrast Checker - WCAG AA &amp; AAA Test" />
+  <meta name="twitter:description" content="Check the contrast ratio between text and background colors and see if they pass WCAG AA and AAA." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Color Contrast Checker",
+      "item": "https://www.helpful-website.com/html/color-contrast-checker.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Color Contrast Checker",
+    "applicationCategory": "DeveloperApplication",
+    "description": "A browser-based tool to check WCAG color contrast ratios and find accessible text colors.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .cc-colors {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.5rem;
+    }
+    .cc-color-row { display: flex; gap: 0.5rem; align-items: center; }
+    .cc-color-row input[type="color"] {
+      flex: none;
+      width: 3.25rem;
+      height: 3.25rem;
+      margin-bottom: 0;
+    }
+    .cc-color-row input[type="text"] {
+      margin-bottom: 0;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+    }
+    .cc-color-row input.invalid { border-color: #c0392b; }
+    .cc-swap { margin-bottom: 0.55rem; }
+    .cc-result {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      border: 3px solid var(--onyx);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .cc-ratio {
+      display: block;
+      font-family: Impact, sans-serif;
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+    .cc-ratio-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .cc-checks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.4rem;
+    }
+    .cc-checks li {
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.35rem 0.6rem;
+      border: 2px solid var(--onyx);
+      font-size: 0.8rem;
+    }
+    .cc-checks strong {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+    }
+    .cc-checks li.pass { background: rgba(109, 114, 195, 0.2); }
+    .cc-checks li.fail {
+      background: #a5281c;
+      border-color: #a5281c;
+      color: var(--sand);
+    }
+    .cc-preview {
+      border: 3px solid var(--onyx);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .cc-preview p { margin: 0; }
+    .cc-preview .cc-preview-normal { font-size: 1rem; margin-bottom: 0.75rem; }
+    .cc-preview .cc-preview-large { font-size: 1.5rem; }
+    .cc-suggestion {
+      border: 2px dashed var(--onyx);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cc-suggestion p { margin-bottom: 0.75rem; }
+    .cc-suggest-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .cc-suggest-swatch {
+      width: 2rem;
+      height: 2rem;
+      border: 2px solid var(--onyx);
+      flex: none;
+    }
+    .cc-suggest-hex { font-family: 'Courier New', monospace; font-weight: bold; }
+    .cc-suggest-row button { margin-left: auto; }
+    .cc-actions { display: flex; align-items: center; gap: 0.75rem; }
+    #cc-copy-feedback {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      color: var(--blue);
+      display: none;
+    }
+    .cc-legend { font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      .cc-colors { grid-template-columns: 1fr; align-items: stretch; }
+      .cc-swap { justify-self: start; margin-bottom: 0; }
+      .cc-result { grid-template-columns: 1fr; }
+      .cc-ratio { font-size: 2.75rem; }
+      .cc-suggest-row button { margin-left: 0; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+<li><a href="image-converter.html">Image Converter</a></li>
+<li><a href="image-compressor.html">Image Compressor</a></li>
+<li><a href="color-palette.html">Color Palette</a></li>
+<li><a href="color-replacer.html">Color Replacer</a></li>
+<li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+<li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+<li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+<li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+<li><a href="base64-encoder.html">Base64 Encoder</a></li>
+<li><a href="url-encoder.html">URL Encoder</a></li>
+<li><a href="html-entity-encoder.html">HTML Entities</a></li>
+<li><a href="uuid-generator.html">UUID Generator</a></li>
+<li><a href="color-converter.html">Color Converter</a></li>
+<li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+<li><a href="markdown-editor.html">Markdown Editor</a></li>
+<li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+<li><a href="random-number-generator.html">Random Number Generator</a></li>
+<li><a href="date-calculator.html">Date Calculator</a></li>
+<li><a href="age-calculator.html">Age Calculator</a></li>
+<li><a href="qr-code-generator.html">QR Code Generator</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+<li><a href="compound-interest.html">Compound Interest</a></li>
+<li><a href="loan-calculator.html">Loan Calculator</a></li>
+<li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+<li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">Color Contrast Checker</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Color Contrast Checker</h2>
+      <p>Check whether text is readable on a background. Pick two colors to see the WCAG contrast ratio and whether the pair passes AA or AAA. If it fails, the tool suggests a nearby text color that passes.</p>
+    </section>
+
+    <section>
+      <div class="cc-colors">
+        <div class="form-group">
+          <label for="cc-text-color">Text color</label>
+          <div class="cc-color-row">
+            <input type="color" id="cc-text-color" value="#151515" aria-label="Text color picker" />
+            <input type="text" id="cc-text-hex" value="#151515" spellcheck="false" autocomplete="off" aria-label="Text color hex value" />
+          </div>
+        </div>
+        <button type="button" id="cc-swap" class="cc-swap" aria-label="Swap text and background colors">Swap</button>
+        <div class="form-group">
+          <label for="cc-bg-color">Background color</label>
+          <div class="cc-color-row">
+            <input type="color" id="cc-bg-color" value="#E6E1C5" aria-label="Background color picker" />
+            <input type="text" id="cc-bg-hex" value="#E6E1C5" spellcheck="false" autocomplete="off" aria-label="Background color hex value" />
+          </div>
+        </div>
+      </div>
+
+      <div class="cc-result">
+        <div>
+          <span class="cc-ratio" id="cc-ratio">13.86:1</span>
+          <span class="cc-ratio-label">Contrast ratio</span>
+        </div>
+        <ul class="cc-checks">
+          <li id="cc-check-aa-normal"><span>AA normal</span><strong>Pass</strong></li>
+          <li id="cc-check-aa-large"><span>AA large</span><strong>Pass</strong></li>
+          <li id="cc-check-aaa-normal"><span>AAA normal</span><strong>Pass</strong></li>
+          <li id="cc-check-aaa-large"><span>AAA large</span><strong>Pass</strong></li>
+          <li id="cc-check-ui"><span>UI elements</span><strong>Pass</strong></li>
+        </ul>
+      </div>
+
+      <div class="cc-preview" id="cc-preview">
+        <p class="cc-preview-normal">Normal text at 16px: The quick brown fox jumps over the lazy dog.</p>
+        <p class="cc-preview-large">Large text at 24px: The quick brown fox jumps over the lazy dog.</p>
+      </div>
+
+      <div class="cc-suggestion" id="cc-suggestion" hidden>
+        <p id="cc-suggestion-text"></p>
+        <div class="cc-suggest-row">
+          <span class="cc-suggest-swatch" id="cc-suggest-swatch"></span>
+          <span class="cc-suggest-hex" id="cc-suggest-hex"></span>
+          <button type="button" id="cc-apply-suggestion">Use this text color</button>
+        </div>
+      </div>
+
+      <div class="cc-actions">
+        <button type="button" id="cc-copy">Copy result</button>
+        <span id="cc-copy-feedback">Copied!</span>
+      </div>
+
+      <p class="cc-legend">AA needs 4.5:1 for normal text and 3:1 for large text (24px, or 18.66px bold). AAA needs 7:1 and 4.5:1. Interface elements need 3:1.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="color-converter.html">Color Converter</a>
+          <span>Convert a hex color to RGB or HSL before you test it.</span>
+        </li>
+        <li>
+          <a href="color-palette.html">Color Palette Extractor</a>
+          <span>Pull colors from a screenshot, then test each pair.</span>
+        </li>
+        <li>
+          <a href="color-replacer.html">Color Replacer</a>
+          <span>Replace a low-contrast color in an image.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/color-contrast-checker.js"></script>
+</body>
+</html>
