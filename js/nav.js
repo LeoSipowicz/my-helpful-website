@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'image-compressor': 'compress reduce file size quality',
       'color-palette': 'extract colors colours palette hex from image',
       'color-replacer': 'replace recolor swap color in image',
-      'image-cropper': 'crop trim cut image',
+      'image-cropper': 'crop trim cut image jpeg png webp export',
       'text-case-converter': 'uppercase lowercase title sentence camel snake kebab',
       'word-counter': 'words characters reading time speaking time keyword density character limit twitter sms social media seo meta description',
       'text-diff': 'compare difference diff two texts',

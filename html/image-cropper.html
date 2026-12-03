@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Image Cropper - Crop Photos to Any Aspect Ratio</title>
-  <meta name="description" content="Crop images online for free. Choose an aspect ratio like 1:1 or 16:9, drag to select, and download instantly. Private and browser-based." />
+  <meta name="description" content="Crop images online for free. Choose an aspect ratio like 1:1 or 16:9, drag to select, and download as PNG, JPEG, or WebP. Private and browser-based." />
   <link rel="canonical" href="https://www.helpful-website.com/html/image-cropper.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Image Cropper - Crop Photos to Any Aspect Ratio" />
-  <meta property="og:description" content="Crop images online for free. Choose an aspect ratio, drag to select, and download the cropped result instantly. No uploads, 100% private." />
+  <meta property="og:description" content="Crop images online for free. Choose an aspect ratio, drag to select, then save as PNG, JPEG, or WebP. No uploads, 100% private." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/image-cropper.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Image Cropper - Crop Photos to Any Aspect Ratio" />
-  <meta name="twitter:description" content="Crop images online for free. Choose an aspect ratio, drag to select, and download the cropped result instantly. No uploads, 100% private." />
+  <meta name="twitter:description" content="Crop images online for free. Choose an aspect ratio, drag to select, then save as PNG, JPEG, or WebP. No uploads, 100% private." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Image Cropper",
     "applicationCategory": "MultimediaApplication",
-    "description": "A browser-based tool to crop images to a rectangular region or a fixed aspect ratio.",
+    "description": "A browser-based tool to crop images to a rectangular region or a fixed aspect ratio and export as PNG, JPEG, or WebP.",
     "operatingSystem": "All",
     "browserRequirements": "Requires browser with Canvas API support",
     "offers": {
@@ -117,6 +117,29 @@
       font-size: 0.9rem;
       margin-bottom: 1rem;
       font-family: 'Courier New', monospace;
+    }
+    .result-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .result-controls .form-group {
+      flex: 0 1 220px;
+      margin-bottom: 0;
+    }
+    .result-controls select,
+    .result-controls input[type="range"] {
+      margin-bottom: 0;
+    }
+    #quality-group label {
+      margin-bottom: 0.4rem;
+    }
+    #result-info {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
     }
   </style>
 <script src="../js/nav.js" defer></script></head>
@@ -204,7 +227,7 @@
     </nav>
     <section>
       <h2>Image Cropper</h2>
-      <p>Upload an image, choose an aspect ratio, and drag to select the area you want to keep. Drag inside the selection to move it. Presets like 1:1, 4:3, and 16:9 lock the shape, or leave it on Free for any rectangle. The crop is applied at full resolution, and all processing happens locally in your browser.</p>
+      <p>Upload an image, choose an aspect ratio, and drag to select the area you want to keep. Drag inside the selection to move it. Presets like 1:1, 4:3, and 16:9 lock the shape, or leave it on Free for any rectangle. The crop is applied at full resolution, and you can download it as PNG, JPEG, or WebP. All processing happens locally in your browser.</p>
     </section>
 
     <section id="upload">
@@ -235,13 +258,30 @@
         <button id="crop-btn" class="btn-primary" disabled>Crop Selection</button>
         <button id="select-all-btn" disabled>Select All</button>
         <button id="reset-btn">Reset Selection</button>
-        <button id="download-btn" disabled>Download Cropped Image</button>
       </div>
     </section>
 
     <section id="result-section">
       <h3>Cropped Result</h3>
       <canvas id="result-canvas"></canvas>
+      <div class="result-controls">
+        <div class="form-group">
+          <label for="format-select">Download format</label>
+          <select id="format-select">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+        <div class="form-group" id="quality-group" style="display:none;">
+          <label for="quality-range">Quality <span id="quality-value">90%</span></label>
+          <input type="range" id="quality-range" min="10" max="100" step="1" value="90" />
+        </div>
+      </div>
+      <div id="result-info"></div>
+      <div class="btn-group">
+        <button id="download-btn" class="btn-primary" disabled>Download</button>
+      </div>
     </section>
 
 
@@ -258,7 +298,7 @@
         </li>
         <li>
           <a href="image-converter.html">Image Converter</a>
-          <span>Save the crop in PNG, JPEG, or WebP.</span>
+          <span>Convert an image before you crop it.</span>
         </li>
       </ul>
       <p class="related-all"><a href="../index.html">Browse all tools</a></p>

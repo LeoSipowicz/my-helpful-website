@@ -10,6 +10,23 @@ const selectAllBtn = document.getElementById('select-all-btn');
 const aspectSelect = document.getElementById('aspect-select');
 const resultSection = document.getElementById('result-section');
 const resultCanvas = document.getElementById('result-canvas');
+const formatSelect = document.getElementById('format-select');
+const qualityGroup = document.getElementById('quality-group');
+const qualityRange = document.getElementById('quality-range');
+const qualityValue = document.getElementById('quality-value');
+const resultInfo = document.getElementById('result-info');
+
+const FORMATS = {
+  png: { mime: 'image/png', label: 'PNG', fillWhite: false },
+  jpeg: { mime: 'image/jpeg', label: 'JPEG', fillWhite: true },
+  webp: { mime: 'image/webp', label: 'WebP', fillWhite: false }
+};
+
+let outputBlob = null;
+let outputUrl = null;
+let outputExt = 'png';
+let outputToken = 0;
+let qualityTimer = null;
 
 const ASPECT_RATIOS = {
   free: null,
@@ -56,6 +73,8 @@ fileInput.addEventListener('change', e => {
     selectAllBtn.disabled = false;
     selection = null;
     cropInfo.textContent = '';
+    resultInfo.textContent = '';
+    releaseOutput();
 
     cropCanvas.width = img.naturalWidth;
     cropCanvas.height = img.naturalHeight;
@@ -147,9 +166,115 @@ function drawCanvas() {
 }
 
 function clearResult() {
-  if (resultSection.style.display !== 'none') {
+  if (resultSection.style.display === 'block') {
+    outputToken++;
     resultSection.style.display = 'none';
     downloadBtn.disabled = true;
+    resultInfo.textContent = '';
+    releaseOutput();
+  }
+}
+
+function currentFormat() {
+  return FORMATS[formatSelect.value] || FORMATS.png;
+}
+
+function isLossyFormat() {
+  return formatSelect.value === 'jpeg' || formatSelect.value === 'webp';
+}
+
+function syncFormatControls() {
+  qualityGroup.style.display = isLossyFormat() ? '' : 'none';
+}
+
+function updateQualityLabel() {
+  qualityValue.textContent = qualityRange.value + '%';
+}
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / 1048576).toFixed(2) + ' MB';
+}
+
+function extensionFromType(type) {
+  if (type === 'image/jpeg') return 'jpg';
+  if (type === 'image/webp') return 'webp';
+  return 'png';
+}
+
+function releaseOutput() {
+  if (outputUrl) {
+    URL.revokeObjectURL(outputUrl);
+    outputUrl = null;
+  }
+  outputBlob = null;
+}
+
+function dataUrlToBlob(dataUrl) {
+  const parts = dataUrl.split(',');
+  const mime = parts[0].match(/:(.*?);/)[1];
+  const binary = atob(parts[1]);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+function buildResult() {
+  if (!originalImage || !selection || selection.w < 1 || selection.h < 1) return;
+
+  const fmt = currentFormat();
+  const w = Math.round(selection.w);
+  const h = Math.round(selection.h);
+  const token = ++outputToken;
+
+  resultCanvas.width = w;
+  resultCanvas.height = h;
+  const rctx = resultCanvas.getContext('2d');
+  if (fmt.fillWhite) {
+    rctx.fillStyle = '#ffffff';
+    rctx.fillRect(0, 0, w, h);
+  }
+  rctx.drawImage(originalImage, selection.x, selection.y, selection.w, selection.h, 0, 0, w, h);
+
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = w;
+  exportCanvas.height = h;
+  const ectx = exportCanvas.getContext('2d');
+  if (fmt.fillWhite) {
+    ectx.fillStyle = '#ffffff';
+    ectx.fillRect(0, 0, w, h);
+  }
+  ectx.drawImage(originalImage, selection.x, selection.y, selection.w, selection.h, 0, 0, w, h);
+
+  const quality = isLossyFormat() ? parseInt(qualityRange.value, 10) / 100 : undefined;
+  resultInfo.textContent = `${w} \u00d7 ${h} px \u00b7 ${fmt.label} \u00b7 preparing`;
+  resultSection.style.display = 'block';
+  downloadBtn.disabled = true;
+
+  function finish(blob) {
+    if (token !== outputToken) return;
+    releaseOutput();
+    if (!blob) {
+      resultInfo.textContent = `${w} \u00d7 ${h} px \u00b7 ${fmt.label} \u00b7 download unavailable`;
+      return;
+    }
+    outputBlob = blob;
+    outputUrl = URL.createObjectURL(blob);
+    outputExt = extensionFromType(blob.type);
+    const actual = blob.type === 'image/jpeg' ? 'JPEG' : blob.type === 'image/webp' ? 'WebP' : 'PNG';
+    resultInfo.textContent = `${w} \u00d7 ${h} px \u00b7 ${actual} \u00b7 ${formatSize(blob.size)}`;
+    downloadBtn.disabled = false;
+  }
+
+  if (exportCanvas.toBlob) {
+    exportCanvas.toBlob(finish, fmt.mime, quality);
+  } else {
+    try {
+      finish(dataUrlToBlob(exportCanvas.toDataURL(fmt.mime, quality)));
+    } catch (err) {
+      finish(null);
+    }
   }
 }
 
@@ -284,30 +409,39 @@ resetBtn.addEventListener('click', () => {
   selection = null;
   resultSection.style.display = 'none';
   downloadBtn.disabled = true;
+  resultInfo.textContent = '';
+  releaseOutput();
+  outputToken++;
   drawCanvas();
   updateCropInfo();
 });
 
 cropBtn.addEventListener('click', () => {
   if (!selection || selection.w <= 0 || selection.h <= 0 || !originalImage) return;
-
-  resultCanvas.width = Math.round(selection.w);
-  resultCanvas.height = Math.round(selection.h);
-  const rctx = resultCanvas.getContext('2d');
-  rctx.drawImage(
-    originalImage,
-    selection.x, selection.y, selection.w, selection.h,
-    0, 0, resultCanvas.width, resultCanvas.height
-  );
-
-  resultSection.style.display = 'block';
-  downloadBtn.disabled = false;
+  buildResult();
   resultSection.scrollIntoView({ behavior: 'smooth' });
 });
 
 downloadBtn.addEventListener('click', () => {
+  if (!outputUrl) return;
   const a = document.createElement('a');
-  a.download = `cropped-${resultCanvas.width}x${resultCanvas.height}.png`;
-  a.href = resultCanvas.toDataURL('image/png');
+  a.download = `cropped-${resultCanvas.width}x${resultCanvas.height}.${outputExt}`;
+  a.href = outputUrl;
   a.click();
 });
+
+formatSelect.addEventListener('change', () => {
+  syncFormatControls();
+  if (resultSection.style.display === 'block') buildResult();
+});
+
+qualityRange.addEventListener('input', () => {
+  updateQualityLabel();
+  if (resultSection.style.display === 'block') {
+    clearTimeout(qualityTimer);
+    qualityTimer = setTimeout(buildResult, 150);
+  }
+});
+
+updateQualityLabel();
+syncFormatControls();
