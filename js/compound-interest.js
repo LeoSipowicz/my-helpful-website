@@ -61,7 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows = [];
 
     for (let m = 1; m <= totalMonths; m++) {
-      const isContribMonth = (m - 1) % contribMonths === 0;
+      const isContribMonth = atStart
+        ? (m - 1) % contribMonths === 0
+        : m % contribMonths === 0;
       if (atStart && isContribMonth) {
         balance += contrib;
         totalContributions += contrib;

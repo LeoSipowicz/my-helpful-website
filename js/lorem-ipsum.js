@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const WORD_COUNT = WORDS.length;
   const START = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+  const START_WORDS = START.replace(/[.,]/g, '').split(/\s+/);
 
   const countInput = document.getElementById('count');
   const countVal = document.getElementById('count-val');
@@ -82,12 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (unit === 'words') {
       const words = [];
       for (let i = 0; i < count; i++) {
-        let word = pickWord();
-        if (i === 0 && startLorem) {
-          words.push('Lorem');
-        } else if (i === 0) {
-          words.push(capitalize(word));
+        if (startLorem && i < START_WORDS.length) {
+          words.push(START_WORDS[i]);
         } else {
+          let word = pickWord();
+          if (i === 0) word = capitalize(word);
           words.push(word);
         }
       }
@@ -97,7 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (unit === 'sentences') {
       const sents = [];
       for (let i = 0; i < count; i++) {
-        sents.push(makeSentence(5, 15));
+        if (i === 0 && startLorem) {
+          sents.push(START);
+        } else {
+          sents.push(makeSentence(5, 15));
+        }
       }
       result = sents.join(' ');
     } else {

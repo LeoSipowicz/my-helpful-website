@@ -56,10 +56,17 @@
       return;
     }
 
+    const intMin = Math.ceil(min);
+    const intMax = Math.floor(max);
+    if (isInteger && intMin > intMax) {
+      resultsContainer.textContent = 'No integers exist between Min and Max';
+      return;
+    }
+
     if (isInteger && isUnique) {
-      const range = max - min + 1;
+      const range = intMax - intMin + 1;
       if (count > range) {
-        resultsContainer.textContent = 'Cannot generate ' + count + ' unique integers in range [' + min + ', ' + max + ']';
+        resultsContainer.textContent = 'Cannot generate ' + count + ' unique integers in range [' + intMin + ', ' + intMax + ']';
         return;
       }
     }
@@ -72,7 +79,7 @@
       let attempts = 0;
       do {
         if (isInteger) {
-          value = generateInteger(Math.ceil(min), Math.floor(max));
+          value = generateInteger(intMin, intMax);
         } else {
           value = generateDecimal(min, max);
         }
