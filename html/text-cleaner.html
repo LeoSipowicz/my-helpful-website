@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Text Cleaner - Remove Duplicate Lines &amp; Sort Lines</title>
+  <meta name="description" content="Clean up text in your browser: remove duplicate or blank lines, trim spaces, sort lines, reverse, and number lines. Free and private." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/text-cleaner.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Text Cleaner - Remove Duplicate Lines &amp; Sort Lines" />
+  <meta property="og:description" content="Remove duplicate or blank lines, trim spaces, sort lines, reverse, and number lines. Free and private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/text-cleaner.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Text Cleaner - Remove Duplicate Lines &amp; Sort Lines" />
+  <meta name="twitter:description" content="Remove duplicate or blank lines, trim spaces, sort lines, reverse, and number lines. Free and private." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Text Cleaner",
+      "item": "https://www.helpful-website.com/html/text-cleaner.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Text Cleaner",
+    "applicationCategory": "UtilityApplication",
+    "description": "A browser-based tool to clean text by removing duplicate and blank lines, trimming spaces, sorting, reversing, and numbering lines.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .clean-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0 1.25rem;
+      align-items: start;
+      margin-bottom: 0.5rem;
+    }
+    .clean-options .checkbox-label { margin-bottom: 0.35rem; }
+    .clean-sort { margin-bottom: 1rem; }
+    .clean-sort select { margin-bottom: 0; }
+    .clean-stats {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      min-height: 1.2em;
+      margin-bottom: 0.75rem;
+    }
+    #input-text { min-height: 10rem; resize: vertical; }
+    #output-text { min-height: 12rem; resize: vertical; background: rgba(21,21,21,0.05); }
+    #copy-feedback {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: 0.75rem;
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+            <li><a href="image-converter.html">Image Converter</a></li>
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="color-palette.html">Color Palette</a></li>
+            <li><a href="color-replacer.html">Color Replacer</a></li>
+            <li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+            <li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+            <li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+            <li><a href="base64-encoder.html">Base64 Encoder</a></li>
+            <li><a href="url-encoder.html">URL Encoder</a></li>
+            <li><a href="html-entity-encoder.html">HTML Entities</a></li>
+            <li><a href="uuid-generator.html">UUID Generator</a></li>
+            <li><a href="color-converter.html">Color Converter</a></li>
+            <li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+            <li><a href="markdown-editor.html">Markdown Editor</a></li>
+            <li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+            <li><a href="number-base-converter.html">Number Base Converter</a></li>
+            <li><a href="random-number-generator.html">Random Number Generator</a></li>
+            <li><a href="date-calculator.html">Date Calculator</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+            <li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Text Tools</span></li>
+        <li><span aria-current="page">Text Cleaner</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Text Cleaner</h2>
+      <p>Paste your text below and choose what to clean. Remove duplicate or blank lines, trim spaces, sort, reverse, or number lines, then copy or download the result. Everything runs in your browser and nothing is uploaded.</p>
+    </section>
+
+    <section>
+      <div class="form-group">
+        <label for="input-text">Your Text</label>
+        <textarea id="input-text" rows="10" placeholder="Paste the text or list you want to clean."></textarea>
+      </div>
+
+      <h3>Cleanup options</h3>
+      <p class="format-note">Changes apply live in the order listed below.</p>
+      <div class="clean-options">
+        <label class="checkbox-label"><input type="checkbox" id="opt-trim" /> Trim whitespace from each line</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-spaces" /> Collapse extra spaces</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-blank" /> Remove blank lines</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-dup" /> Remove duplicate lines</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-dup-case" /> Ignore case for duplicates</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-reverse" /> Reverse line order</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-number" /> Number lines</label>
+        <label class="checkbox-label"><input type="checkbox" id="opt-join" /> Join all lines into one</label>
+      </div>
+      <div class="clean-sort">
+        <label for="sort-lines">Sort lines</label>
+        <select id="sort-lines">
+          <option value="none">Keep original order</option>
+          <option value="az">Sort A to Z</option>
+          <option value="za">Sort Z to A</option>
+          <option value="short">Sort by length, short first</option>
+          <option value="long">Sort by length, long first</option>
+        </select>
+      </div>
+
+      <h3>Cleaned Text</h3>
+      <div class="clean-stats" id="clean-stats" aria-live="polite"></div>
+      <div class="form-group">
+        <label for="output-text">Result</label>
+        <textarea id="output-text" rows="12" readonly placeholder="The cleaned text appears here."></textarea>
+      </div>
+
+      <div class="btn-group">
+        <button id="copy-btn" class="btn-primary">Copy Output</button>
+        <span id="copy-feedback" style="display:none;">Copied!</span>
+        <button id="download-btn">Download .txt</button>
+        <button id="clear-btn">Clear</button>
+        <button id="example-btn">Load Example</button>
+      </div>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="text-diff.html">Text Diff</a>
+          <span>Compare the cleaned text against the original.</span>
+        </li>
+        <li>
+          <a href="word-counter.html">Word Counter</a>
+          <span>Check the word and character counts after cleaning.</span>
+        </li>
+        <li>
+          <a href="text-case-converter.html">Text Case Converter</a>
+          <span>Fix capitalization on the cleaned text.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/text-cleaner.js"></script>
+</body>
+</html>

@@ -84,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'image-cropper': 'crop trim cut image jpeg png webp export',
       'text-case-converter': 'uppercase lowercase title sentence camel snake kebab',
       'word-counter': 'words characters reading time speaking time keyword density character limit twitter sms social media seo meta description',
+      'text-cleaner': 'clean text remove duplicate blank lines sort trim whitespace reverse number lines deduplicate list',
       'text-diff': 'compare difference diff two texts',
       'regex-tester': 'regex regular expression pattern match replace capture group',
       'lorem-ipsum': 'placeholder dummy text generator',
