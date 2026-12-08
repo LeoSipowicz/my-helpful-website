@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'text-diff': 'compare difference diff two texts',
       'regex-tester': 'regex regular expression pattern match replace capture group',
       'lorem-ipsum': 'placeholder dummy text generator',
-      'list-randomizer': 'random picker name shuffle draw',
+      'list-randomizer': 'random picker name shuffle draw raffle winner giveaway without repeats',
       'json-formatter': 'beautify validate minify pretty print',
       'csv-json-converter': 'csv json convert table spreadsheet comma delimited parse export',
       'base64-encoder': 'encode decode data uri file',

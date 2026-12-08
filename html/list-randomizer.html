@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Random Picker &amp; List Randomizer - Free Online Tool</title>
-  <meta name="description" content="Pick a random item from a list, shuffle a list, or draw multiple random items instantly. Free online random picker tool. No data sent to any server." />
+  <meta name="description" content="Pick a random item from a list, shuffle a list, or draw multiple winners without repeats. Free online random picker tool. No data sent to any server." />
   <link rel="canonical" href="https://www.helpful-website.com/html/list-randomizer.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Random Picker &amp; List Randomizer - Free Online Tool" />
-  <meta property="og:description" content="Pick a random item from a list, shuffle a list, or draw multiple random items instantly. Free online random picker tool." />
+  <meta property="og:description" content="Pick a random item from a list, shuffle a list, or draw multiple winners without repeats. Free online random picker tool." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/list-randomizer.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Random Picker &amp; List Randomizer - Free Online Tool" />
-  <meta name="twitter:description" content="Pick a random item from a list, shuffle a list, or draw multiple random items instantly. Free online random picker tool." />
+  <meta name="twitter:description" content="Pick a random item from a list, shuffle a list, or draw multiple winners without repeats. Free online random picker tool." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -146,6 +146,41 @@
       letter-spacing: 0.05em;
       margin-left: 0.75rem;
     }
+    .history-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+    .draw-history {
+      list-style: none;
+      counter-reset: pick;
+      margin: 0 0 1rem 0;
+      padding: 0;
+    }
+    .draw-history li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin: 0 0 0.35rem 0;
+      padding: 0.45rem 0.75rem;
+      border: 2px solid var(--onyx);
+      counter-increment: pick;
+      word-break: break-word;
+    }
+    .draw-history li::before {
+      content: counter(pick);
+      flex: none;
+      min-width: 1.5rem;
+      padding: 0 0.3rem;
+      text-align: center;
+      background: var(--onyx);
+      color: var(--sand);
+      font-family: Impact, sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
   </style>
 <script src="../js/nav.js" defer></script></head>
 <body>
@@ -233,7 +268,7 @@
     </nav>
     <section>
       <h2>Random Picker &amp; List Randomizer</h2>
-      <p>Enter a list of items below (one per line), then pick a random item, shuffle the list, or draw multiple random entries. All processing happens in your browser - nothing is sent to any server.</p>
+      <p>Enter a list of items below (one per line), then pick a random item, shuffle the list, or draw multiple random entries. Turn on Remove picked items to draw winners one at a time without repeats. All processing happens in your browser - nothing is sent to any server.</p>
     </section>
 
     <section>
@@ -247,6 +282,12 @@
         <div class="form-group">
           <label for="pick-count-input">Pick count</label>
           <input type="number" id="pick-count-input" min="1" max="100" value="1" />
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label" for="remove-picked">
+            <input type="checkbox" id="remove-picked" />
+            Remove picked items from the list
+          </label>
         </div>
       </div>
 
@@ -268,6 +309,12 @@
       <div class="btn-group">
         <button id="copy-btn">Copy Results</button>
         <span id="copy-feedback" style="display:none;">Copied!</span>
+      </div>
+
+      <div class="form-group" id="history-group" style="display:none;">
+        <p class="history-label">Draw history</p>
+        <ol id="draw-history" class="draw-history"></ol>
+        <button type="button" id="clear-history-btn">Clear History</button>
       </div>
     </section>
 
