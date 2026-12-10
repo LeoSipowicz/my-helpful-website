@@ -106,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'qr-code-generator': 'qr code link url barcode',
       'unit-converter': 'units length weight temperature metric imperial kg lbs celsius fahrenheit cm inches km miles liters gallons',
       'percentage-calculator': 'percent discount tip change increase decrease',
+      'tip-calculator': 'tip bill split restaurant gratuity waiter share per person',
       'timer': 'stopwatch countdown alarm minutes seconds',
       'compound-interest': 'savings investment interest growth',
       'loan-calculator': 'mortgage loan payment amortization interest car auto home',

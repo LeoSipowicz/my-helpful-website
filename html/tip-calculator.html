@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Tip Calculator - Free Online Bill Splitter</title>
+  <meta name="description" content="Calculate the tip and split any bill between friends. Preset tip percentages, a custom tip, and per-person totals update instantly. Free and private." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/tip-calculator.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Tip Calculator - Free Online Bill Splitter" />
+  <meta property="og:description" content="Calculate the tip and split any bill between friends. Preset tip percentages, a custom tip, and per-person totals update instantly. Free and private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/tip-calculator.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tip Calculator - Free Online Bill Splitter" />
+  <meta name="twitter:description" content="Calculate the tip and split any bill between friends. Preset tip percentages, a custom tip, and per-person totals update instantly. Free and private." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tip Calculator",
+      "item": "https://www.helpful-website.com/html/tip-calculator.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tip Calculator",
+    "applicationCategory": "UtilityApplication",
+    "description": "A browser-based tip calculator and bill splitter that shows the tip, total, and per-person amount as you type.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .mode-selector {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .mode-btn.active {
+      background: var(--onyx);
+      color: var(--sand);
+    }
+    .mode-btn:hover,
+    .mode-btn:focus-visible {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--sand);
+    }
+    .tip-presets {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: -0.5rem 0 1rem 0;
+    }
+    .preset-btn {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .preset-btn.active {
+      background: var(--onyx);
+      color: var(--sand);
+    }
+    #error-msg {
+      display: none;
+      border: 2px solid #c0392b;
+      color: #c0392b;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+    #result-block {
+      display: none;
+      margin-top: 0.5rem;
+    }
+    .result-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      border: 3px solid var(--onyx);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .result-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .result-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .result-value {
+      font-family: 'Courier New', monospace;
+      font-size: 1.35rem;
+      font-weight: bold;
+      word-break: break-word;
+    }
+    #result-sentence {
+      font-size: 0.95rem;
+    }
+    #copy-feedback {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: 0.75rem;
+    }
+    @media (max-width: 400px) {
+      .result-value { font-size: 1.05rem; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+<li><a href="image-converter.html">Image Converter</a></li>
+<li><a href="image-compressor.html">Image Compressor</a></li>
+<li><a href="color-palette.html">Color Palette</a></li>
+<li><a href="color-replacer.html">Color Replacer</a></li>
+<li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+<li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+<li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+<li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+<li><a href="base64-encoder.html">Base64 Encoder</a></li>
+<li><a href="url-encoder.html">URL Encoder</a></li>
+<li><a href="html-entity-encoder.html">HTML Entities</a></li>
+<li><a href="uuid-generator.html">UUID Generator</a></li>
+<li><a href="color-converter.html">Color Converter</a></li>
+<li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+<li><a href="markdown-editor.html">Markdown Editor</a></li>
+<li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+<li><a href="random-number-generator.html">Random Number Generator</a></li>
+<li><a href="date-calculator.html">Date Calculator</a></li>
+<li><a href="age-calculator.html">Age Calculator</a></li>
+<li><a href="qr-code-generator.html">QR Code Generator</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+<li><a href="compound-interest.html">Compound Interest</a></li>
+<li><a href="loan-calculator.html">Loan Calculator</a></li>
+<li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+<li><a href="tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+<li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">Tip Calculator</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Tip Calculator</h2>
+      <p>Work out the tip, the total, and how much each person pays when splitting a bill. Enter a percentage or a flat tip amount, choose how many people are paying, and round the total up if you want. Results update as you type, and everything is calculated in your browser - nothing is sent to any server.</p>
+    </section>
+
+    <section>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="bill-amount">Bill amount</label>
+          <input type="text" id="bill-amount" value="100" inputmode="decimal" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD ($)</option>
+            <option value="AUD">AUD ($)</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="BRL">BRL (R$)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mode-selector" role="group" aria-label="Tip type">
+        <button type="button" class="mode-btn active" data-mode="percent">Tip percent</button>
+        <button type="button" class="mode-btn" data-mode="amount">Tip amount</button>
+      </div>
+
+      <div class="form-row" id="percent-row">
+        <div class="form-group">
+          <label for="tip-percent">Tip percent (%)</label>
+          <input type="text" id="tip-percent" value="18" inputmode="decimal" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+      <div class="tip-presets" id="tip-presets" role="group" aria-label="Tip presets">
+        <button type="button" class="preset-btn" data-preset="10">10%</button>
+        <button type="button" class="preset-btn" data-preset="15">15%</button>
+        <button type="button" class="preset-btn" data-preset="18">18%</button>
+        <button type="button" class="preset-btn" data-preset="20">20%</button>
+        <button type="button" class="preset-btn" data-preset="25">25%</button>
+      </div>
+
+      <div class="form-row" id="amount-row" style="display:none;">
+        <div class="form-group">
+          <label for="tip-amount">Tip amount</label>
+          <input type="text" id="tip-amount" value="" inputmode="decimal" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="split-count">Split between (people)</label>
+          <input type="text" id="split-count" value="1" inputmode="numeric" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="round-up" />
+        Round the total up to the nearest whole unit
+      </label>
+
+      <p id="error-msg" role="alert"></p>
+
+      <div class="btn-group">
+        <button type="button" id="copy-btn">Copy Summary</button>
+        <span id="copy-feedback" style="display:none;">Copied!</span>
+      </div>
+
+      <div id="result-block">
+        <div class="result-summary">
+          <div class="result-item">
+            <span class="result-label">Tip</span>
+            <span class="result-value" id="tip-value">$0.00</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Total</span>
+            <span class="result-value" id="total-value">$0.00</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Per person</span>
+            <span class="result-value" id="per-person-value">$0.00</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">Tip per person</span>
+            <span class="result-value" id="per-person-tip">$0.00</span>
+          </div>
+        </div>
+        <p id="result-sentence"></p>
+      </div>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+          <span>Work out any other percent, discount, or change.</span>
+        </li>
+        <li>
+          <a href="list-randomizer.html">List Randomizer</a>
+          <span>Pick who pays when the group cannot decide.</span>
+        </li>
+        <li>
+          <a href="loan-calculator.html">Loan Calculator</a>
+          <span>Plan bigger payments with a full amortization schedule.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/tip-calculator.js"></script>
+</body>
+</html>
