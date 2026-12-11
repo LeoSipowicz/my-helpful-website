@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Image Resizer - Free Online Image Resizing Tool</title>
-  <meta name="description" content="Resize your images online for free. Upload an image, set custom dimensions, and download the resized version. No server uploads, 100% private." />
+  <meta name="description" content="Resize images online for free. Set an exact width and height or a percentage, then download as PNG, JPEG, or WebP. Everything runs privately in your browser." />
   <link rel="canonical" href="https://www.helpful-website.com/html/image-resizer.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Image Resizer - Free Online Image Resizing Tool" />
-  <meta property="og:description" content="Resize your images online for free. Upload an image, set custom dimensions, and download the resized version. No server uploads, 100% private." />
+  <meta property="og:description" content="Resize images online for free. Set an exact width and height or a percentage, then download as PNG, JPEG, or WebP. Everything runs privately in your browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/image-resizer.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Image Resizer - Free Online Image Resizing Tool" />
-  <meta name="twitter:description" content="Resize your images online for free. Upload an image, set custom dimensions, and download the resized version. No server uploads, 100% private." />
+  <meta name="twitter:description" content="Resize images online for free. Set an exact width and height or a percentage, then download as PNG, JPEG, or WebP. Everything runs privately in your browser." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Image Resizer",
     "applicationCategory": "MultimediaApplication",
-    "description": "A browser-based tool to resize images online.",
+    "description": "A browser-based tool to resize images to exact dimensions or a percentage and export as PNG, JPEG, or WebP.",
     "operatingSystem": "All",
     "browserRequirements": "Requires browser with Canvas API support",
     "offers": {
@@ -64,6 +64,75 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Does resizing reduce image quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Making an image smaller discards pixels, so fine detail is lost, but the downloaded file is sharp at the new size. Making it larger does not add detail, so it may look soft. Start from the largest original you have."
+      }
+    },{
+      "@type": "Question",
+      "name": "Which download format should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG keeps transparency and is lossless, so it suits logos and screenshots. JPEG produces smaller files for photos. WebP is often the smallest and supports transparency, but some older software may not open it."
+      }
+    },{
+      "@type": "Question",
+      "name": "What size should I use for social media?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An Instagram post is 1080 x 1080, a story or Reel is 1080 x 1920, a YouTube thumbnail is 1280 x 720, and an X post image is 1600 x 900. Enter those numbers directly or use a scale button from a larger source."
+      }
+    },{
+      "@type": "Question",
+      "name": "Are my images uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Resizing runs in your browser with the Canvas API, so the image stays on your device."
+      }
+    }]
+  }
+  </script>
+  <style>
+    .file-info {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+    .scale-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .scale-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+    }
+    .scale-btn { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+    #result-info {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    #canvas { cursor: default; }
+    .resize-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .resize-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .resize-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .resize-guide ol { margin: 0 0 0 1.25rem; }
+    .resize-guide dt { font-weight: bold; margin-top: 0.75rem; }
+    .resize-guide dd { margin: 0 0 0.25rem 0; }
+  </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
   <script>
@@ -161,38 +230,85 @@
     </nav>
     <section>
       <h2>Image Resizer</h2>
-      <p>Upload an image, set your desired dimensions, and download the resized version. All processing happens in your browser - nothing is uploaded to any server.</p>
+      <p>Resize an image to an exact width and height or a percentage, then download it as PNG, JPEG, or WebP. Everything runs in your browser, so your images never leave your device.</p>
     </section>
 
     <section id="upload">
       <h3>Upload Image</h3>
       <input type="file" id="file-input" accept="image/*" />
+      <p id="original-info" class="file-info"></p>
     </section>
 
     <section id="controls-section" style="display:none;">
       <div class="form-row">
         <div class="form-group">
           <label for="width-input">Width (px)</label>
-          <input type="number" id="width-input" min="1" />
+          <input type="number" id="width-input" min="1" max="16384" step="1" />
         </div>
         <div class="form-group">
           <label for="height-input">Height (px)</label>
-          <input type="number" id="height-input" min="1" />
+          <input type="number" id="height-input" min="1" max="16384" step="1" />
         </div>
+      </div>
+      <div class="scale-row">
+        <span class="scale-label">Scale</span>
+        <button type="button" class="scale-btn" data-scale="25">25%</button>
+        <button type="button" class="scale-btn" data-scale="50">50%</button>
+        <button type="button" class="scale-btn" data-scale="75">75%</button>
+        <button type="button" class="scale-btn" data-scale="100">100%</button>
+        <button type="button" class="scale-btn" data-scale="150">150%</button>
+        <button type="button" class="scale-btn" data-scale="200">200%</button>
       </div>
       <label class="checkbox-label">
         <input type="checkbox" id="lock-aspect" checked />
         Lock aspect ratio
       </label>
 
+      <div class="form-row">
+        <div class="form-group">
+          <label for="format-select">Download format</label>
+          <select id="format-select">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+        <div class="form-group" id="quality-group" style="display:none;">
+          <label for="quality-range">Quality <span id="quality-value">90%</span></label>
+          <input type="range" id="quality-range" min="10" max="100" step="1" value="90" />
+        </div>
+      </div>
+      <p class="format-note" id="format-note" style="display:none;">Transparent areas become white in JPEG files.</p>
+
       <div id="preview-section">
         <h3>Preview</h3>
         <canvas id="canvas"></canvas>
       </div>
-
+      <p id="result-info"></p>
       <div class="btn-group">
-        <button id="download-btn" class="btn-primary">Download Resized Image</button>
+        <button id="download-btn" class="btn-primary" disabled>Download</button>
+        <button id="start-over-btn">Start over</button>
       </div>
+    </section>
+
+    <section class="resize-guide">
+      <h2>How to resize an image</h2>
+      <ol>
+        <li>Upload a PNG, JPEG, or WebP image.</li>
+        <li>Enter a pixel width and height, or use a scale button. With Lock aspect ratio on, changing one side updates the other so the image does not stretch.</li>
+        <li>Choose a format and quality, check the preview and file size, then download.</li>
+      </ol>
+      <h3>Resizing questions</h3>
+      <dl>
+        <dt>Does resizing reduce image quality?</dt>
+        <dd>Making an image smaller discards pixels, so fine detail is lost, but the downloaded file is sharp at the new size. Making it larger does not add detail, so it may look soft. Start from the largest original you have.</dd>
+        <dt>Which download format should I choose?</dt>
+        <dd>PNG keeps transparency and is lossless, so it suits logos and screenshots. JPEG produces smaller files for photos. WebP is often the smallest and supports transparency, but some older software may not open it.</dd>
+        <dt>What size should I use for social media?</dt>
+        <dd>An Instagram post is 1080 x 1080, a story or Reel is 1080 x 1920, a YouTube thumbnail is 1280 x 720, and an X post image is 1600 x 900. Enter those numbers directly or use a scale button from a larger source.</dd>
+        <dt>Are my images uploaded to a server?</dt>
+        <dd>No. Resizing runs in your browser with the Canvas API, so the image stays on your device.</dd>
+      </dl>
     </section>
 
 
