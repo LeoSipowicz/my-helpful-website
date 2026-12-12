@@ -35,19 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let timer = null;
 
   function parseMoney(value) {
-    if (typeof value !== 'string') return NaN;
-    const cleaned = value.replace(/[$,%\s]/g, '');
-    if (cleaned === '') return NaN;
-    const n = Number(cleaned);
-    return Number.isFinite(n) ? n : NaN;
+    return parseNumericInput(value);
   }
 
   function parseInteger(value) {
-    if (typeof value !== 'string') return NaN;
-    const cleaned = value.replace(/[,%\s]/g, '');
-    if (cleaned === '') return NaN;
-    const n = Number(cleaned);
-    return Number.isFinite(n) ? n : NaN;
+    return parseNumericInput(value);
   }
 
   function amortize(principal, annualRatePct, termMonths, extra) {

@@ -190,7 +190,7 @@
       renderList(null);
       return;
     }
-    const val = parseFloat(raw);
+    const val = parseNumericInput(raw);
     if (isNaN(val)) {
       toValueInput.value = 'Invalid';
       renderList(null);
@@ -214,7 +214,7 @@
       renderList(null);
       return;
     }
-    const val = parseFloat(raw);
+    const val = parseNumericInput(raw);
     if (isNaN(val)) {
       fromValueInput.value = 'Invalid';
       renderList(null);

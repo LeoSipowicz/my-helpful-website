@@ -44,8 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function parseNum(value) {
-    const n = parseFloat(value);
-    return isNaN(n) ? NaN : n;
+    return parseNumericInput(value);
   }
 
   function simulate(principal, contrib, contribFreq, rate, compFreq, years, atStart) {

@@ -61,8 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const a = parseFloat(inputA.value);
-    const b = parseFloat(inputB.value);
+    const a = parseNumericInput(inputA.value);
+    const b = parseNumericInput(inputB.value);
     if (isNaN(a) || isNaN(b)) {
       resultBlock.style.display = 'none';
       return;

@@ -64,8 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (keepPercent) percentInput.focus();
     } else {
       if (amountInput.value.trim() === '') {
-        const bill = parseFloat(billInput.value);
-        const percent = parseFloat(percentInput.value);
+        const bill = parseNumericInput(billInput.value);
+        const percent = parseNumericInput(percentInput.value);
         if (isFinite(bill) && isFinite(percent)) {
           amountInput.value = parseFloat((bill * percent / 100).toFixed(2)).toString();
         }
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showError('Enter a bill amount.');
       return;
     }
-    const bill = parseFloat(billText);
+    const bill = parseNumericInput(billText);
     if (!isFinite(bill) || bill < 0) {
       showError('Enter a valid bill amount of zero or more.');
       return;
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showError('Enter a tip percentage.');
         return;
       }
-      percent = parseFloat(percentText);
+      percent = parseNumericInput(percentText);
       if (!isFinite(percent) || percent < 0) {
         showError('Enter a valid tip percentage of zero or more.');
         return;
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showError('Enter a tip amount.');
         return;
       }
-      tip = parseFloat(amountText);
+      tip = parseNumericInput(amountText);
       if (!isFinite(tip) || tip < 0) {
         showError('Enter a valid tip amount of zero or more.');
         return;
@@ -121,9 +121,9 @@ document.addEventListener('DOMContentLoaded', () => {
       showError('Enter how many people are splitting the bill.');
       return;
     }
-    const people = parseInt(rawPeople, 10);
-    if (!isFinite(people) || people < 1) {
-      showError('Enter at least one person.');
+    const people = parseNumericInput(rawPeople);
+    if (!isFinite(people) || people < 1 || !Number.isInteger(people)) {
+      showError('Enter a whole number of people (1 or more).');
       return;
     }
 
