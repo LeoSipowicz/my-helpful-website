@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>CSS Gradient Generator - Free Linear &amp; Radial Gradients</title>
+  <meta name="description" content="Create a CSS gradient with a live preview. Add color stops, set the angle or radial shape, then copy the CSS or a shareable link instantly." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/gradient-generator.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="CSS Gradient Generator - Free Linear &amp; Radial Gradients" />
+  <meta property="og:description" content="Create a CSS gradient with a live preview. Add color stops, set the angle or radial shape, then copy the CSS or a shareable link." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/gradient-generator.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CSS Gradient Generator - Free Linear &amp; Radial Gradients" />
+  <meta name="twitter:description" content="Create a CSS gradient with a live preview. Add color stops, set the angle or radial shape, then copy the CSS or a shareable link." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CSS Gradient Generator",
+      "item": "https://www.helpful-website.com/html/gradient-generator.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Gradient Generator",
+    "applicationCategory": "DeveloperApplication",
+    "description": "A browser-based tool to build linear and radial CSS gradients, preview them live, and copy the CSS or a shareable link.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How do I use the gradient in my CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Copy CSS and paste the background-image declaration into any rule, such as .hero. The gradient needs no image file and works in every modern browser."
+      }
+    },{
+      "@type": "Question",
+      "name": "What is the difference between a linear and a radial gradient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A linear gradient blends colors along a straight line set by the angle. A radial gradient blends outward from the center of the element in every direction."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does the share link keep my colors and angle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The colors, positions, gradient type, and angle are stored in the link after the # symbol. Nothing is uploaded, and opening the link rebuilds the same gradient."
+      }
+    }]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .gg-preview {
+      height: 280px;
+      border: 3px solid var(--onyx);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.9rem;
+    }
+    .gg-preview-label {
+      background: var(--sand);
+      border: 2px solid var(--onyx);
+      padding: 0.15rem 0.55rem;
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .gg-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .gg-controls .form-group { margin-bottom: 0; }
+    .gg-angle { display: flex; gap: 0.75rem; align-items: center; }
+    .gg-angle input[type="range"] { flex: 1 1 auto; margin-bottom: 0; }
+    .gg-angle input[type="number"] { width: 5rem; flex: none; margin-bottom: 0; }
+    .gg-stops {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .gg-stop {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr 5.5rem 2.75rem;
+      gap: 0.6rem;
+      align-items: center;
+      border: 2px solid var(--onyx);
+      padding: 0.5rem;
+    }
+    .gg-stop input[type="color"] {
+      width: 3rem;
+      height: 2.6rem;
+      margin: 0;
+    }
+    .gg-stop input[type="text"] {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+    }
+    .gg-stop input[type="text"].invalid { border-color: #c0392b; }
+    .gg-pos-wrap { display: flex; align-items: center; gap: 0.2rem; }
+    .gg-pos-wrap input[type="number"] { margin: 0; width: 100%; }
+    .gg-pct { font-family: Impact, sans-serif; font-size: 0.8rem; }
+    .gg-remove { margin: 0; padding: 0.35rem 0.5rem; line-height: 1; }
+    .gg-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .gg-note { font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .gg-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .gg-preset {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      font-size: 0.7rem;
+    }
+    .gg-preset-swatch { display: block; width: 100%; height: 2rem; border: 1px solid var(--onyx); }
+    .gg-code {
+      background: var(--onyx);
+      color: var(--sand);
+      border: 2px solid var(--onyx);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .gg-copy-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .gg-status {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+    .gg-guide h3 { margin-top: 1.25rem; }
+    .gg-guide h3:first-child { margin-top: 0; }
+    @media (max-width: 640px) {
+      .gg-controls { grid-template-columns: 1fr; }
+      .gg-stop { grid-template-columns: 3rem 1fr 4.75rem 2.5rem; gap: 0.45rem; }
+      .gg-stop input[type="color"] { width: 2.5rem; height: 2.4rem; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+<li><a href="image-converter.html">Image Converter</a></li>
+<li><a href="image-compressor.html">Image Compressor</a></li>
+<li><a href="color-palette.html">Color Palette</a></li>
+<li><a href="color-replacer.html">Color Replacer</a></li>
+<li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+<li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+<li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+<li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+<li><a href="base64-encoder.html">Base64 Encoder</a></li>
+<li><a href="url-encoder.html">URL Encoder</a></li>
+<li><a href="html-entity-encoder.html">HTML Entities</a></li>
+<li><a href="uuid-generator.html">UUID Generator</a></li>
+<li><a href="color-converter.html">Color Converter</a></li>
+<li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+<li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+<li><a href="markdown-editor.html">Markdown Editor</a></li>
+<li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+<li><a href="random-number-generator.html">Random Number Generator</a></li>
+<li><a href="date-calculator.html">Date Calculator</a></li>
+<li><a href="age-calculator.html">Age Calculator</a></li>
+<li><a href="qr-code-generator.html">QR Code Generator</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+<li><a href="compound-interest.html">Compound Interest</a></li>
+<li><a href="loan-calculator.html">Loan Calculator</a></li>
+<li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+<li><a href="tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+<li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">CSS Gradient Generator</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>CSS Gradient Generator</h2>
+      <p>Build a CSS gradient, preview it live, and copy the code. Add or remove color stops, set the angle, and share the exact result with a link. Nothing is uploaded, so the gradient is built entirely in your browser.</p>
+    </section>
+
+    <section>
+      <div class="gg-preview" id="gg-preview">
+        <span class="gg-preview-label" id="gg-preview-label">Linear 135deg</span>
+      </div>
+
+      <div class="gg-controls">
+        <div class="form-group">
+          <label for="gg-type">Gradient type</label>
+          <select id="gg-type">
+            <option value="linear" selected>Linear</option>
+            <option value="radial">Radial</option>
+          </select>
+        </div>
+        <div class="form-group" id="gg-angle-group">
+          <label for="gg-angle">Angle</label>
+          <div class="gg-angle">
+            <input type="range" id="gg-angle-range" min="0" max="360" step="1" value="135" />
+            <input type="number" id="gg-angle" min="0" max="360" step="1" value="135" />
+          </div>
+        </div>
+      </div>
+
+      <h3>Color stops</h3>
+      <ul class="gg-stops" id="gg-stops"></ul>
+      <div class="gg-actions">
+        <button type="button" id="gg-add">Add color</button>
+        <button type="button" id="gg-random">Randomize</button>
+        <button type="button" id="gg-reverse">Reverse</button>
+      </div>
+      <p class="gg-note">Use two to eight colors. Positions are percentages across the gradient.</p>
+
+      <h3>Presets</h3>
+      <div class="gg-presets" id="gg-presets"></div>
+
+      <h3>CSS</h3>
+      <pre class="gg-code"><code id="gg-css"></code></pre>
+      <div class="gg-copy-actions">
+        <button type="button" id="gg-copy-css">Copy CSS</button>
+        <button type="button" id="gg-copy-link">Copy link</button>
+        <span class="gg-status" id="gg-status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="gg-guide">
+      <h2>How to use the gradient generator</h2>
+      <h3>1. Choose the shape</h3>
+      <p>Pick a linear gradient for a straight blend along an angle, or a radial gradient to blend outward from the center.</p>
+      <h3>2. Set the colors</h3>
+      <p>Change each color with the picker or type a hex value. Drag a position number to move a stop, or start from a preset and adjust it.</p>
+      <h3>3. Copy the result</h3>
+      <p>Copy the CSS declaration into your stylesheet, or copy the link to reopen the same gradient later or send it to someone else.</p>
+
+      <h2>Questions</h2>
+      <h3>How do I use the gradient in my CSS?</h3>
+      <p>Click Copy CSS and paste the background-image declaration into any rule, such as <code>.hero</code>. The gradient needs no image file and works in every modern browser.</p>
+      <h3>What is the difference between a linear and a radial gradient?</h3>
+      <p>A linear gradient blends colors along a straight line set by the angle. A radial gradient blends outward from the center of the element in every direction.</p>
+      <h3>Does the share link keep my colors and angle?</h3>
+      <p>Yes. The colors, positions, gradient type, and angle are stored in the link after the # symbol. Nothing is uploaded, and opening the link rebuilds the same gradient.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="color-contrast-checker.html">Color Contrast Checker</a>
+          <span>Check that text stays readable on top of your gradient.</span>
+        </li>
+        <li>
+          <a href="color-converter.html">Color Converter</a>
+          <span>Convert a gradient color between hex, RGB, and HSL.</span>
+        </li>
+        <li>
+          <a href="color-palette.html">Color Palette Extractor</a>
+          <span>Pull colors from an image to use as gradient stops.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/gradient-generator.js"></script>
+</body>
+</html>
