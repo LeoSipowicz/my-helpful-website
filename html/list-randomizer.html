@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Random Picker &amp; List Randomizer - Free Online Tool</title>
-  <meta name="description" content="Pick a random item from a list, shuffle a list, or draw multiple winners without repeats. Free online random picker tool. No data sent to any server." />
+  <meta name="description" content="Pick a random item from a list, draw multiple winners without repeats, and undo a draw. Your list is saved in this browser. Free and private." />
   <link rel="canonical" href="https://www.helpful-website.com/html/list-randomizer.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Random Picker &amp; List Randomizer - Free Online Tool" />
-  <meta property="og:description" content="Pick a random item from a list, shuffle a list, or draw multiple winners without repeats. Free online random picker tool." />
+  <meta property="og:description" content="Pick random winners from a list without repeats and undo a draw. Your list stays saved in this browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/list-randomizer.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Random Picker &amp; List Randomizer - Free Online Tool" />
-  <meta name="twitter:description" content="Pick a random item from a list, shuffle a list, or draw multiple winners without repeats. Free online random picker tool." />
+  <meta name="twitter:description" content="Pick random winners from a list without repeats and undo a draw. Your list stays saved in this browser." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Random Picker & List Randomizer",
     "applicationCategory": "UtilityApplication",
-    "description": "A browser-based tool to pick random items from a list, shuffle lists, and draw multiple random entries.",
+    "description": "A browser-based tool to pick random items from a list, draw winners without repeats, undo a draw, and keep the list saved locally.",
     "operatingSystem": "All",
     "offers": {
       "@type": "Offer",
@@ -138,13 +138,25 @@
       text-transform: uppercase;
       margin-bottom: 0.5rem;
     }
-    #copy-feedback {
+    #copy-feedback,
+    #history-feedback {
       font-size: 0.85rem;
       color: var(--blue);
       font-family: Impact, sans-serif;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-left: 0.75rem;
+    }
+    .save-note {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      margin: 0.4rem 0 0 0;
+    }
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
     }
     .history-label {
       font-family: Impact, sans-serif;
@@ -278,6 +290,7 @@
         <label for="input-list">Your List</label>
         <div id="item-count">0 items</div>
         <textarea id="input-list" rows="10" placeholder="Enter one item per line...&#10;&#10;Example:&#10;Alice&#10;Bob&#10;Charlie&#10;Diana"></textarea>
+        <p class="save-note">Your list and winners are saved in this browser. Clear removes them.</p>
       </div>
 
       <div class="count-row">
@@ -310,13 +323,18 @@
 
       <div class="btn-group">
         <button id="copy-btn">Copy Results</button>
+        <button type="button" id="undo-btn" disabled>Undo last draw</button>
         <span id="copy-feedback" style="display:none;">Copied!</span>
       </div>
 
       <div class="form-group" id="history-group" style="display:none;">
         <p class="history-label">Draw history</p>
         <ol id="draw-history" class="draw-history"></ol>
-        <button type="button" id="clear-history-btn">Clear History</button>
+        <div class="history-actions">
+          <button type="button" id="clear-history-btn">Clear History</button>
+          <button type="button" id="copy-history-btn">Copy Winners</button>
+          <span id="history-feedback" aria-live="polite" style="display:none;">Copied!</span>
+        </div>
       </div>
     </section>
 
