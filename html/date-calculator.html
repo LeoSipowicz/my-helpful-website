@@ -63,6 +63,41 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How do I calculate the number of days between two dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick a start date and an end date. The Total Days card shows the number of days between them, and the main result breaks the span into calendar years, months, and days. Results update as you change either date."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does the date calculator include the start date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default the start date counts as day one and the end date is not counted, so January 1 to January 8 is 7 days. Turn on Include end date to count both ends of the range, which makes that span 8 days."
+      }
+    },{
+      "@type": "Question",
+      "name": "How are months and years counted between two dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The main result counts whole calendar months and years and then the leftover days, so January 31 to March 31 is 2 months. The Total Months and Total Years cards divide the total days by average lengths of 30.437 days and 365.25 days for quick comparison."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does the date calculator handle leap years and daylight saving time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works from calendar dates, so February 29 in a leap year is counted and daylight saving changes do not add or remove a day. Everything runs in your browser and no dates are sent to a server."
+      }
+    }]
+  }
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
   <script>
@@ -133,6 +168,37 @@
       letter-spacing: 0.05em;
       margin-left: 0.75rem;
     }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .preset-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .preset-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .date-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .date-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .date-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .date-guide ol { margin: 0 0 0 1.25rem; }
+    .date-guide li { margin-bottom: 0.35rem; }
+    .date-faq { margin: 0; }
+    .date-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .date-faq dd { margin: 0.2rem 0 0 0; }
   </style>
 <script src="../js/nav.js" defer></script></head>
 <body>
@@ -237,6 +303,14 @@
         </div>
       </div>
 
+      <div class="preset-row" role="group" aria-label="Quick date ranges">
+        <span class="preset-label">Quick ranges</span>
+        <button type="button" class="preset-btn" data-preset="today">Today</button>
+        <button type="button" class="preset-btn" data-preset="week">Next 7 days</button>
+        <button type="button" class="preset-btn" data-preset="month">Next 30 days</button>
+        <button type="button" class="preset-btn" data-preset="year">This year</button>
+      </div>
+
       <label class="checkbox-label">
         <input type="checkbox" id="include-end" />
         Include end date in calculation
@@ -262,6 +336,33 @@
           <span id="copy-feedback" style="display:none;">Copied!</span>
         </div>
       </div>
+    </section>
+
+    <section class="date-guide">
+      <h2>How to calculate days between two dates</h2>
+      <ol>
+        <li>Choose a start date and an end date. Results appear instantly as you change either field.</li>
+        <li>Turn on Include end date if both the first and last day should count, such as counting every day of a vacation.</li>
+        <li>Use Copy Result to keep the breakdown in years, months, and days, or read the total days, weeks, months, and years cards below it.</li>
+      </ol>
+
+      <h3>Counting the end date</h3>
+      <p>By default the start date counts as day one and the end date is not counted. January 1 to January 8 is 7 days, which is the difference most people expect when asking how far apart two dates are. With Include end date on, the same range counts both ends and totals 8 days. That setting is useful for trip lengths, rental periods, and project schedules.</p>
+
+      <h3>Calendar months versus average months</h3>
+      <p>The main result counts whole calendar months and years, then the remaining days, so January 31 to March 31 is exactly 2 months. The Total Months and Total Years cards divide total days by average lengths of 30.437 days and 365.25 days, which is better for comparing durations than for contract dates.</p>
+
+      <h3>Common questions</h3>
+      <dl class="date-faq">
+        <dt>How do I calculate the number of days between two dates?</dt>
+        <dd>Pick a start date and an end date. The Total Days card shows the number of days between them, and the main result breaks the span into calendar years, months, and days. Results update as you change either date.</dd>
+        <dt>Does the date calculator include the start date?</dt>
+        <dd>By default the start date counts as day one and the end date is not counted, so January 1 to January 8 is 7 days. Turn on Include end date to count both ends of the range, which makes that span 8 days.</dd>
+        <dt>How are months and years counted between two dates?</dt>
+        <dd>The main result counts whole calendar months and years and then the leftover days, so January 31 to March 31 is 2 months. The Total Months and Total Years cards divide the total days by average lengths of 30.437 days and 365.25 days for quick comparison.</dd>
+        <dt>Does the date calculator handle leap years and daylight saving time?</dt>
+        <dd>Yes. It works from calendar dates, so February 29 in a leap year is counted and daylight saving changes do not add or remove a day. Everything runs in your browser and no dates are sent to a server.</dd>
+      </dl>
     </section>
 
     <section class="related-tools">

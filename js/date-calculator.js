@@ -141,6 +141,26 @@ document.addEventListener('DOMContentLoaded', () => {
     calculateDuration();
   });
 
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const today = new Date();
+      let start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      let end = new Date(start);
+      const preset = btn.dataset.preset;
+      if (preset === 'week') {
+        end.setDate(end.getDate() + 7);
+      } else if (preset === 'month') {
+        end.setDate(end.getDate() + 30);
+      } else if (preset === 'year') {
+        start = new Date(today.getFullYear(), 0, 1);
+      }
+      startDate.value = formatDateInput(start);
+      endDate.value = formatDateInput(end);
+      includeEnd.checked = false;
+      calculateDuration();
+    });
+  });
+
   copyBtn.addEventListener('click', () => {
     const text = resultDisplay.textContent;
     if (!text) return;
