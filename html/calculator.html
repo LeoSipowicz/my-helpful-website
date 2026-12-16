@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Scientific Calculator - Free Online Calculator</title>
+  <meta name="description" content="A free scientific calculator with trigonometry, logarithms, powers, factorial, memory, and history. Runs in your browser and keeps numbers private." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/calculator.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Scientific Calculator - Free Online Calculator" />
+  <meta property="og:description" content="A free scientific calculator with trigonometry, logarithms, powers, factorial, memory, and history. Runs in your browser and keeps numbers private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/calculator.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scientific Calculator - Free Online Calculator" />
+  <meta name="twitter:description" content="A free scientific calculator with trigonometry, logarithms, powers, factorial, memory, and history. Runs in your browser and keeps numbers private." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Scientific Calculator",
+      "item": "https://www.helpful-website.com/html/calculator.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Scientific Calculator",
+    "applicationCategory": "UtilityApplication",
+    "description": "A browser-based scientific calculator with trigonometry, logarithms, powers, factorial, memory, and history.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Does the calculator work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator runs entirely in your browser with no library or network call, so it keeps working after the page loads and your numbers never leave your device."
+      }
+    },{
+      "@type": "Question",
+      "name": "What does the percent key do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The percent key divides the value before it by 100, so 50% becomes 0.5. For tips, discounts, and percent change, the Percentage Calculator handles those tasks directly."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do the memory buttons work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M+ adds the current result to memory, M- subtracts it, MR inserts the stored value into the expression, and MC clears memory. An M appears in the toolbar while a value is stored."
+      }
+    }]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .calc-shell {
+      border: 3px solid var(--onyx);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .calc-display {
+      border: 2px solid var(--onyx);
+      background: rgba(21, 21, 21, 0.04);
+      padding: 0.75rem 1rem;
+      text-align: right;
+      margin-bottom: 0.75rem;
+      min-height: 5.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.2rem;
+      overflow: hidden;
+    }
+    .calc-expression {
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: rgba(21, 21, 21, 0.7);
+      word-break: break-all;
+      min-height: 1.4rem;
+    }
+    .calc-result {
+      font-family: 'Courier New', monospace;
+      font-size: 2rem;
+      font-weight: bold;
+      line-height: 1.1;
+      word-break: break-all;
+      min-height: 2.2rem;
+    }
+    .calc-result.error {
+      color: #c0392b;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .calc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    .calc-toolbar button {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.75rem;
+    }
+    .calc-toolbar button.active {
+      background: var(--onyx);
+      color: var(--sand);
+    }
+    .calc-memory {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+      color: var(--blue);
+      min-width: 1rem;
+    }
+    .calc-functions {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .calc-pad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+    }
+    .calc-functions button,
+    .calc-pad button {
+      padding: 0.65rem 0.25rem;
+      font-size: 1rem;
+      min-height: 3rem;
+      width: 100%;
+    }
+    .calc-functions button {
+      font-size: 0.8rem;
+    }
+    .calc-pad button[data-op] {
+      font-size: 1.2rem;
+    }
+    .calc-pad button.span-2 {
+      grid-column: span 2;
+    }
+    .calc-pad button.equals {
+      background: var(--onyx);
+      color: var(--sand);
+    }
+    .calc-pad button.equals:hover,
+    .calc-pad button.equals:focus-visible {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .calc-history-wrap { margin-top: 1.5rem; }
+    .calc-history-wrap h3 { font-size: 1.2rem; }
+    #calc-history {
+      list-style: none;
+      margin: 0 0 0.75rem 0;
+      padding: 0;
+      border: 2px solid var(--onyx);
+      max-height: 13rem;
+      overflow-y: auto;
+    }
+    #calc-history li {
+      margin: 0;
+      border-bottom: 1px solid rgba(21, 21, 21, 0.12);
+    }
+    #calc-history li:last-child { border-bottom: none; }
+    #calc-history button {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: none;
+      border: none;
+      padding: 0.5rem 0.75rem;
+      font-family: 'Courier New', monospace;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    #calc-history button:hover,
+    #calc-history button:focus-visible {
+      background: var(--onyx);
+      color: var(--sand);
+    }
+    .hist-expr {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.7;
+      word-break: break-all;
+    }
+    .hist-result {
+      display: block;
+      font-weight: bold;
+      word-break: break-all;
+    }
+    #calc-history-empty {
+      border: 2px dashed rgba(21, 21, 21, 0.3);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+    .calc-help { margin-top: 0.5rem; }
+    .calc-help ul { margin-bottom: 1rem; }
+    .calc-help li { font-size: 0.95rem; }
+    @media (max-width: 400px) {
+      .calc-result { font-size: 1.5rem; }
+      .calc-functions button,
+      .calc-pad button {
+        min-height: 2.6rem;
+        font-size: 0.9rem;
+        padding: 0.5rem 0.15rem;
+      }
+      .calc-functions button { font-size: 0.72rem; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+<li><a href="image-converter.html">Image Converter</a></li>
+<li><a href="image-compressor.html">Image Compressor</a></li>
+<li><a href="color-palette.html">Color Palette</a></li>
+<li><a href="color-replacer.html">Color Replacer</a></li>
+<li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+<li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+<li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+<li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="calculator.html">Scientific Calculator</a></li>
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+<li><a href="base64-encoder.html">Base64 Encoder</a></li>
+<li><a href="url-encoder.html">URL Encoder</a></li>
+<li><a href="html-entity-encoder.html">HTML Entities</a></li>
+<li><a href="uuid-generator.html">UUID Generator</a></li>
+<li><a href="color-converter.html">Color Converter</a></li>
+<li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+<li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+<li><a href="markdown-editor.html">Markdown Editor</a></li>
+<li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+<li><a href="random-number-generator.html">Random Number Generator</a></li>
+<li><a href="date-calculator.html">Date Calculator</a></li>
+<li><a href="age-calculator.html">Age Calculator</a></li>
+<li><a href="qr-code-generator.html">QR Code Generator</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+<li><a href="compound-interest.html">Compound Interest</a></li>
+<li><a href="loan-calculator.html">Loan Calculator</a></li>
+<li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+<li><a href="tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+<li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">Scientific Calculator</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Scientific Calculator</h2>
+      <p>A full scientific calculator that runs entirely in your browser. Type a whole expression with parentheses and see the answer update as you go, or use the buttons and your keyboard. It supports trigonometry, logarithms, powers, roots, factorial, percentages, memory, and a running history. Nothing is sent to a server.</p>
+    </section>
+
+    <section>
+      <div class="calc-shell" id="calc">
+        <div class="calc-display">
+          <div class="calc-expression" id="calc-expression" aria-live="off">0</div>
+          <div class="calc-result" id="calc-result" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="calc-toolbar">
+          <button type="button" id="calc-angle" aria-pressed="false" title="Toggle degrees or radians">DEG</button>
+          <button type="button" id="calc-inv" aria-pressed="false" title="Toggle inverse trigonometry">INV</button>
+          <button type="button" data-mem="mc" title="Clear memory">MC</button>
+          <button type="button" data-mem="mr" title="Recall memory">MR</button>
+          <button type="button" data-mem="mplus" title="Add to memory">M+</button>
+          <button type="button" data-mem="mminus" title="Subtract from memory">M-</button>
+          <span class="calc-memory" id="calc-memory" aria-live="polite"></span>
+        </div>
+
+        <div class="calc-functions">
+          <button type="button" data-fn="sin" data-inv="asin" data-insert="sin(">sin</button>
+          <button type="button" data-fn="cos" data-inv="acos" data-insert="cos(">cos</button>
+          <button type="button" data-fn="tan" data-inv="atan" data-insert="tan(">tan</button>
+          <button type="button" data-fn="log" data-insert="log(">log</button>
+          <button type="button" data-fn="ln" data-insert="ln(">ln</button>
+          <button type="button" data-insert="(" aria-label="Open parenthesis">(</button>
+          <button type="button" data-insert=")" aria-label="Close parenthesis">)</button>
+          <button type="button" data-insert="pi" aria-label="Pi">π</button>
+          <button type="button" data-insert="e" aria-label="Euler's number">e</button>
+          <button type="button" data-insert="sqrt(" aria-label="Square root">√</button>
+          <button type="button" data-insert="^2" aria-label="Square">x²</button>
+          <button type="button" data-insert="^" aria-label="Power">xʸ</button>
+          <button type="button" data-insert="^-1" aria-label="Reciprocal">1/x</button>
+          <button type="button" data-insert="!" aria-label="Factorial">n!</button>
+          <button type="button" data-insert="%" aria-label="Percent, divides by 100">%</button>
+        </div>
+
+        <div class="calc-pad">
+          <button type="button" data-action="clear">AC</button>
+          <button type="button" data-action="back" aria-label="Backspace">⌫</button>
+          <button type="button" data-action="sign" aria-label="Toggle sign">±</button>
+          <button type="button" data-op="/" data-insert="/" aria-label="Divide">÷</button>
+          <button type="button" data-insert="7">7</button>
+          <button type="button" data-insert="8">8</button>
+          <button type="button" data-insert="9">9</button>
+          <button type="button" data-op="*" data-insert="*" aria-label="Multiply">×</button>
+          <button type="button" data-insert="4">4</button>
+          <button type="button" data-insert="5">5</button>
+          <button type="button" data-insert="6">6</button>
+          <button type="button" data-op="-" data-insert="-" aria-label="Subtract">−</button>
+          <button type="button" data-insert="1">1</button>
+          <button type="button" data-insert="2">2</button>
+          <button type="button" data-insert="3">3</button>
+          <button type="button" data-op="+" data-insert="+" aria-label="Add">+</button>
+          <button type="button" data-insert="0" class="span-2">0</button>
+          <button type="button" data-insert=".">.</button>
+          <button type="button" data-action="equals" class="equals" aria-label="Equals">=</button>
+        </div>
+      </div>
+
+      <div class="calc-history-wrap">
+        <h3>History</h3>
+        <p id="calc-history-empty">Finished calculations appear here. Click one to reuse its answer.</p>
+        <ul id="calc-history" aria-label="Calculation history"></ul>
+        <button type="button" id="calc-clear-history">Clear History</button>
+      </div>
+    </section>
+
+    <section class="calc-help">
+      <h3>How to use the calculator</h3>
+      <ul>
+        <li>Type an expression such as <strong>(12 + 8) / 5</strong> and press Enter or the equals button. The answer updates as you type.</li>
+        <li>Switch DEG to RAD for trigonometric functions. Use INV to reach asin, acos, and atan.</li>
+        <li>The percent key divides the value before it by 100, so <strong>50%</strong> becomes 0.5.</li>
+        <li>M+ and M- store a running total, MR inserts it, and MC clears it. An M shows while a value is stored.</li>
+      </ul>
+      <p>Keyboard: digits, <strong>+ - * / ^ % !</strong>, parentheses, Enter to evaluate, Backspace to delete, and Escape to clear.</p>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+          <span>Work out a percent of a number, or the change between two values.</span>
+        </li>
+        <li>
+          <a href="unit-converter.html">Unit Converter</a>
+          <span>Convert the answer into other units of length, weight, and more.</span>
+        </li>
+        <li>
+          <a href="number-base-converter.html">Number Base Converter</a>
+          <span>Turn a result into binary, octal, or hexadecimal.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/calculator.js"></script>
+</body>
+</html>
