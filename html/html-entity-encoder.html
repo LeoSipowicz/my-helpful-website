@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>HTML Entity Encoder &amp; Decoder - Free HTML Escape Tool</title>
-  <meta name="description" content="Encode and decode HTML entities online for free. Escape special characters or decode them back, with named and numeric support. No server uploads." />
+  <meta name="description" content="Encode and decode HTML entities online for free. Escape special characters or decode named, decimal, and hex references. Includes a common entity reference." />
   <link rel="canonical" href="https://www.helpful-website.com/html/html-entity-encoder.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="HTML Entity Encoder &amp; Decoder - Free HTML Escape Tool" />
-  <meta property="og:description" content="Encode and decode HTML entities online for free. Supports named and numeric entities. No data sent to any server." />
+  <meta property="og:description" content="Encode and decode HTML entities online for free. Supports named, decimal, and hex references. No data sent to any server." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/html-entity-encoder.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="HTML Entity Encoder &amp; Decoder - Free HTML Escape Tool" />
-  <meta name="twitter:description" content="Encode and decode HTML entities online for free. Supports named and numeric entities. No data sent to any server." />
+  <meta name="twitter:description" content="Encode and decode HTML entities online for free. Supports named, decimal, and hex references. No data sent to any server." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +61,41 @@
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "What are HTML entities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HTML entities are short codes that represent a character. They start with an ampersand and end with a semicolon, and the browser displays the character instead of treating it as markup."
+      }
+    },{
+      "@type": "Question",
+      "name": "Which characters need to be escaped in HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escape the ampersand, less than sign, and greater than sign in text content. Escape quotes inside attribute values. Other symbols such as the copyright sign or a non-breaking space can use named or numeric entities when you want them to be unambiguous."
+      }
+    },{
+      "@type": "Question",
+      "name": "What is the difference between named and numeric entities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Named entities use a short word, such as copy for the copyright sign, and are easier to read. Numeric entities use the character's code point in decimal or hexadecimal, so they work for every character. This tool decodes both."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is my text sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Encoding and decoding run in your browser, so the text never leaves your device. The page works offline once it has loaded."
+      }
+    }]
   }
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
@@ -135,6 +170,37 @@
     @media (max-width: 768px) {
       #input-text, #output-text { font-size: 0.85rem; }
     }
+    .entity-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .entity-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .entity-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .entity-guide ol { margin: 0 0 0 1.25rem; }
+    .entity-guide li { margin-bottom: 0.35rem; }
+    .entity-faq { margin: 0; }
+    .entity-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .entity-faq dd { margin: 0.2rem 0 0 0; }
+    .entity-table-wrap { overflow-x: auto; border: 2px solid var(--onyx); margin: 0.75rem 0 0.5rem; }
+    .entity-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .entity-table th,
+    .entity-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .entity-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .entity-table tr:last-child td { border-bottom: none; }
+    .entity-table td:nth-child(2),
+    .entity-table td:nth-child(3) { white-space: nowrap; font-family: 'Courier New', monospace; }
   </style>
 <script src="../js/nav.js" defer></script></head>
 <body>
@@ -251,6 +317,7 @@
         <button id="decode-btn">Decode from Entities</button>
         <button id="swap-btn">Swap Input / Output</button>
         <button id="clear-btn">Clear</button>
+        <button id="example-btn">Load Example</button>
       </div>
 
       <div id="char-info"></div>
@@ -267,6 +334,64 @@
     </section>
 
 
+
+    <section class="entity-guide">
+      <h2>How to encode and decode HTML entities</h2>
+      <ol>
+        <li>Paste text into the Input box, or click Load Example to try a sample with special characters.</li>
+        <li>Choose Named entities for readable output or Numeric entities to encode every character, then click Encode to Entities.</li>
+        <li>Click Copy Output to use the result, or paste encoded HTML and click Decode from Entities. Decoding handles named entities and decimal or hexadecimal references.</li>
+      </ol>
+
+      <h3>When to escape characters</h3>
+      <p>Escape the ampersand, less than sign, and greater than sign anywhere they appear as text in HTML. Escape quotes inside attribute values. Named entities are easier to read in source, while numeric entities work for any Unicode character, including symbols without a common name.</p>
+
+      <h3>Common HTML entities</h3>
+      <p>The five predefined entities cover characters that can break markup. The rest are named references you are likely to meet in real pages and emails.</p>
+      <div class="entity-table-wrap">
+        <table class="entity-table">
+          <thead>
+            <tr><th>Character</th><th>Named</th><th>Numeric</th><th>Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>&amp;</td><td><code>&amp;amp;</code></td><td><code>&amp;#38;</code></td><td>Ampersand; starts an entity</td></tr>
+            <tr><td>&lt;</td><td><code>&amp;lt;</code></td><td><code>&amp;#60;</code></td><td>Less than sign in text</td></tr>
+            <tr><td>&gt;</td><td><code>&amp;gt;</code></td><td><code>&amp;#62;</code></td><td>Greater than sign in text</td></tr>
+            <tr><td>"</td><td><code>&amp;quot;</code></td><td><code>&amp;#34;</code></td><td>Double quote in an attribute</td></tr>
+            <tr><td>'</td><td><code>&amp;apos;</code></td><td><code>&amp;#39;</code></td><td>Single quote in an attribute</td></tr>
+            <tr><td>no-break space</td><td><code>&amp;nbsp;</code></td><td><code>&amp;#160;</code></td><td>Space that does not wrap</td></tr>
+            <tr><td>&copy;</td><td><code>&amp;copy;</code></td><td><code>&amp;#169;</code></td><td>Copyright sign</td></tr>
+            <tr><td>&reg;</td><td><code>&amp;reg;</code></td><td><code>&amp;#174;</code></td><td>Registered sign</td></tr>
+            <tr><td>&trade;</td><td><code>&amp;trade;</code></td><td><code>&amp;#8482;</code></td><td>Trademark sign</td></tr>
+            <tr><td>&euro;</td><td><code>&amp;euro;</code></td><td><code>&amp;#8364;</code></td><td>Euro sign</td></tr>
+            <tr><td>&pound;</td><td><code>&amp;pound;</code></td><td><code>&amp;#163;</code></td><td>Pound sign</td></tr>
+            <tr><td>&yen;</td><td><code>&amp;yen;</code></td><td><code>&amp;#165;</code></td><td>Yen sign</td></tr>
+            <tr><td>&deg;</td><td><code>&amp;deg;</code></td><td><code>&amp;#176;</code></td><td>Degree sign</td></tr>
+            <tr><td>&plusmn;</td><td><code>&amp;plusmn;</code></td><td><code>&amp;#177;</code></td><td>Plus or minus</td></tr>
+            <tr><td>&times;</td><td><code>&amp;times;</code></td><td><code>&amp;#215;</code></td><td>Multiplication sign</td></tr>
+            <tr><td>&divide;</td><td><code>&amp;divide;</code></td><td><code>&amp;#247;</code></td><td>Division sign</td></tr>
+            <tr><td>&bull;</td><td><code>&amp;bull;</code></td><td><code>&amp;#8226;</code></td><td>Bullet list marker</td></tr>
+            <tr><td>&ndash;</td><td><code>&amp;ndash;</code></td><td><code>&amp;#8211;</code></td><td>En dash for ranges</td></tr>
+            <tr><td>&laquo;</td><td><code>&amp;laquo;</code></td><td><code>&amp;#171;</code></td><td>Left guillemet</td></tr>
+            <tr><td>&raquo;</td><td><code>&amp;raquo;</code></td><td><code>&amp;#187;</code></td><td>Right guillemet</td></tr>
+            <tr><td>&larr;</td><td><code>&amp;larr;</code></td><td><code>&amp;#8592;</code></td><td>Left arrow</td></tr>
+            <tr><td>&rarr;</td><td><code>&amp;rarr;</code></td><td><code>&amp;#8594;</code></td><td>Right arrow</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Common questions</h3>
+      <dl class="entity-faq">
+        <dt>What are HTML entities?</dt>
+        <dd>HTML entities are short codes that represent a character. They start with an ampersand and end with a semicolon, and the browser displays the character instead of treating it as markup.</dd>
+        <dt>Which characters need to be escaped in HTML?</dt>
+        <dd>Escape the ampersand, less than sign, and greater than sign in text content. Escape quotes inside attribute values. Other symbols such as the copyright sign or a non-breaking space can use named or numeric entities when you want them to be unambiguous.</dd>
+        <dt>What is the difference between named and numeric entities?</dt>
+        <dd>Named entities use a short word, such as copy for the copyright sign, and are easier to read. Numeric entities use the character's code point in decimal or hexadecimal, so they work for every character. This tool decodes both.</dd>
+        <dt>Is my text sent to a server?</dt>
+        <dd>No. Encoding and decoding run in your browser, so the text never leaves your device. The page works offline once it has loaded.</dd>
+      </dl>
+    </section>
 
     <section class="related-tools">
       <h2>Related tools</h2>

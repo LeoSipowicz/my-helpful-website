@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'csv-json-converter': 'csv json convert table spreadsheet comma delimited parse export',
       'base64-encoder': 'encode decode data uri file',
       'url-encoder': 'percent encode decode link',
-      'html-entity-encoder': 'escape entities special characters',
+      'html-entity-encoder': 'escape entities special characters html entities ampersand nbsp quot copy decode entity list',
       'uuid-generator': 'guid unique id bulk',
       'color-converter': 'hex rgb hsl colour',
       'color-contrast-checker': 'contrast wcag accessibility readability text background ratio',

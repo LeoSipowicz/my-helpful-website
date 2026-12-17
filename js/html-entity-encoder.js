@@ -4,6 +4,7 @@ const encodeBtn  = document.getElementById('encode-btn');
 const decodeBtn  = document.getElementById('decode-btn');
 const swapBtn    = document.getElementById('swap-btn');
 const clearBtn   = document.getElementById('clear-btn');
+const exampleBtn = document.getElementById('example-btn');
 const copyBtn    = document.getElementById('copy-btn');
 const copyFeedback = document.getElementById('copy-feedback');
 const charInfo   = document.getElementById('char-info');
@@ -96,6 +97,23 @@ NAMED_DECODE['&lowast;'] = '\u2217';
 
 const KNOWN_ENTITIES = Object.keys(NAMED_DECODE);
 
+// Fallback for named entities outside the common map above. The browser's own
+// parser knows the full HTML entity table, so decode one entity at a time in a
+// detached element and keep the lookup single-pass.
+const entityDecoder = document.createElement('div');
+
+function decodeNamedEntity(name) {
+  const entity = '&' + name + ';';
+  if (Object.prototype.hasOwnProperty.call(NAMED_DECODE, entity)) {
+    return NAMED_DECODE[entity];
+  }
+  entityDecoder.innerHTML = entity;
+  const decoded = entityDecoder.textContent;
+  return decoded === entity ? null : decoded;
+}
+
+let lastOperation = null;
+
 function encodeHtml(text) {
   if (modeSelect.value === 'named') {
     // Encode common characters as named entities, other non-ASCII as numeric
@@ -131,8 +149,8 @@ function decodeHtml(text) {
       const code = parseInt(hex, 16);
       return code <= 0x10FFFF ? String.fromCodePoint(code) : match;
     }
-    const entity = '&' + name + ';';
-    return Object.prototype.hasOwnProperty.call(NAMED_DECODE, entity) ? NAMED_DECODE[entity] : match;
+    const decoded = decodeNamedEntity(name);
+    return decoded === null ? match : decoded;
   });
 }
 
@@ -141,6 +159,7 @@ function encodeHtmlEntities() {
   if (!text) return;
   const result = encodeHtml(text);
   outputText.value = result;
+  lastOperation = 'encode';
   updateCharInfo(text.length, result.length);
 }
 
@@ -149,6 +168,7 @@ function decodeHtmlEntities() {
   if (!text) return;
   const result = decodeHtml(text);
   outputText.value = result;
+  lastOperation = 'decode';
   updateCharInfo(text.length, result.length);
 }
 
@@ -156,6 +176,7 @@ function swapFields() {
   const temp = inputText.value;
   inputText.value = outputText.value;
   outputText.value = temp;
+  lastOperation = null;
   updateCharInfo(inputText.value.length, outputText.value.length);
 }
 
@@ -179,12 +200,26 @@ encodeBtn.addEventListener('click', encodeHtmlEntities);
 decodeBtn.addEventListener('click', decodeHtmlEntities);
 swapBtn.addEventListener('click', swapFields);
 
-modeSelect.addEventListener('change', updateModeNote);
+modeSelect.addEventListener('change', () => {
+  updateModeNote();
+  if (lastOperation === 'encode' && inputText.value) {
+    encodeHtmlEntities();
+  }
+});
 
 clearBtn.addEventListener('click', () => {
   inputText.value = '';
   outputText.value = '';
   charInfo.textContent = '';
+  lastOperation = null;
+  inputText.focus();
+});
+
+exampleBtn.addEventListener('click', () => {
+  inputText.value = '<p class="note">Tom & Jerry\'s "Caf\u00e9" costs \u20ac5</p>';
+  modeSelect.value = 'named';
+  updateModeNote();
+  encodeHtmlEntities();
   inputText.focus();
 });
 
