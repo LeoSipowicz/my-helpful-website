@@ -10,7 +10,16 @@ const diffMeta = document.getElementById('diff-meta');
 const diffWarning = document.getElementById('diff-warning');
 const ignoreCase = document.getElementById('ignore-case');
 const ignoreWhitespace = document.getElementById('ignore-whitespace');
+const hideUnchanged = document.getElementById('hide-unchanged');
 const viewButtons = document.querySelectorAll('.view-btn');
+const diffActions = document.getElementById('diff-actions');
+const copyDiffBtn = document.getElementById('copy-diff-btn');
+const downloadDiffBtn = document.getElementById('download-diff-btn');
+const diffFeedback = document.getElementById('diff-feedback');
+const fileA = document.getElementById('file-a');
+const fileB = document.getElementById('file-b');
+const fileAName = document.getElementById('file-a-name');
+const fileBName = document.getElementById('file-b-name');
 
 const MAX_GRID_CELLS = 10000000;
 const MAX_TOKEN_CELLS = 250000;
@@ -22,7 +31,8 @@ let lastUsedFallback = false;
 function readOptions() {
   return {
     ignoreCase: ignoreCase ? ignoreCase.checked : false,
-    ignoreWhitespace: ignoreWhitespace ? ignoreWhitespace.checked : false
+    ignoreWhitespace: ignoreWhitespace ? ignoreWhitespace.checked : false,
+    hideUnchanged: hideUnchanged ? hideUnchanged.checked : false
   };
 }
 
@@ -315,18 +325,37 @@ function hideResults() {
   diffMeta.style.display = 'none';
   diffWarning.style.display = 'none';
   if (diffLegend) diffLegend.style.display = 'none';
+  if (diffActions) diffActions.style.display = 'none';
+  if (diffFeedback) diffFeedback.style.display = 'none';
   diffResult.innerHTML = '';
   lastOps = null;
+}
+
+function visibleOps() {
+  if (!lastOps) return [];
+  if (hideUnchanged && hideUnchanged.checked) {
+    return lastOps.filter((op) => op.type !== 'same');
+  }
+  return lastOps;
+}
+
+function plainDiffText() {
+  return visibleOps().map((op) => {
+    if (op.type === 'add') return '+ ' + op.line;
+    if (op.type === 'remove') return '- ' + op.line;
+    return '  ' + op.line;
+  }).join('\n');
 }
 
 function renderDiff() {
   if (!lastOps) return;
 
   const opts = readOptions();
-  const chunks = groupOps(lastOps);
+  const chunks = groupOps(visibleOps());
   const added = lastOps.filter((op) => op.type === 'add').length;
   const removed = lastOps.filter((op) => op.type === 'remove').length;
   const unchanged = lastOps.filter((op) => op.type === 'same').length;
+  const identical = added === 0 && removed === 0;
 
   diffMeta.textContent = added + ' added, ' + removed + ' removed, ' + unchanged + ' unchanged';
   diffMeta.style.display = '';
@@ -339,10 +368,17 @@ function renderDiff() {
   }
 
   if (diffLegend) {
-    diffLegend.style.display = (added === 0 && removed === 0) ? 'none' : '';
+    diffLegend.style.display = identical ? 'none' : '';
   }
 
-  if (added === 0 && removed === 0) {
+  if (diffActions) {
+    diffActions.style.display = identical ? 'none' : '';
+  }
+  if (diffFeedback) {
+    diffFeedback.style.display = 'none';
+  }
+
+  if (identical) {
     diffResult.classList.remove('diff-side-by-side');
     diffResult.innerHTML = '<p class="diff-identical">The two texts are identical.</p>';
   } else if (currentView === 'side') {
@@ -393,6 +429,8 @@ compareBtn.addEventListener('click', compareTexts);
 exampleBtn.addEventListener('click', () => {
   inputA.value = EXAMPLE_A;
   inputB.value = EXAMPLE_B;
+  if (fileAName) fileAName.textContent = '';
+  if (fileBName) fileBName.textContent = '';
   compareTexts();
 });
 
@@ -400,6 +438,11 @@ swapBtn.addEventListener('click', () => {
   const temp = inputA.value;
   inputA.value = inputB.value;
   inputB.value = temp;
+  if (fileAName && fileBName) {
+    const tempName = fileAName.textContent;
+    fileAName.textContent = fileBName.textContent;
+    fileBName.textContent = tempName;
+  }
   if (lastOps) {
     compareTexts();
   }
@@ -408,8 +451,75 @@ swapBtn.addEventListener('click', () => {
 clearBtn.addEventListener('click', () => {
   inputA.value = '';
   inputB.value = '';
+  if (fileAName) fileAName.textContent = '';
+  if (fileBName) fileBName.textContent = '';
   hideResults();
   inputA.focus();
+});
+
+function bindFileInput(fileInput, target, nameEl) {
+  if (!fileInput || !target) return;
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (nameEl) nameEl.textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = () => {
+      target.value = typeof reader.result === 'string' ? reader.result : '';
+      compareTexts();
+    };
+    reader.onerror = () => {
+      if (nameEl) nameEl.textContent = 'Could not read ' + file.name;
+    };
+    reader.readAsText(file);
+    fileInput.value = '';
+  });
+}
+
+bindFileInput(fileA, inputA, fileAName);
+bindFileInput(fileB, inputB, fileBName);
+
+if (hideUnchanged) {
+  hideUnchanged.addEventListener('change', () => {
+    if (lastOps) renderDiff();
+  });
+}
+
+if (copyDiffBtn) {
+  copyDiffBtn.addEventListener('click', () => {
+    const text = plainDiffText();
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      if (diffFeedback) {
+        diffFeedback.textContent = 'Copied!';
+        diffFeedback.style.display = '';
+        setTimeout(() => { diffFeedback.style.display = 'none'; }, 2000);
+      }
+    }).catch(() => {});
+  });
+}
+
+if (downloadDiffBtn) {
+  downloadDiffBtn.addEventListener('click', () => {
+    const text = plainDiffText();
+    if (!text) return;
+    const blob = new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'text-diff.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+    event.preventDefault();
+    compareTexts();
+  }
 });
 
 if (ignoreCase) {

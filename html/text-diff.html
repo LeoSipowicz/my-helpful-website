@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Text Diff - Compare Two Texts Online</title>
-  <meta name="description" content="Compare two texts online and see the differences instantly. Unified or side-by-side views highlight changed words. Ignore case or whitespace. Free and private." />
+  <meta name="description" content="Compare two texts or text files online. See differences unified or side by side, hide unchanged lines, and copy or download the diff. Free and private." />
   <link rel="canonical" href="https://www.helpful-website.com/html/text-diff.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Text Diff - Compare Two Texts Online" />
-  <meta property="og:description" content="Compare two texts online with a unified or side-by-side view. Changed words are highlighted, and you can ignore case or whitespace. Free and private." />
+  <meta property="og:description" content="Compare two texts or text files, hide unchanged lines, and copy or download a highlighted unified or side-by-side diff. Free and private." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/text-diff.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Text Diff - Compare Two Texts Online" />
-  <meta name="twitter:description" content="Compare two texts online with a unified or side-by-side view. Changed words are highlighted, and you can ignore case or whitespace. Free and private." />
+  <meta name="twitter:description" content="Compare two texts or text files, hide unchanged lines, and copy or download a highlighted unified or side-by-side diff. Free and private." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Text Diff",
     "applicationCategory": "UtilityApplication",
-    "description": "A browser-based tool to compare two texts and highlight differences.",
+    "description": "A browser-based tool to compare two texts or text files and highlight differences.",
     "operatingSystem": "All",
     "offers": {
       "@type": "Offer",
@@ -88,6 +88,20 @@
         "@type": "Answer",
         "text": "Unified is easier to copy into an email. Side by side is easier when you need to read both versions at the same line."
       }
+    },{
+      "@type": "Question",
+      "name": "Can I compare two text files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use Load file under either box to read a plain-text file into it. The file is read in your browser and never uploaded."
+      }
+    },{
+      "@type": "Question",
+      "name": "Can I copy or download the diff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Copy diff puts the comparison on your clipboard as plain text, and Download .txt saves it as a file."
+      }
     }]
   }
   </script>
@@ -118,6 +132,53 @@
       margin-bottom: 1rem;
     }
     .diff-options .checkbox-label { margin-bottom: 0; }
+    .file-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .file-row .file-btn {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border: 2px solid var(--onyx);
+      color: var(--onyx);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      cursor: pointer;
+      margin: 0;
+    }
+    .file-row .file-btn:hover,
+    .file-row:focus-within .file-btn { background: var(--onyx); color: var(--sand); }
+    .file-row:focus-within .file-btn { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .file-name { font-size: 0.8rem; opacity: 0.75; overflow-wrap: anywhere; }
+    .diff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .diff-feedback {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
     .view-toggle { display: flex; gap: 0.5rem; margin-left: auto; }
     .view-btn { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
     .view-btn.active { background: var(--onyx); color: var(--sand); }
@@ -320,16 +381,26 @@
     </nav>
     <section>
       <h2>Text Diff</h2>
-      <p>Paste two versions of a text below and click Compare. Choose a unified or side-by-side view, see changed words highlighted inside each line, and ignore case or whitespace when those differences do not matter. Everything runs in your browser, so your text is never sent to a server.</p>
+      <p>Paste two versions of a text below or load text files, then click Compare. Choose a unified or side-by-side view, hide unchanged lines, see changed words highlighted inside each line, and copy or download the result. Everything runs in your browser, so your text is never sent to a server.</p>
     </section>
 
     <section>
       <div class="diff-grid">
         <div class="form-group">
+          <div class="file-row">
+            <label class="file-btn" for="file-a">Load file</label>
+            <input type="file" id="file-a" class="file-input" accept=".txt,.md,.csv,.json,.log,.xml,text/*" />
+            <span id="file-a-name" class="file-name"></span>
+          </div>
           <label for="input-a">Original Text</label>
           <textarea id="input-a" rows="10" placeholder="Paste the original text here"></textarea>
         </div>
         <div class="form-group">
+          <div class="file-row">
+            <label class="file-btn" for="file-b">Load file</label>
+            <input type="file" id="file-b" class="file-input" accept=".txt,.md,.csv,.json,.log,.xml,text/*" />
+            <span id="file-b-name" class="file-name"></span>
+          </div>
           <label for="input-b">Modified Text</label>
           <textarea id="input-b" rows="10" placeholder="Paste the modified text here"></textarea>
         </div>
@@ -338,6 +409,7 @@
       <div class="diff-options">
         <label class="checkbox-label"><input type="checkbox" id="ignore-case" /> Ignore case</label>
         <label class="checkbox-label"><input type="checkbox" id="ignore-whitespace" /> Ignore whitespace</label>
+        <label class="checkbox-label"><input type="checkbox" id="hide-unchanged" /> Hide unchanged lines</label>
         <div class="view-toggle" role="group" aria-label="Diff view">
           <button type="button" class="view-btn active" data-view="unified" aria-pressed="true">Unified</button>
           <button type="button" class="view-btn" data-view="side" aria-pressed="false">Side by side</button>
@@ -358,15 +430,21 @@
         <span><span class="legend-chip legend-remove">&minus;</span> Removed from the original</span>
         <span><span class="legend-chip legend-same"> </span> Unchanged</span>
       </div>
+      <div class="diff-actions" id="diff-actions" style="display:none;">
+        <button type="button" id="copy-diff-btn">Copy diff</button>
+        <button type="button" id="download-diff-btn">Download .txt</button>
+        <span class="diff-feedback" id="diff-feedback" aria-live="polite" style="display:none;"></span>
+      </div>
       <div class="diff-result" id="diff-result" role="region" aria-label="Diff result" style="display:none;"></div>
     </section>
 
     <section class="tool-guide">
       <h2>How to compare two texts</h2>
       <ol>
-        <li>Paste the original text and the revised text into the two boxes.</li>
+        <li>Paste the original text and the revised text into the two boxes, or use Load file to read a text file on either side.</li>
         <li>Choose <strong>Unified</strong> for one continuous view or <strong>Side by side</strong> to line up both versions.</li>
-        <li>Turn on <strong>Ignore case</strong> or <strong>Ignore whitespace</strong> when those differences should not count, then select Compare.</li>
+        <li>Turn on <strong>Ignore case</strong>, <strong>Ignore whitespace</strong>, or <strong>Hide unchanged lines</strong> to focus on the differences that matter.</li>
+        <li>Select Compare, or press Ctrl+Enter, then copy or download the diff.</li>
       </ol>
       <h3>Common questions</h3>
       <dl class="tool-faq">
@@ -376,6 +454,10 @@
         <dd>The tool compares normal documents quickly. Very large inputs switch to a simpler comparison and show a warning, so compare a few thousand lines at a time for the most precise result.</dd>
         <dt>Which view should I use?</dt>
         <dd>Unified is easier to copy into an email. Side by side is easier when you need to read both versions at the same line.</dd>
+        <dt>Can I compare two text files?</dt>
+        <dd>Yes. Use Load file under either box to read a plain-text file into it. The file is read in your browser and never uploaded.</dd>
+        <dt>Can I copy or download the diff?</dt>
+        <dd>Yes. Copy diff puts the comparison on your clipboard as plain text, and Download .txt saves it as a file.</dd>
       </dl>
     </section>
 

@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'text-case-converter': 'uppercase lowercase title sentence camel snake kebab',
       'word-counter': 'words characters reading time speaking time keyword density character limit twitter sms social media seo meta description',
       'text-cleaner': 'clean text remove duplicate blank lines sort trim whitespace reverse number lines deduplicate list',
-      'text-diff': 'compare difference diff two texts',
+      'text-diff': 'compare difference diff two texts file upload changes only hide unchanged copy download',
       'regex-tester': 'regex regular expression pattern match replace capture group',
       'lorem-ipsum': 'placeholder dummy text generator',
       'list-randomizer': 'random picker name shuffle draw raffle winner giveaway without repeats save saved undo history',
