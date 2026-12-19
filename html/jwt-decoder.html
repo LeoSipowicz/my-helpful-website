@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>JWT Decoder - Decode &amp; Verify JSON Web Tokens Free</title>
+  <meta name="description" content="Decode a JWT header and payload in your browser. Check expiry and other time claims, inspect the JSON, and verify HMAC signatures locally." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/jwt-decoder.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="JWT Decoder - Decode &amp; Verify JSON Web Tokens Free" />
+  <meta property="og:description" content="Decode a JWT header and payload in your browser. Check expiry and other time claims, inspect the JSON, and verify HMAC signatures locally." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/jwt-decoder.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JWT Decoder - Decode &amp; Verify JSON Web Tokens Free" />
+  <meta name="twitter:description" content="Decode a JWT header and payload in your browser. Check expiry and other time claims, inspect the JSON, and verify HMAC signatures locally." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JWT Decoder",
+      "item": "https://www.helpful-website.com/html/jwt-decoder.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JWT Decoder",
+    "applicationCategory": "DeveloperApplication",
+    "description": "A browser-based JWT decoder that pretty-prints the header and payload, explains time claims, and verifies HS256, HS384, and HS512 signatures locally.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "What is a JWT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A JSON Web Token is a compact string with three Base64url parts separated by dots: a header, a payload of claims, and a signature. Servers use it to prove who a request belongs to without keeping a session on the server."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is a JWT encrypted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The header and payload are only Base64url encoded, so anyone who holds the token can read them. Encryption is a separate format called JWE. Treat a JWT like a password and never put secrets in its claims."
+      }
+    },{
+      "@type": "Question",
+      "name": "Why does my token show as expired or not active yet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The exp claim sets the time a token stops being valid and nbf sets the earliest time it can be used. Both are Unix timestamps in seconds. A server should reject a token when the current time is past exp or before nbf."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does this tool upload my token or signing secret?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Decoding and HMAC verification run in your browser, so the token and secret are not sent to a server. Verification uses your browser's built-in Web Crypto API. Signatures that need a public key (RS, ES, PS) are not verified here."
+      }
+    }]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    #jwt-input {
+      min-height: 7rem;
+      resize: vertical;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+    .jwt-message {
+      border: 2px solid #c0392b;
+      color: #c0392b;
+      padding: 0.65rem 0.85rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+    .jwt-message[hidden],
+    .jwt-result[hidden],
+    .jwt-times[hidden] { display: none; }
+    .jwt-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 1rem;
+    }
+    .jwt-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border: 2px solid var(--onyx);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+    .jwt-badge-neutral { background: var(--sand); color: var(--onyx); }
+    .jwt-badge-valid { background: #2e7d32; border-color: #2e7d32; color: var(--sand); }
+    .jwt-badge-invalid { background: #c0392b; border-color: #c0392b; color: var(--sand); }
+    .jwt-badge-warning { background: var(--blue); border-color: var(--blue); color: var(--sand); }
+    .jwt-times {
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+    }
+    .jwt-times li {
+      margin: 0;
+      border: 2px solid var(--onyx);
+      padding: 0.5rem 0.65rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .jwt-time-label,
+    .jwt-time-value,
+    .jwt-time-rel { display: block; }
+    .jwt-time-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .jwt-time-rel { opacity: 0.75; }
+    .jwt-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .jwt-panel {
+      border: 2px solid var(--onyx);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .jwt-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 2px solid var(--onyx);
+    }
+    .jwt-panel-head h3 { margin: 0; font-size: 1rem; }
+    .jwt-panel-head button { padding: 0.25rem 0.55rem; font-size: 0.72rem; }
+    .jwt-code {
+      margin: 0;
+      padding: 0.75rem;
+      background: rgba(21, 21, 21, 0.04);
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      flex: 1;
+    }
+    .jwt-code code { font-family: inherit; background: none; padding: 0; }
+    .jwt-copy-status {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .jwt-copy-status:empty { display: none; }
+    .jwt-verify {
+      border: 2px solid var(--onyx);
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .jwt-verify h3 { margin-top: 0; }
+    .jwt-verify-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .jwt-verify-row .form-group { flex: 1 1 220px; margin-bottom: 0; min-width: 0; }
+    .jwt-verify-row .form-group input { margin-bottom: 0; }
+    .jwt-verify-row button { flex: none; }
+    .jwt-verify-result { margin: 0.75rem 0 0; font-weight: bold; min-height: 1.4em; }
+    .jwt-verify-result.is-valid { color: #2e7d32; }
+    .jwt-verify-result.is-invalid { color: #c0392b; }
+    .jwt-verify-note { font-size: 0.85rem; margin: 0.35rem 0 0; }
+    .jwt-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .jwt-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .jwt-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .jwt-guide ol { margin: 0 0 0 1.25rem; }
+    .jwt-guide li { margin-bottom: 0.35rem; }
+    .jwt-faq { margin: 0; }
+    .jwt-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .jwt-faq dd { margin: 0.2rem 0 0 0; }
+    .jwt-table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--onyx);
+      margin: 0.75rem 0 0.5rem;
+    }
+    .jwt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .jwt-table th,
+    .jwt-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21, 21, 21, 0.15);
+    }
+    .jwt-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .jwt-table tr:last-child td { border-bottom: none; }
+    .jwt-table td:first-child {
+      white-space: nowrap;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+    }
+    @media (max-width: 640px) {
+      .jwt-panels { grid-template-columns: 1fr; }
+      .jwt-verify-row { align-items: stretch; }
+      .jwt-verify-row button { width: 100%; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+<li><a href="image-converter.html">Image Converter</a></li>
+<li><a href="image-compressor.html">Image Compressor</a></li>
+<li><a href="color-palette.html">Color Palette</a></li>
+<li><a href="color-replacer.html">Color Replacer</a></li>
+<li><a href="image-cropper.html">Image Cropper</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+<li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+<li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+<li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="calculator.html">Scientific Calculator</a></li>
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+<li><a href="base64-encoder.html">Base64 Encoder</a></li>
+<li><a href="url-encoder.html">URL Encoder</a></li>
+<li><a href="html-entity-encoder.html">HTML Entities</a></li>
+<li><a href="jwt-decoder.html">JWT Decoder</a></li>
+<li><a href="uuid-generator.html">UUID Generator</a></li>
+<li><a href="color-converter.html">Color Converter</a></li>
+<li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+<li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+<li><a href="markdown-editor.html">Markdown Editor</a></li>
+<li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+<li><a href="number-base-converter.html">Number Base Converter</a></li>
+<li><a href="random-number-generator.html">Random Number Generator</a></li>
+<li><a href="date-calculator.html">Date Calculator</a></li>
+<li><a href="age-calculator.html">Age Calculator</a></li>
+<li><a href="qr-code-generator.html">QR Code Generator</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+<li><a href="compound-interest.html">Compound Interest</a></li>
+<li><a href="loan-calculator.html">Loan Calculator</a></li>
+<li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+<li><a href="tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+<li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">JWT Decoder</span></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2>JWT Decoder</h2>
+      <p>Paste a JSON Web Token to decode its header and payload, check when it expires, and verify an HMAC signature. Everything runs in your browser, so the token and secret are never uploaded.</p>
+    </section>
+
+    <section>
+      <div class="form-group">
+        <label for="jwt-input">JWT</label>
+        <textarea id="jwt-input" rows="5" placeholder="Paste a JWT here. A leading Bearer prefix and line breaks are ignored." spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="jwt-example" class="btn-primary">Load Example</button>
+        <button type="button" id="jwt-clear">Clear</button>
+      </div>
+      <p class="jwt-message" id="jwt-message" role="alert" hidden></p>
+
+      <div class="jwt-result" id="jwt-result" hidden>
+        <div class="jwt-summary" id="jwt-summary"></div>
+        <ul class="jwt-times" id="jwt-times" hidden></ul>
+
+        <div class="jwt-panels">
+          <div class="jwt-panel">
+            <div class="jwt-panel-head">
+              <h3>Header</h3>
+              <button type="button" id="jwt-copy-header" aria-label="Copy header JSON">Copy</button>
+            </div>
+            <pre class="jwt-code"><code id="jwt-header"></code></pre>
+          </div>
+          <div class="jwt-panel">
+            <div class="jwt-panel-head">
+              <h3>Payload</h3>
+              <button type="button" id="jwt-copy-payload" aria-label="Copy payload JSON">Copy</button>
+            </div>
+            <pre class="jwt-code"><code id="jwt-payload"></code></pre>
+          </div>
+        </div>
+        <p class="jwt-copy-status" id="jwt-copy-status" role="status" aria-live="polite"></p>
+
+        <div class="jwt-verify">
+          <h3>Verify signature</h3>
+          <div class="jwt-verify-row">
+            <div class="form-group">
+              <label for="jwt-secret">Signing secret (HMAC)</label>
+              <input type="password" id="jwt-secret" placeholder="Enter the secret used to sign the token" autocomplete="off" spellcheck="false" />
+            </div>
+            <button type="button" id="jwt-verify" class="btn-primary">Verify signature</button>
+          </div>
+          <p class="jwt-verify-result" id="jwt-verify-result" role="status" aria-live="polite"></p>
+          <p class="jwt-verify-note" id="jwt-verify-note">Supports HS256, HS384, and HS512 tokens. The example token uses the demo secret helpful-website-demo-secret.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="jwt-guide">
+      <h2>How to decode a JWT</h2>
+      <ol>
+        <li>Paste the token into the box. A leading "Bearer " and line breaks are ignored.</li>
+        <li>Read the header and payload. The header names the algorithm, and the payload holds the claims.</li>
+        <li>Check the time claims. The status badges show whether the token is expired or not active yet.</li>
+        <li>For HS256, HS384, or HS512, enter the signing secret and click Verify signature to check the HMAC locally.</li>
+      </ol>
+
+      <h3>What is inside a JWT</h3>
+      <p>Each part is Base64url encoded, a variant of Base64 that uses - and _ instead of + and / and drops the padding. The header and payload are JSON. The signature is made from the first two parts with a secret or private key, so changing a claim breaks the signature. Decoding a token does not prove it is genuine, so verify the signature and claims before trusting it.</p>
+
+      <h3>Registered claims to check</h3>
+      <p>These claim names are defined by the JWT standard and appear in most tokens.</p>
+      <div class="jwt-table-wrap">
+        <table class="jwt-table">
+          <thead>
+            <tr><th>Claim</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>iss</td><td>Who issued the token</td></tr>
+            <tr><td>sub</td><td>The subject, usually a user ID</td></tr>
+            <tr><td>aud</td><td>Who the token is meant for, such as your API</td></tr>
+            <tr><td>exp</td><td>Expiration time in Unix seconds</td></tr>
+            <tr><td>nbf</td><td>Earliest time the token can be used, in Unix seconds</td></tr>
+            <tr><td>iat</td><td>Time the token was issued, in Unix seconds</td></tr>
+            <tr><td>jti</td><td>Unique token ID, useful for preventing replay</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Is it safe to decode a JWT here?</h3>
+      <p>Decoding and HMAC verification run in your browser, so the token and secret are not sent anywhere. The page still loads its normal analytics and ad scripts, so use the same caution you would with any online tool when handling production tokens.</p>
+
+      <h3>Questions</h3>
+      <dl class="jwt-faq">
+        <dt>What is a JWT?</dt>
+        <dd>A JSON Web Token is a compact string with three Base64url parts separated by dots: a header, a payload of claims, and a signature. Servers use it to prove who a request belongs to without keeping a session on the server.</dd>
+        <dt>Is a JWT encrypted?</dt>
+        <dd>No. The header and payload are only Base64url encoded, so anyone who holds the token can read them. Encryption is a separate format called JWE. Treat a JWT like a password and never put secrets in its claims.</dd>
+        <dt>Why does my token show as expired or not active yet?</dt>
+        <dd>The exp claim sets the time a token stops being valid and nbf sets the earliest time it can be used. Both are Unix timestamps in seconds. A server should reject a token when the current time is past exp or before nbf.</dd>
+        <dt>Does this tool upload my token or signing secret?</dt>
+        <dd>No. Decoding and HMAC verification run in your browser, so the token and secret are not sent to a server. Verification uses your browser's built-in Web Crypto API. Signatures that need a public key (RS, ES, PS) are not verified here.</dd>
+      </dl>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="base64-encoder.html">Base64 Encoder</a>
+          <span>Encode or decode the Base64url segments of a token.</span>
+        </li>
+        <li>
+          <a href="timestamp-converter.html">Timestamp Converter</a>
+          <span>Convert exp, nbf, and iat values to readable dates.</span>
+        </li>
+        <li>
+          <a href="hash-generator.html">Hash Generator</a>
+          <span>Generate MD5, SHA-1, SHA-256, and SHA-512 digests.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/jwt-decoder.js"></script>
+</body>
+</html>
