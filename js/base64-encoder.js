@@ -49,8 +49,8 @@ function toUrlSafe(base64) {
   return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
-function fromUrlSafe(base64) {
-  let str = base64.replace(/-/g, '+').replace(/_/g, '/');
+function normalizeBase64(base64) {
+  let str = base64.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
   while (str.length % 4 !== 0) {
     str += '=';
   }
@@ -70,7 +70,7 @@ function encodeBase64() {
       base64 = toUrlSafe(base64);
     }
     outputText.value = base64;
-    updateCharInfo(base64.length, text.length);
+    updateCharInfo(text.length, base64.length);
   } catch (err) {
     outputText.value = 'Error: ' + err.message;
     updateCharInfo(0, 0);
@@ -82,11 +82,7 @@ function decodeBase64() {
   if (!text) return;
 
   try {
-    let base64 = text;
-    // Auto-detect URL-safe by checking for - or _
-    if (base64.includes('-') || base64.includes('_')) {
-      base64 = fromUrlSafe(base64);
-    }
+    const base64 = normalizeBase64(text);
     const bytes = base64ToBytes(base64);
     const decoded = bytesToUtf8(bytes);
     outputText.value = decoded;
@@ -162,7 +158,10 @@ fileInput.addEventListener('change', e => {
   const reader = new FileReader();
   reader.onload = () => {
     lastFileBase64 = reader.result;
-    fileMeta.innerHTML = `Encoded <strong>${file.name}</strong> (${formatSize(file.size)}) to Base64 · ${lastFileBase64.length.toLocaleString()} characters`;
+    fileMeta.textContent = 'Encoded ';
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = file.name;
+    fileMeta.append(nameEl, ` (${formatSize(file.size)}) to Base64 · ${lastFileBase64.length.toLocaleString()} characters`);
     copyFileBtn.style.display = '';
   };
   reader.onerror = () => {
