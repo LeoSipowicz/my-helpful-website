@@ -14,7 +14,9 @@ const qualityRange = document.getElementById('quality-range');
 const qualityValue = document.getElementById('quality-value');
 const formatNote = document.getElementById('format-note');
 const resultInfo = document.getElementById('result-info');
-const scaleButtons = document.querySelectorAll('.scale-btn');
+const scaleButtons = document.querySelectorAll('.scale-btn[data-scale]');
+const presetButtons = document.querySelectorAll('.scale-btn[data-width]');
+const cropFill = document.getElementById('crop-fill');
 
 const FORMATS = {
   png: { mime: 'image/png', label: 'PNG', fillWhite: false },
@@ -94,6 +96,22 @@ function getTarget() {
   return { w: w, h: h };
 }
 
+function getSourceRect(target) {
+  const sw = originalImage.naturalWidth;
+  const sh = originalImage.naturalHeight;
+  if (!cropFill || !cropFill.checked) {
+    return { x: 0, y: 0, w: sw, h: sh };
+  }
+  const sourceAspect = sw / sh;
+  const targetAspect = target.w / target.h;
+  if (sourceAspect > targetAspect) {
+    const w = sh * targetAspect;
+    return { x: (sw - w) / 2, y: 0, w: w, h: sh };
+  }
+  const h = sw / targetAspect;
+  return { x: 0, y: (sh - h) / 2, w: sw, h: h };
+}
+
 function renderPreview(target) {
   if (!originalImage) return;
   const limit = 1400;
@@ -105,6 +123,7 @@ function renderPreview(target) {
   canvas.height = ph;
 
   const fmt = currentFormat();
+  const src = getSourceRect(target);
   ctx.clearRect(0, 0, pw, ph);
   if (fmt.fillWhite) {
     ctx.fillStyle = '#ffffff';
@@ -112,7 +131,7 @@ function renderPreview(target) {
   }
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(originalImage, 0, 0, pw, ph);
+  ctx.drawImage(originalImage, src.x, src.y, src.w, src.h, 0, 0, pw, ph);
 }
 
 function buildOutput() {
@@ -141,7 +160,8 @@ function buildOutput() {
   ectx.imageSmoothingQuality = 'high';
 
   try {
-    ectx.drawImage(originalImage, 0, 0, target.w, target.h);
+    const src = getSourceRect(target);
+    ectx.drawImage(originalImage, src.x, src.y, src.w, src.h, 0, 0, target.w, target.h);
   } catch (err) {
     releaseOutput();
     downloadBtn.disabled = true;
@@ -276,6 +296,22 @@ scaleButtons.forEach(btn => {
     applyScale(parseInt(btn.dataset.scale, 10));
   });
 });
+
+presetButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!originalImage) return;
+    widthInput.value = btn.dataset.width;
+    heightInput.value = btn.dataset.height;
+    lockAspect.checked = false;
+    refresh(true);
+  });
+});
+
+if (cropFill) {
+  cropFill.addEventListener('change', () => {
+    refresh(true);
+  });
+}
 
 downloadBtn.addEventListener('click', () => {
   if (!outputUrl) return;

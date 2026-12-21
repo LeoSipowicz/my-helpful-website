@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!nav || !header) return;
 
     const KEYWORDS = {
-      'image-resizer': 'resize scale dimensions pixels',
+      'image-resizer': 'resize scale dimensions pixels preset instagram youtube thumbnail crop fill',
       'image-converter': 'png jpg jpeg webp format convert',
       'image-compressor': 'compress reduce file size quality',
       'color-palette': 'extract colors colours palette hex from image',

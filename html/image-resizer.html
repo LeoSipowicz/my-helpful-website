@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Image Resizer - Free Online Image Resizing Tool</title>
-  <meta name="description" content="Resize images online for free. Set an exact width and height or a percentage, then download as PNG, JPEG, or WebP. Everything runs privately in your browser." />
+  <meta name="description" content="Resize images online for free. Use social media presets or exact dimensions, crop to fill, then download as PNG, JPEG, or WebP. Runs privately in your browser." />
   <link rel="canonical" href="https://www.helpful-website.com/html/image-resizer.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Image Resizer - Free Online Image Resizing Tool" />
-  <meta property="og:description" content="Resize images online for free. Set an exact width and height or a percentage, then download as PNG, JPEG, or WebP. Everything runs privately in your browser." />
+  <meta property="og:description" content="Resize images online for free. Use social media presets or exact dimensions, crop to fill, then download as PNG, JPEG, or WebP. Runs privately in your browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/image-resizer.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Image Resizer - Free Online Image Resizing Tool" />
-  <meta name="twitter:description" content="Resize images online for free. Set an exact width and height or a percentage, then download as PNG, JPEG, or WebP. Everything runs privately in your browser." />
+  <meta name="twitter:description" content="Resize images online for free. Use social media presets or exact dimensions, crop to fill, then download as PNG, JPEG, or WebP. Runs privately in your browser." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Image Resizer",
     "applicationCategory": "MultimediaApplication",
-    "description": "A browser-based tool to resize images to exact dimensions or a percentage and export as PNG, JPEG, or WebP.",
+    "description": "A browser-based tool to resize images to exact dimensions, social media presets, or a percentage, with optional crop to fill, and export as PNG, JPEG, or WebP.",
     "operatingSystem": "All",
     "browserRequirements": "Requires browser with Canvas API support",
     "offers": {
@@ -87,7 +87,7 @@
       "name": "What size should I use for social media?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An Instagram post is 1080 x 1080, a story or Reel is 1080 x 1920, a YouTube thumbnail is 1280 x 720, and an X post image is 1600 x 900. Enter those numbers directly or use a scale button from a larger source."
+        "text": "The preset row sets Instagram post (1080 x 1080), Instagram story or Reel (1080 x 1920), YouTube thumbnail (1280 x 720), X post (1600 x 900), LinkedIn banner (1584 x 396), and HD (1920 x 1080) sizes in one click. You can also enter any size directly or use a scale button."
       }
     },{
       "@type": "Question",
@@ -95,6 +95,13 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. Resizing runs in your browser with the Canvas API, so the image stays on your device."
+      }
+    },{
+      "@type": "Question",
+      "name": "What does Crop to fill do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the target shape differs from the image, Crop to fill trims the center of the image to match the target shape instead of stretching it. Turn it off to keep the whole image, which may distort it when the proportions differ."
       }
     }]
   }
@@ -106,13 +113,14 @@
       margin-top: 0.5rem;
       margin-bottom: 0;
     }
-    .scale-row {
+    .scale-row, .preset-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
       margin-bottom: 1rem;
     }
+    .preset-row .scale-btn { padding: 0.35rem 0.65rem; }
     .scale-label {
       font-family: Impact, sans-serif;
       text-transform: uppercase;
@@ -253,6 +261,15 @@
           <input type="number" id="height-input" min="1" max="16384" step="1" />
         </div>
       </div>
+      <div class="preset-row">
+        <span class="scale-label">Presets</span>
+        <button type="button" class="scale-btn" data-width="1080" data-height="1080">Instagram post 1080 x 1080</button>
+        <button type="button" class="scale-btn" data-width="1080" data-height="1920">Instagram story 1080 x 1920</button>
+        <button type="button" class="scale-btn" data-width="1280" data-height="720">YouTube thumbnail 1280 x 720</button>
+        <button type="button" class="scale-btn" data-width="1600" data-height="900">X post 1600 x 900</button>
+        <button type="button" class="scale-btn" data-width="1584" data-height="396">LinkedIn banner 1584 x 396</button>
+        <button type="button" class="scale-btn" data-width="1920" data-height="1080">HD 1920 x 1080</button>
+      </div>
       <div class="scale-row">
         <span class="scale-label">Scale</span>
         <button type="button" class="scale-btn" data-scale="25">25%</button>
@@ -265,6 +282,10 @@
       <label class="checkbox-label">
         <input type="checkbox" id="lock-aspect" checked />
         Lock aspect ratio
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="crop-fill" />
+        Crop to fill (center crop instead of stretching)
       </label>
 
       <div class="form-row">
@@ -298,7 +319,8 @@
       <h2>How to resize an image</h2>
       <ol>
         <li>Upload a PNG, JPEG, or WebP image.</li>
-        <li>Enter a pixel width and height, or use a scale button. With Lock aspect ratio on, changing one side updates the other so the image does not stretch.</li>
+        <li>Pick a preset for social media or HD, or enter a pixel width and height. With Lock aspect ratio on, changing one side updates the other so the image does not stretch.</li>
+        <li>If the target shape differs from the image, turn on Crop to fill to trim the center instead of stretching. Presets turn off Lock aspect ratio so the exact dimensions are kept.</li>
         <li>Choose a format and quality, check the preview and file size, then download.</li>
       </ol>
       <h3>Resizing questions</h3>
@@ -308,7 +330,9 @@
         <dt>Which download format should I choose?</dt>
         <dd>PNG keeps transparency and is lossless, so it suits logos and screenshots. JPEG produces smaller files for photos. WebP is often the smallest and supports transparency, but some older software may not open it.</dd>
         <dt>What size should I use for social media?</dt>
-        <dd>An Instagram post is 1080 x 1080, a story or Reel is 1080 x 1920, a YouTube thumbnail is 1280 x 720, and an X post image is 1600 x 900. Enter those numbers directly or use a scale button from a larger source.</dd>
+        <dd>The preset row sets Instagram post (1080 x 1080), Instagram story or Reel (1080 x 1920), YouTube thumbnail (1280 x 720), X post (1600 x 900), LinkedIn banner (1584 x 396), and HD (1920 x 1080) sizes in one click. You can also enter any size directly or use a scale button.</dd>
+        <dt>What does Crop to fill do?</dt>
+        <dd>When the target shape differs from the image, Crop to fill trims the center of the image to match the target shape instead of stretching it. Turn it off to keep the whole image, which may distort it when the proportions differ.</dd>
         <dt>Are my images uploaded to a server?</dt>
         <dd>No. Resizing runs in your browser with the Canvas API, so the image stays on your device.</dd>
       </dl>
