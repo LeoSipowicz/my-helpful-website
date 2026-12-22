@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'color-palette': 'extract colors colours palette hex from image',
       'color-replacer': 'replace recolor swap color in image',
       'image-cropper': 'crop trim cut image jpeg png webp export',
+      'aspect-ratio-calculator': 'aspect ratio dimensions width height 16:9 4:3 1:1 9:16 21:9 resolution size image video crop',
       'text-case-converter': 'uppercase lowercase title sentence camel snake kebab',
       'word-counter': 'words characters reading time speaking time keyword density character limit twitter sms social media seo meta description',
       'text-cleaner': 'clean text remove duplicate blank lines sort trim whitespace reverse number lines deduplicate list',

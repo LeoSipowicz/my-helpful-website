@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Aspect Ratio Calculator - Find &amp; Convert Image Ratios</title>
+  <meta name="description" content="Calculate the aspect ratio of any width and height, or find the missing width or height for a ratio like 16:9. Free and private in your browser." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/aspect-ratio-calculator.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Aspect Ratio Calculator - Find &amp; Convert Image Ratios" />
+  <meta property="og:description" content="Find the simplified ratio of any width and height, or calculate the missing dimension for ratios like 16:9 and 4:3." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/aspect-ratio-calculator.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aspect Ratio Calculator - Find &amp; Convert Image Ratios" />
+  <meta name="twitter:description" content="Find the simplified ratio of any width and height, or calculate the missing dimension for ratios like 16:9 and 4:3." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Image Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Aspect Ratio Calculator",
+      "item": "https://www.helpful-website.com/html/aspect-ratio-calculator.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aspect Ratio Calculator",
+    "applicationCategory": "MultimediaApplication",
+    "description": "A browser-based tool to simplify the aspect ratio of a width and height and calculate the missing width or height for any ratio.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How do I find the aspect ratio of an image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the width and height by their greatest common divisor. For example, 1920 and 1080 both divide by 120, giving 16:9."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do I calculate a missing width or height?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the known side by the ratio. For a 16:9 image that is 1280 pixels wide, height is 1280 x 9 / 16 = 720 pixels."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does calculating an aspect ratio stretch the image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This calculator only gives you numbers and does not edit the image. If you resize an image to a different shape, use Crop to fill in the Image Resizer or crop to the ratio with the Image Cropper to keep proportions looking natural."
+      }
+    }]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .ar-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .ar-row .form-group { flex: 1 1 180px; min-width: 0; margin-bottom: 0; }
+    .ar-row input { margin-bottom: 0; }
+    .ar-times, .ar-colon {
+      font-family: Impact, sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      padding-bottom: 0.65rem;
+    }
+    .ar-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .ar-preset { padding: 0.4rem 0.8rem; }
+    .ar-preset[aria-pressed="true"] { background: var(--onyx); color: var(--sand); }
+    .ar-result {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      border: 3px solid var(--onyx);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .ar-result[hidden] { display: none; }
+    .ar-big {
+      display: block;
+      font-family: Impact, sans-serif;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .ar-mid {
+      display: block;
+      font-family: Impact, sans-serif;
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+    .ar-label {
+      display: block;
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .ar-error {
+      color: #a5281c;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    .ar-error[hidden] { display: none; }
+    .ar-note { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1rem; }
+    .ar-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .ar-feedback {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+    .ar-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .ar-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .ar-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .ar-guide ol { margin: 0 0 0 1.25rem; }
+    .ar-table-wrap { overflow-x: auto; border: 2px solid var(--onyx); margin: 0.75rem 0 0.5rem; }
+    .ar-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .ar-table th,
+    .ar-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .ar-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .ar-table tr:last-child td { border-bottom: none; }
+    .ar-faq { margin: 0; }
+    .ar-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .ar-faq dd { margin: 0.2rem 0 0 0; }
+    @media (max-width: 640px) {
+      .ar-big { font-size: 2rem; }
+      .ar-mid { font-size: 1.5rem; }
+      .ar-result { gap: 1rem; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+            <li><a href="image-converter.html">Image Converter</a></li>
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="color-palette.html">Color Palette</a></li>
+            <li><a href="color-replacer.html">Color Replacer</a></li>
+            <li><a href="image-cropper.html">Image Cropper</a></li>
+            <li><a href="aspect-ratio-calculator.html">Aspect Ratio Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+            <li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+            <li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="calculator.html">Scientific Calculator</a></li>
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+            <li><a href="base64-encoder.html">Base64 Encoder</a></li>
+            <li><a href="url-encoder.html">URL Encoder</a></li>
+            <li><a href="html-entity-encoder.html">HTML Entities</a></li>
+            <li><a href="jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="uuid-generator.html">UUID Generator</a></li>
+            <li><a href="color-converter.html">Color Converter</a></li>
+            <li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+            <li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+            <li><a href="markdown-editor.html">Markdown Editor</a></li>
+            <li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+            <li><a href="number-base-converter.html">Number Base Converter</a></li>
+            <li><a href="random-number-generator.html">Random Number Generator</a></li>
+            <li><a href="date-calculator.html">Date Calculator</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+            <li><a href="tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+            <li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Image Tools</span></li>
+        <li><span aria-current="page">Aspect Ratio Calculator</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Aspect Ratio Calculator</h2>
+      <p>Find the simplified ratio of any width and height, or calculate the width or height you need for a ratio such as 16:9. Everything runs in your browser.</p>
+    </section>
+
+    <section>
+      <h3>Find the ratio from width and height</h3>
+      <div class="ar-row">
+        <div class="form-group">
+          <label for="ar-source-w">Width</label>
+          <input type="number" id="ar-source-w" value="1920" min="0" step="any" inputmode="decimal" />
+        </div>
+        <span class="ar-times" aria-hidden="true">x</span>
+        <div class="form-group">
+          <label for="ar-source-h">Height</label>
+          <input type="number" id="ar-source-h" value="1080" min="0" step="any" inputmode="decimal" />
+        </div>
+      </div>
+      <p id="ar-source-error" class="ar-error" hidden>Enter a width and height greater than zero.</p>
+      <div class="ar-result" id="ar-source-result">
+        <div>
+          <span class="ar-big" id="ar-ratio">16:9</span>
+          <span class="ar-label">Simplified ratio</span>
+        </div>
+        <div>
+          <span class="ar-mid" id="ar-decimal">1.778</span>
+          <span class="ar-label">Width to height</span>
+        </div>
+      </div>
+      <div class="ar-actions">
+        <button type="button" id="ar-use-ratio">Use this ratio</button>
+        <button type="button" id="ar-copy-ratio">Copy ratio</button>
+        <span id="ar-copy-ratio-feedback" class="ar-feedback" style="display:none">Copied!</span>
+      </div>
+    </section>
+
+    <section>
+      <h3>Calculate a width or height</h3>
+      <div class="ar-presets" role="group" aria-label="Common aspect ratios">
+        <button type="button" class="ar-preset" data-rw="1" data-rh="1" aria-pressed="false">1:1</button>
+        <button type="button" class="ar-preset" data-rw="4" data-rh="3" aria-pressed="false">4:3</button>
+        <button type="button" class="ar-preset" data-rw="3" data-rh="2" aria-pressed="false">3:2</button>
+        <button type="button" class="ar-preset" data-rw="16" data-rh="9" aria-pressed="true">16:9</button>
+        <button type="button" class="ar-preset" data-rw="9" data-rh="16" aria-pressed="false">9:16</button>
+        <button type="button" class="ar-preset" data-rw="3" data-rh="4" aria-pressed="false">3:4</button>
+        <button type="button" class="ar-preset" data-rw="2" data-rh="3" aria-pressed="false">2:3</button>
+        <button type="button" class="ar-preset" data-rw="21" data-rh="9" aria-pressed="false">21:9</button>
+      </div>
+      <div class="ar-row">
+        <div class="form-group">
+          <label for="ar-ratio-w">Ratio width</label>
+          <input type="number" id="ar-ratio-w" value="16" min="0" step="any" inputmode="decimal" />
+        </div>
+        <span class="ar-colon" aria-hidden="true">:</span>
+        <div class="form-group">
+          <label for="ar-ratio-h">Ratio height</label>
+          <input type="number" id="ar-ratio-h" value="9" min="0" step="any" inputmode="decimal" />
+        </div>
+      </div>
+      <div class="ar-row">
+        <div class="form-group">
+          <label for="ar-target-w">Width (px)</label>
+          <input type="number" id="ar-target-w" value="1920" min="0" step="1" inputmode="numeric" />
+        </div>
+        <span class="ar-times" aria-hidden="true">x</span>
+        <div class="form-group">
+          <label for="ar-target-h">Height (px)</label>
+          <input type="number" id="ar-target-h" value="1080" min="0" step="1" inputmode="numeric" />
+        </div>
+      </div>
+      <p id="ar-target-error" class="ar-error" hidden>Enter a ratio and a width or height greater than zero.</p>
+      <p class="ar-note">Edit either dimension to calculate the other. Pixel sizes are rounded to the nearest whole number. Choosing a preset keeps the current width and updates the height.</p>
+      <div class="ar-result" id="ar-target-result">
+        <div>
+          <span class="ar-big" id="ar-size">1920 x 1080</span>
+          <span class="ar-label" id="ar-size-label">Pixel size at 16:9</span>
+        </div>
+      </div>
+      <div class="ar-actions">
+        <button type="button" id="ar-swap">Swap ratio</button>
+        <button type="button" id="ar-copy-size">Copy size</button>
+        <span id="ar-copy-size-feedback" class="ar-feedback" style="display:none">Copied!</span>
+      </div>
+    </section>
+
+    <section class="ar-guide">
+      <h2>How to use an aspect ratio</h2>
+      <ol>
+        <li>Enter any width and height to see the simplified ratio. For example, 1920 x 1080 simplifies to 16:9.</li>
+        <li>Choose a common ratio or type your own, then enter one dimension to calculate the other.</li>
+        <li>Use the result with the Image Resizer for exact pixel sizes or the Image Cropper to cut an image to the shape.</li>
+      </ol>
+
+      <h3>Common aspect ratios</h3>
+      <div class="ar-table-wrap">
+        <table class="ar-table">
+          <thead>
+            <tr>
+              <th>Ratio</th>
+              <th>Common use</th>
+              <th>Example size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1:1</td>
+              <td>Profile photos, square posts</td>
+              <td>1080 x 1080</td>
+            </tr>
+            <tr>
+              <td>4:3</td>
+              <td>Presentations, compact cameras</td>
+              <td>1600 x 1200</td>
+            </tr>
+            <tr>
+              <td>3:2</td>
+              <td>DSLR photos, 6 x 4 prints</td>
+              <td>3000 x 2000</td>
+            </tr>
+            <tr>
+              <td>16:9</td>
+              <td>YouTube, monitors, HD video</td>
+              <td>1920 x 1080</td>
+            </tr>
+            <tr>
+              <td>9:16</td>
+              <td>Stories, Shorts, Reels</td>
+              <td>1080 x 1920</td>
+            </tr>
+            <tr>
+              <td>21:9</td>
+              <td>Ultrawide monitors, cinema</td>
+              <td>2560 x 1080</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Questions</h3>
+      <dl class="ar-faq">
+        <dt>How do I find the aspect ratio of an image?</dt>
+        <dd>Divide the width and height by their greatest common divisor. For example, 1920 and 1080 both divide by 120, giving 16:9.</dd>
+        <dt>How do I calculate a missing width or height?</dt>
+        <dd>Multiply the known side by the ratio. For a 16:9 image that is 1280 pixels wide, height is 1280 x 9 / 16 = 720 pixels.</dd>
+        <dt>Does calculating an aspect ratio stretch the image?</dt>
+        <dd>No. This calculator only gives you numbers and does not edit the image. If you resize an image to a different shape, use Crop to fill in the Image Resizer or crop to the ratio with the Image Cropper to keep proportions looking natural.</dd>
+      </dl>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="image-cropper.html">Image Cropper</a>
+          <span>Crop a photo to the ratio you calculated.</span>
+        </li>
+        <li>
+          <a href="image-resizer.html">Image Resizer</a>
+          <span>Resize an image to the exact width and height.</span>
+        </li>
+        <li>
+          <a href="image-converter.html">Image Converter</a>
+          <span>Convert the resized image to PNG, JPEG, or WebP.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/aspect-ratio-calculator.js"></script>
+</body>
+</html>
