@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'color-contrast-checker': 'contrast wcag accessibility readability text background ratio',
       'gradient-generator': 'gradient css linear radial background color stops angle designer hero',
       'markdown-editor': 'markdown preview html',
-      'timestamp-converter': 'unix epoch time date',
+      'timestamp-converter': 'unix epoch time date timestamp to date date to timestamp seconds milliseconds iso 8601 2038',
       'number-base-converter': 'binary octal decimal hex',
       'random-number-generator': 'random number dice range',
       'date-calculator': 'days between dates duration',

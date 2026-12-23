@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Unix Timestamp Converter - Free Online Epoch Time Converter</title>
-  <meta name="description" content="Convert Unix timestamps to human-readable dates and vice versa online for free. See the current epoch time live. No server uploads." />
+  <meta name="description" content="Convert Unix timestamps to dates and dates to Unix time in seconds or milliseconds. See the live epoch, ISO 8601 output, and common timestamps." />
   <link rel="canonical" href="https://www.helpful-website.com/html/timestamp-converter.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Unix Timestamp Converter - Free Online Epoch Time Converter" />
-  <meta property="og:description" content="Convert Unix timestamps to human-readable dates and vice versa online for free. See the current epoch time live. No data sent to any server." />
+  <meta property="og:description" content="Convert Unix timestamps to dates and dates to Unix time in seconds or milliseconds. See the live epoch, ISO 8601 output, and common timestamps." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/timestamp-converter.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Unix Timestamp Converter - Free Online Epoch Time Converter" />
-  <meta name="twitter:description" content="Convert Unix timestamps to human-readable dates and vice versa online for free. See the current epoch time live. No data sent to any server." />
+  <meta name="twitter:description" content="Convert Unix timestamps to dates and dates to Unix time in seconds or milliseconds. See the live epoch, ISO 8601 output, and common timestamps." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,13 +54,55 @@
     "@type": "SoftwareApplication",
     "name": "Unix Timestamp Converter",
     "applicationCategory": "DeveloperApplication",
-    "description": "A browser-based tool to convert Unix timestamps to human-readable dates and vice versa.",
+    "description": "A browser-based tool to convert Unix timestamps to dates and dates to Unix time in seconds or milliseconds, with local, UTC, and ISO 8601 output.",
     "operatingSystem": "All",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "What is a Unix timestamp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Unix timestamp is the number of seconds since January 1, 1970 at 00:00:00 UTC, not counting leap seconds. It names a single instant regardless of time zone, so the same number converts to different local clock times around the world."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is my timestamp in seconds or milliseconds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auto-detect treats values of 100,000,000,000 or more as milliseconds and smaller values as seconds, so a current 10-digit timestamp is read as seconds and a 13-digit timestamp as milliseconds. Choose Seconds or Milliseconds in the Units menu when you need to be sure, such as for millisecond timestamps from before 1973."
+      }
+    },{
+      "@type": "Question",
+      "name": "Why does the Local time differ from UTC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UTC is the global reference time, while Local applies the time zone and daylight saving rules of your browser. The two rows show the same moment, which can fall on different calendar dates when the offset crosses midnight."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does the converter handle dates before 1970 or after 2038?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Negative Unix timestamps represent dates before January 1, 1970, and dates beyond 2038 work in the Date to Timestamp fields up to the year 2100. The 2038 limit only affects older 32-bit systems, not this page."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is my data sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every conversion runs in your browser, so the timestamps and dates you enter stay on your device."
+      }
+    }]
   }
   </script>
   <!-- Google tag (gtag.js) -->
@@ -142,7 +184,14 @@
       font-size: 0.9rem;
     }
     .ts-output-row:last-child { border-bottom: none; }
-    #utc-feedback, #local-feedback, #ts-output-feedback {
+    .ts-output-row span:last-child {
+      text-align: right;
+      word-break: break-all;
+      min-width: 0;
+      padding-left: 0.75rem;
+    }
+    #utc-feedback, #local-feedback, #iso-feedback,
+    #ts-output-feedback, #date-iso-feedback {
       font-size: 0.85rem;
       color: var(--blue);
       font-family: Impact, sans-serif;
@@ -150,6 +199,70 @@
       letter-spacing: 0.05em;
       margin-left: 0.75rem;
     }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .preset-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .preset-btn {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .ts-hint {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin: 0.75rem 0 0 0;
+    }
+    .ts-error {
+      display: none;
+      border: 2px solid #c0392b;
+      color: #c0392b;
+      padding: 0.65rem 0.85rem;
+      margin: 0.75rem 0 0 0;
+      font-weight: bold;
+    }
+    #ts-date-error {
+      margin: 0 0 0.75rem 0;
+    }
+    .ts-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .ts-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .ts-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .ts-guide ol { margin: 0 0 0 1.25rem; }
+    .ts-guide li { margin-bottom: 0.35rem; }
+    .ts-faq { margin: 0; }
+    .ts-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .ts-faq dd { margin: 0.2rem 0 0 0; }
+    .ts-table-wrap { overflow-x: auto; border: 2px solid var(--onyx); margin: 0.75rem 0 0.5rem; }
+    .ts-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .ts-table th,
+    .ts-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .ts-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .ts-table tr:last-child td { border-bottom: none; }
+    .ts-table td:nth-child(2),
+    .ts-table td:nth-child(3) { white-space: nowrap; font-family: 'Courier New', monospace; }
     @media (max-width: 768px) {
       .date-grid { grid-template-columns: repeat(3, 1fr); }
     }
@@ -245,7 +358,7 @@
     </nav>
     <section>
       <h2>Unix Timestamp Converter</h2>
-      <p>Convert Unix timestamps to human-readable dates or convert any date to a Unix timestamp. All processing happens in your browser - nothing is sent to any server.</p>
+      <p>Convert Unix timestamps to local time, UTC, and ISO 8601, or turn any date into Unix seconds and milliseconds. Choose seconds or milliseconds explicitly, or let Auto-detect pick, and see the current epoch time update live. All processing happens in your browser, so nothing is sent to a server.</p>
     </section>
 
     <section>
@@ -262,19 +375,41 @@
       <div class="converter-section">
         <h3>Timestamp to Date</h3>
         <div class="form-group">
-          <label for="ts-input">Unix timestamp (seconds or milliseconds)</label>
-          <input type="text" id="ts-input" placeholder="e.g. 1719446400" />
+          <label for="ts-input">Unix timestamp</label>
+          <input type="text" id="ts-input" inputmode="decimal" placeholder="e.g. 1719446400" />
         </div>
-        <div id="ts-date-output" style="display:none;" class="ts-result">
+        <div class="form-group">
+          <label for="ts-unit">Units</label>
+          <select id="ts-unit">
+            <option value="auto" selected>Auto-detect (seconds or milliseconds)</option>
+            <option value="s">Seconds</option>
+            <option value="ms">Milliseconds</option>
+          </select>
+        </div>
+        <div class="preset-row" role="group" aria-label="Quick timestamps">
+          <span class="preset-label">Quick values</span>
+          <button type="button" class="preset-btn" data-ts-preset="now">Now</button>
+          <button type="button" class="preset-btn" data-ts-preset="0">Epoch (0)</button>
+          <button type="button" class="preset-btn" data-ts-preset="946684800">Y2K</button>
+          <button type="button" class="preset-btn" data-ts-preset="1000000000">1 billion</button>
+          <button type="button" class="preset-btn" data-ts-preset="2147483647">2038 limit</button>
+        </div>
+        <p id="ts-date-error" class="ts-error" role="alert"></p>
+        <div id="ts-date-output" style="display:none;" class="ts-result" aria-live="polite">
           <div class="ts-output-row"><span>Local:</span><span id="ts-date-local"></span></div>
           <div class="ts-output-row"><span>UTC:</span><span id="ts-date-utc"></span></div>
+          <div class="ts-output-row"><span>ISO 8601:</span><span id="ts-date-iso"></span></div>
+          <div class="ts-output-row"><span>Read as:</span><span id="ts-date-unit"></span></div>
         </div>
         <div class="btn-group">
           <button id="copy-local-btn" class="btn-primary">Copy Local</button>
           <button id="copy-utc-btn">Copy UTC</button>
+          <button id="copy-iso-btn">Copy ISO</button>
           <span id="local-feedback" style="display:none;">Copied!</span>
           <span id="utc-feedback" style="display:none;">Copied!</span>
+          <span id="iso-feedback" style="display:none;">Copied!</span>
         </div>
+        <p class="ts-hint">Auto-detect treats values of 100,000,000,000 or more as milliseconds and smaller values as seconds.</p>
       </div>
 
       <div class="converter-section">
@@ -282,7 +417,7 @@
         <div class="date-grid">
           <div class="form-group">
             <label for="year-input">Year</label>
-            <input type="number" id="year-input" min="1970" max="2100" />
+            <input type="number" id="year-input" min="1900" max="2100" />
           </div>
           <div class="form-group">
             <label for="month-input">Month</label>
@@ -305,17 +440,70 @@
             <input type="number" id="second-input" min="0" max="59" />
           </div>
         </div>
-        <div class="ts-result">
+        <p id="date-ts-error" class="ts-error" role="alert"></p>
+        <div class="ts-result" aria-live="polite">
           <div class="ts-output-row"><span>Unix (seconds):</span><span id="date-ts-output-seconds"></span></div>
           <div class="ts-output-row"><span>Unix (milliseconds):</span><span id="date-ts-output-ms"></span></div>
+          <div class="ts-output-row"><span>ISO 8601 (UTC):</span><span id="date-ts-output-iso"></span></div>
         </div>
         <div class="btn-group">
           <button id="set-now-btn" class="btn-primary">Set to Now</button>
           <button id="set-today-btn">Set to Today</button>
           <button id="copy-ts-output-btn">Copy Seconds</button>
+          <button id="copy-date-iso-btn">Copy ISO</button>
           <span id="ts-output-feedback" style="display:none;">Copied!</span>
+          <span id="date-iso-feedback" style="display:none;">Copied!</span>
         </div>
+        <p class="ts-hint">Date fields are read in your browser's local time zone. The ISO row shows the same moment in UTC.</p>
       </div>
+    </section>
+
+    <section class="ts-guide">
+      <h2>How to convert a Unix timestamp</h2>
+      <ol>
+        <li>Paste a Unix timestamp into Timestamp to Date and pick Seconds, Milliseconds, or leave Auto-detect on. Local time, UTC time, and ISO 8601 update as you type.</li>
+        <li>Use Quick values to load a common timestamp such as the Unix epoch, Y2K, or the 2038 limit.</li>
+        <li>To go the other way, type a year, month, day, and time under Date to Timestamp. Unix seconds, milliseconds, and the UTC ISO value update immediately.</li>
+        <li>Copy any result, or use Set to Now or Set to Today to fill the date fields with the current time.</li>
+      </ol>
+
+      <h3>Seconds versus milliseconds</h3>
+      <p>Unix time counts the seconds since January 1, 1970 at 00:00:00 UTC, not counting leap seconds. Most systems store seconds as a 10-digit number today, while JavaScript and many APIs use milliseconds, which adds three digits. For example, 1719446400 seconds and 1719446400000 milliseconds are the same moment. Auto-detect treats values of 100,000,000,000 or more as milliseconds; for older dates with small millisecond values, select Milliseconds directly.</p>
+
+      <h3>Local time versus UTC</h3>
+      <p>A timestamp always describes one moment in UTC. The Local row converts that moment to the time zone set in your browser, which can move the calendar date forward or back. Date to Timestamp reads your fields as local time and converts them to UTC, and the ISO 8601 row shows that same instant in UTC so you can check it before copying.</p>
+
+      <h3>Common timestamps</h3>
+      <div class="ts-table-wrap">
+        <table class="ts-table">
+          <thead>
+            <tr><th>Moment</th><th>Unix seconds</th><th>UTC date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Unix epoch</td><td>0</td><td>1970-01-01 00:00:00</td></tr>
+            <tr><td>One second before the epoch</td><td>-1</td><td>1969-12-31 23:59:59</td></tr>
+            <tr><td>Y2K</td><td>946684800</td><td>2000-01-01 00:00:00</td></tr>
+            <tr><td>One billion seconds</td><td>1000000000</td><td>2001-09-09 01:46:40</td></tr>
+            <tr><td>Start of 2024</td><td>1704067200</td><td>2024-01-01 00:00:00</td></tr>
+            <tr><td>32-bit signed limit (Y2038)</td><td>2147483647</td><td>2038-01-19 03:14:07</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Values before 1970 are negative. The 32-bit limit affects systems that store time in a signed 32-bit integer, not browsers, which handle every date shown here.</p>
+
+      <h3>Common questions</h3>
+      <dl class="ts-faq">
+        <dt>What is a Unix timestamp?</dt>
+        <dd>A Unix timestamp is the number of seconds since January 1, 1970 at 00:00:00 UTC, not counting leap seconds. It names a single instant regardless of time zone, so the same number converts to different local clock times around the world.</dd>
+        <dt>Is my timestamp in seconds or milliseconds?</dt>
+        <dd>Auto-detect treats values of 100,000,000,000 or more as milliseconds and smaller values as seconds, so a current 10-digit timestamp is read as seconds and a 13-digit timestamp as milliseconds. Choose Seconds or Milliseconds in the Units menu when you need to be sure, such as for millisecond timestamps from before 1973.</dd>
+        <dt>Why does the Local time differ from UTC?</dt>
+        <dd>UTC is the global reference time, while Local applies the time zone and daylight saving rules of your browser. The two rows show the same moment, which can fall on different calendar dates when the offset crosses midnight.</dd>
+        <dt>Does the converter handle dates before 1970 or after 2038?</dt>
+        <dd>Yes. Negative Unix timestamps represent dates before January 1, 1970, and dates beyond 2038 work in the Date to Timestamp fields up to the year 2100. The 2038 limit only affects older 32-bit systems, not this page.</dd>
+        <dt>Is my data sent to a server?</dt>
+        <dd>No. Every conversion runs in your browser, so the timestamps and dates you enter stay on your device.</dd>
+      </dl>
     </section>
 
     <section class="related-tools">
