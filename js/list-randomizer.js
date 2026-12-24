@@ -25,6 +25,28 @@ const UNDO_LIMIT = 50;
 
 let historyItems = [];
 let undoStack = [];
+let resultState = 'empty';
+const EMPTY_RESULT_TEXT = 'Enter a list, then click Pick Random.';
+
+function setResult(text, state, animate) {
+  resultDisplay.textContent = text;
+  resultState = state;
+  resultDisplay.dataset.state = state;
+  if (animate) {
+    resultDisplay.classList.remove('pop');
+    void resultDisplay.offsetWidth;
+    resultDisplay.classList.add('pop');
+  } else {
+    resultDisplay.classList.remove('pop');
+  }
+}
+
+function emptyListMessage() {
+  if (removePickedCheck && removePickedCheck.checked && historyItems.length > 0) {
+    return 'Every item has been picked. Undo the last draw or add more items.';
+  }
+  return 'Enter some items first.';
+}
 
 function getItems() {
   return inputList.value.split('\n').map(s => s.trim()).filter(s => s !== '');
@@ -84,6 +106,7 @@ function pushUndoSnapshot() {
   undoStack.push({
     list: inputList.value,
     result: resultDisplay.textContent,
+    state: resultState,
     results: resultList.value,
     history: historyItems.slice()
   });
@@ -100,7 +123,7 @@ function undoLastDraw() {
   if (!undoStack.length) return;
   const snapshot = undoStack.pop();
   inputList.value = snapshot.list;
-  resultDisplay.textContent = snapshot.result;
+  setResult(snapshot.result, snapshot.state || 'result');
   resultList.value = snapshot.results;
   historyItems = snapshot.history.slice();
   renderHistory();
@@ -115,6 +138,7 @@ function saveState() {
       pickCount: pickCountInput.value,
       removePicked: !!(removePickedCheck && removePickedCheck.checked),
       result: resultDisplay.textContent,
+      state: resultState,
       results: resultList.value,
       history: historyItems
     }));
@@ -137,7 +161,9 @@ function loadState() {
     pickCountInput.value = String(saved.pickCount);
   }
   if (removePickedCheck) removePickedCheck.checked = !!saved.removePicked;
-  if (typeof saved.result === 'string') resultDisplay.textContent = saved.result;
+  if (typeof saved.result === 'string' && saved.result !== 'Click Pick Random to choose an item') {
+    setResult(saved.result, typeof saved.state === 'string' ? saved.state : 'result');
+  }
   if (typeof saved.results === 'string') resultList.value = saved.results;
   if (Array.isArray(saved.history)) {
     historyItems = saved.history
@@ -172,12 +198,12 @@ function fisherYatesShuffle(arr) {
 function pickRandom() {
   const items = getItems();
   if (items.length === 0) {
-    resultDisplay.textContent = 'Enter some items first';
+    setResult(emptyListMessage(), 'error');
     return;
   }
   pushUndoSnapshot();
   const picked = items[randInt(0, items.length - 1)];
-  resultDisplay.textContent = picked;
+  setResult(picked, 'winner', true);
   resultList.value = picked;
   addToHistory([picked]);
   if (removePickedCheck && removePickedCheck.checked) {
@@ -189,7 +215,7 @@ function pickRandom() {
 function pickMultiple() {
   const items = getItems();
   if (items.length === 0) {
-    resultDisplay.textContent = 'Enter some items first';
+    setResult(emptyListMessage(), 'error');
     return;
   }
   pushUndoSnapshot();
@@ -198,7 +224,11 @@ function pickMultiple() {
   if (count > items.length) count = items.length;
   const shuffled = fisherYatesShuffle([...items]);
   const picked = shuffled.slice(0, count);
-  resultDisplay.textContent = picked.length === 1 ? picked[0] : picked.join(', ');
+  setResult(
+    picked.length === 1 ? picked[0] : picked.join(', '),
+    picked.length === 1 ? 'winner' : 'winners',
+    true
+  );
   resultList.value = picked.join('\n');
   addToHistory(picked);
   if (removePickedCheck && removePickedCheck.checked) {
@@ -210,11 +240,11 @@ function pickMultiple() {
 function shuffleList() {
   const items = getItems();
   if (items.length === 0) {
-    resultDisplay.textContent = 'Enter some items first';
+    setResult('Enter some items first.', 'error');
     return;
   }
   const shuffled = fisherYatesShuffle([...items]);
-  resultDisplay.textContent = 'List shuffled - ' + shuffled.length + ' items';
+  setResult(shuffled.length + (shuffled.length === 1 ? ' item reordered' : ' items reordered'), 'shuffled', true);
   resultList.value = shuffled.join('\n');
   clearUndo();
   saveState();
@@ -222,7 +252,7 @@ function shuffleList() {
 
 function clearAll() {
   inputList.value = '';
-  resultDisplay.textContent = 'Click Pick Random to choose an item';
+  setResult(EMPTY_RESULT_TEXT, 'empty');
   resultList.value = '';
   historyItems = [];
   clearUndo();
@@ -247,7 +277,7 @@ clearBtn.addEventListener('click', clearAll);
 
 loadExampleBtn.addEventListener('click', () => {
   inputList.value = 'Alice\nBob\nCharlie\nDiana\nEve\nFrank';
-  resultDisplay.textContent = 'Click Pick Random to choose an item';
+  setResult(EMPTY_RESULT_TEXT, 'empty');
   resultList.value = '';
   historyItems = [];
   clearUndo();

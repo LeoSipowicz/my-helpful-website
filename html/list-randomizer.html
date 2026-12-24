@@ -82,18 +82,55 @@
       line-height: 1.5;
     }
     #result-display {
-      font-size: 1.2rem;
-      padding: 1rem;
-      border: 2px solid var(--onyx);
+      position: relative;
+      font-size: 1.1rem;
+      padding: 1.25rem 1rem;
+      border: 3px solid var(--onyx);
       background: rgba(21,21,21,0.03);
       word-break: break-word;
-      min-height: 3rem;
+      min-height: 4.5rem;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 0.35rem;
       text-align: center;
       margin-bottom: 1rem;
       font-family: Georgia, serif;
+      line-height: 1.3;
+    }
+    #result-display::before {
+      content: 'Result';
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+      opacity: 0.65;
+    }
+    #result-display[data-state="empty"]::before { content: 'Ready'; }
+    #result-display[data-state="winner"]::before { content: 'Winner'; }
+    #result-display[data-state="winners"]::before { content: 'Winners'; }
+    #result-display[data-state="shuffled"]::before { content: 'Shuffled'; }
+    #result-display[data-state="error"]::before { content: 'Check your list'; }
+    #result-display[data-state="winner"],
+    #result-display[data-state="winners"] {
+      background: rgba(109, 114, 195, 0.14);
+      border-color: var(--blue);
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      font-weight: bold;
+      padding: 1.5rem 1rem;
+    }
+    #result-display[data-state="error"] {
+      border-color: #c0392b;
+      color: #c0392b;
+    }
+    #result-display.pop { animation: pick-reveal 0.28s ease-out; }
+    @keyframes pick-reveal {
+      from { transform: scale(0.97); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #result-display.pop { animation: none; }
     }
     #result-list {
       min-height: 5rem;
@@ -317,7 +354,7 @@
         <button id="load-example-btn">Load Example</button>
       </div>
 
-      <div id="result-display" aria-live="polite" aria-atomic="true">Click Pick Random to choose an item</div>
+      <div id="result-display" data-state="empty" aria-live="polite" aria-atomic="true">Enter a list, then click Pick Random.</div>
 
       <div class="form-group">
         <label for="result-list">Results</label>
