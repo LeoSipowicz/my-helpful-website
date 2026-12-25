@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Dice Roller - Roll D4 to D100 Dice Online</title>
+  <meta name="description" content="Roll d4, d6, d8, d10, d12, d20, and d100 dice with modifiers and drop lowest. Free tabletop dice roller that runs in your browser." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/dice-roller.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Dice Roller - Roll D4 to D100 Dice Online" />
+  <meta property="og:description" content="Roll d4 to d100 dice with modifiers and drop lowest. See the total, every die, and a roll history in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/dice-roller.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dice Roller - Roll D4 to D100 Dice Online" />
+  <meta name="twitter:description" content="Roll d4 to d100 dice with modifiers and drop lowest. See the total, every die, and a roll history in your browser." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dice Roller",
+      "item": "https://www.helpful-website.com/html/dice-roller.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Dice Roller",
+    "applicationCategory": "GameApplication",
+    "description": "A browser-based dice roller for d4 through d100 dice with modifiers, drop lowest, and roll history.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Is this dice roller fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each die uses the browser's cryptographic random number generator with rejection sampling, so every side has the same probability and there is no bias toward common numbers."
+      }
+    },{
+      "@type": "Question",
+      "name": "What does 4d6 drop lowest mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Roll four six-sided dice, discard the single lowest result, and add the other three. It is a common way to generate ability scores in tabletop role-playing games."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do modifiers work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A modifier is added to the total after the dice are rolled. A 1d20 + 5 roll with a 14 on the die gives 19. Negative modifiers subtract from the total."
+      }
+    },{
+      "@type": "Question",
+      "name": "Can I roll different dice together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add any combination of d4, d6, d8, d10, d12, d20, and d100 dice, up to 30 dice per roll. The breakdown lists every die so you can check the result."
+      }
+    },{
+      "@type": "Question",
+      "name": "Are my rolls saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Roll history stays in the current tab and is cleared when you close or reload the page. Nothing is sent to a server."
+      }
+    }]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .dr-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+    .dr-presets,
+    .dr-dice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .dr-preset { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+    .dr-preset[aria-pressed="true"] { background: var(--onyx); color: var(--sand); }
+    .dr-die-btn { min-width: 3.5rem; font-size: 1.05rem; padding: 0.5rem 0.75rem; }
+    .dr-pool-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .dr-pool {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 200px;
+      min-height: 2.6rem;
+      padding: 0.35rem 0.5rem;
+      border: 2px solid rgba(21,21,21,0.25);
+    }
+    .dr-pool-empty { font-size: 0.9rem; opacity: 0.7; }
+    .dr-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.15rem 0.25rem 0.15rem 0.55rem;
+      border: 2px solid var(--onyx);
+      background: var(--sand);
+    }
+    .dr-group-count {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 1.05rem;
+    }
+    .dr-step {
+      padding: 0.1rem 0.45rem;
+      min-width: 1.8rem;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .dr-small { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+    .dr-settings {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .dr-settings .form-group { flex: 0 1 160px; margin-bottom: 0; }
+    .dr-settings input { margin-bottom: 0; }
+    .dr-check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.65rem 0;
+      cursor: pointer;
+    }
+    .dr-summary {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+    .dr-roll-row { margin-bottom: 1rem; }
+    .dr-result {
+      border: 3px solid var(--onyx);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .dr-result[data-state="rolled"] {
+      border-color: var(--blue);
+      background: rgba(109,114,195,0.12);
+    }
+    .dr-result[data-state="error"] {
+      border-color: #a5281c;
+      background: rgba(165,40,28,0.06);
+    }
+    .dr-state {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      background: var(--onyx);
+      color: var(--sand);
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+    }
+    .dr-result[data-state="rolled"] .dr-state { background: var(--blue); }
+    .dr-result[data-state="error"] .dr-state { background: #a5281c; }
+    .dr-total {
+      display: block;
+      margin-top: 0.4rem;
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      line-height: 1.15;
+    }
+    .dr-result[data-state="rolled"] .dr-total {
+      font-size: 3.25rem;
+      line-height: 1;
+    }
+    .dr-formula {
+      margin: 0.4rem 0 0 0;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .dr-formula:empty { display: none; }
+    .dr-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .dr-breakdown:empty { display: none; }
+    .dr-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.3rem 0.55rem;
+      border: 2px solid var(--onyx);
+      background: var(--sand);
+    }
+    .dr-chip-side {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+    .dr-chip-val {
+      font-family: Impact, sans-serif;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .dr-dropped { opacity: 0.55; }
+    .dr-dropped .dr-chip-val { text-decoration: line-through; }
+    .dr-mod { border-style: dashed; }
+    .dr-error {
+      margin: 0.6rem 0 0 0;
+      color: #a5281c;
+      font-weight: bold;
+    }
+    .dr-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .dr-feedback {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+    .dr-note { font-size: 0.88rem; opacity: 0.75; margin-bottom: 0.75rem; }
+    .dr-history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .dr-history-head h3 { margin: 0; }
+    .dr-history {
+      list-style: none;
+      margin: 0 0 0.75rem 0;
+      padding: 0;
+      max-height: 22rem;
+      overflow-y: auto;
+      border: 2px solid var(--onyx);
+    }
+    .dr-history-empty { padding: 0.75rem; font-size: 0.9rem; opacity: 0.75; }
+    .dr-history-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .dr-history-item:last-child { border-bottom: none; }
+    .dr-history-total {
+      font-family: Impact, sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      min-width: 2.5rem;
+      text-align: right;
+    }
+    .dr-history-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .dr-history-formula {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.85rem;
+    }
+    .dr-history-detail {
+      font-size: 0.88rem;
+      opacity: 0.8;
+      overflow-wrap: anywhere;
+    }
+    @keyframes drPop {
+      0% { transform: scale(0.85); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .dr-pop { animation: drPop 180ms ease-out; }
+    .dr-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .dr-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .dr-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .dr-guide ol { margin: 0 0 0 1.25rem; }
+    .dr-table-wrap { overflow-x: auto; border: 2px solid var(--onyx); margin: 0.75rem 0 0.5rem; }
+    .dr-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .dr-table th,
+    .dr-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .dr-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .dr-table tr:last-child td { border-bottom: none; }
+    .dr-faq { margin: 0; }
+    .dr-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .dr-faq dd { margin: 0.2rem 0 0 0; }
+    @media (max-width: 640px) {
+      .dr-result[data-state="rolled"] .dr-total { font-size: 2.5rem; }
+      .dr-history-total { min-width: 2rem; font-size: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dr-pop { animation: none; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+            <li><a href="image-converter.html">Image Converter</a></li>
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="color-palette.html">Color Palette</a></li>
+            <li><a href="color-replacer.html">Color Replacer</a></li>
+            <li><a href="image-cropper.html">Image Cropper</a></li>
+            <li><a href="aspect-ratio-calculator.html">Aspect Ratio Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+            <li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+            <li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="calculator.html">Scientific Calculator</a></li>
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+            <li><a href="base64-encoder.html">Base64 Encoder</a></li>
+            <li><a href="url-encoder.html">URL Encoder</a></li>
+            <li><a href="html-entity-encoder.html">HTML Entities</a></li>
+            <li><a href="jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="uuid-generator.html">UUID Generator</a></li>
+            <li><a href="color-converter.html">Color Converter</a></li>
+            <li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+            <li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+            <li><a href="markdown-editor.html">Markdown Editor</a></li>
+            <li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+            <li><a href="number-base-converter.html">Number Base Converter</a></li>
+            <li><a href="random-number-generator.html">Random Number Generator</a></li>
+            <li><a href="dice-roller.html">Dice Roller</a></li>
+            <li><a href="date-calculator.html">Date Calculator</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+            <li><a href="tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+            <li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">Dice Roller</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Dice Roller</h2>
+      <p>Roll tabletop dice from d4 to d100. Add a modifier, drop the lowest die, and see every die in the breakdown. Everything runs in your browser.</p>
+    </section>
+
+    <section>
+      <h3>Build your roll</h3>
+      <p class="dr-label">Presets</p>
+      <div class="dr-presets" role="group" aria-label="Dice presets">
+        <button type="button" class="dr-preset" data-dice="20" data-mod="0" data-drop="false" aria-pressed="true">d20</button>
+        <button type="button" class="dr-preset" data-dice="6,6" data-mod="0" data-drop="false" aria-pressed="false">2d6</button>
+        <button type="button" class="dr-preset" data-dice="6,6,6" data-mod="0" data-drop="false" aria-pressed="false">3d6</button>
+        <button type="button" class="dr-preset" data-dice="6,6,6,6" data-mod="0" data-drop="true" aria-pressed="false">4d6 drop lowest</button>
+        <button type="button" class="dr-preset" data-dice="20" data-mod="5" data-drop="false" aria-pressed="false">d20 + 5</button>
+        <button type="button" class="dr-preset" data-dice="100" data-mod="0" data-drop="false" aria-pressed="false">d100</button>
+      </div>
+
+      <p class="dr-label">Add dice</p>
+      <div class="dr-dice-row" role="group" aria-label="Add dice">
+        <button type="button" class="dr-die-btn" data-sides="4" aria-label="Add a d4">d4</button>
+        <button type="button" class="dr-die-btn" data-sides="6" aria-label="Add a d6">d6</button>
+        <button type="button" class="dr-die-btn" data-sides="8" aria-label="Add a d8">d8</button>
+        <button type="button" class="dr-die-btn" data-sides="10" aria-label="Add a d10">d10</button>
+        <button type="button" class="dr-die-btn" data-sides="12" aria-label="Add a d12">d12</button>
+        <button type="button" class="dr-die-btn" data-sides="20" aria-label="Add a d20">d20</button>
+        <button type="button" class="dr-die-btn" data-sides="100" aria-label="Add a d100">d100</button>
+      </div>
+
+      <div class="dr-pool-wrap">
+        <div class="dr-pool" id="dr-pool" role="group" aria-label="Selected dice"></div>
+        <button type="button" id="dr-clear-dice" class="dr-small" disabled>Clear dice</button>
+      </div>
+      <p class="dr-note" id="dr-pool-note" hidden>Maximum 30 dice per roll.</p>
+
+      <div class="dr-settings">
+        <div class="form-group">
+          <label for="dr-modifier">Modifier</label>
+          <input type="number" id="dr-modifier" value="0" min="-100" max="100" step="1" inputmode="numeric" />
+        </div>
+        <label class="dr-check">
+          <input type="checkbox" id="dr-drop-lowest" />
+          <span>Drop lowest die</span>
+        </label>
+      </div>
+      <p class="dr-summary" id="dr-summary">Current roll: 1d20</p>
+      <div class="dr-roll-row">
+        <button type="button" id="dr-roll" class="btn-primary">Roll dice</button>
+      </div>
+
+      <div class="dr-result" id="dr-result" data-state="idle" aria-live="polite">
+        <span class="dr-state" id="dr-state">Ready</span>
+        <span class="dr-total" id="dr-total">Set your dice and roll</span>
+        <p class="dr-formula" id="dr-formula"></p>
+        <div class="dr-breakdown" id="dr-breakdown"></div>
+        <p class="dr-error" id="dr-error" hidden></p>
+      </div>
+      <div class="dr-actions">
+        <button type="button" id="dr-copy" disabled>Copy result</button>
+        <span id="dr-copy-feedback" class="dr-feedback" style="display:none">Copied!</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="dr-history-head">
+        <h3>History</h3>
+        <button type="button" id="dr-clear-history" class="dr-small" disabled>Clear history</button>
+      </div>
+      <ol class="dr-history" id="dr-history"></ol>
+      <p class="dr-note">Rolls stay in this tab and are not saved.</p>
+    </section>
+
+    <section class="dr-guide">
+      <h2>How to roll dice online</h2>
+      <ol>
+        <li>Pick a preset or add dice with the d4 to d100 buttons. The selected dice appear in the pool above the Roll button.</li>
+        <li>Enter a modifier and turn on Drop lowest die if you want to discard the lowest result, as in 4d6 drop lowest.</li>
+        <li>Click Roll dice to see the total and every die. Use Copy result to share the roll or check the history for recent rolls.</li>
+      </ol>
+
+      <h3>Dice sizes</h3>
+      <div class="dr-table-wrap">
+        <table class="dr-table">
+          <thead>
+            <tr>
+              <th>Die</th>
+              <th>Sides</th>
+              <th>Common use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>d4</td>
+              <td>4</td>
+              <td>Daggers, magic missile, small damage dice</td>
+            </tr>
+            <tr>
+              <td>d6</td>
+              <td>6</td>
+              <td>Standard dice, fireball, ability scores</td>
+            </tr>
+            <tr>
+              <td>d8</td>
+              <td>8</td>
+              <td>Longswords, healing spells, hit dice</td>
+            </tr>
+            <tr>
+              <td>d10</td>
+              <td>10</td>
+              <td>Polearms, percentile pairs, random tables</td>
+            </tr>
+            <tr>
+              <td>d12</td>
+              <td>12</td>
+              <td>Greataxes, barbarian hit dice</td>
+            </tr>
+            <tr>
+              <td>d20</td>
+              <td>20</td>
+              <td>Attack rolls, saving throws, ability checks</td>
+            </tr>
+            <tr>
+              <td>d100</td>
+              <td>100</td>
+              <td>Percentile rolls, loot tables, random charts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Questions</h3>
+      <dl class="dr-faq">
+        <dt>Is this dice roller fair?</dt>
+        <dd>Yes. Each die uses the browser's cryptographic random number generator with rejection sampling, so every side has the same probability and there is no bias toward common numbers.</dd>
+        <dt>What does 4d6 drop lowest mean?</dt>
+        <dd>Roll four six-sided dice, discard the single lowest result, and add the other three. It is a common way to generate ability scores in tabletop role-playing games.</dd>
+        <dt>How do modifiers work?</dt>
+        <dd>A modifier is added to the total after the dice are rolled. A 1d20 + 5 roll with a 14 on the die gives 19. Negative modifiers subtract from the total.</dd>
+        <dt>Can I roll different dice together?</dt>
+        <dd>Yes. Add any combination of d4, d6, d8, d10, d12, d20, and d100 dice, up to 30 dice per roll. The breakdown lists every die so you can check the result.</dd>
+        <dt>Are my rolls saved?</dt>
+        <dd>No. Roll history stays in the current tab and is cleared when you close or reload the page. Nothing is sent to a server.</dd>
+      </dl>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="random-number-generator.html">Random Number Generator</a>
+          <span>Generate random numbers in any range.</span>
+        </li>
+        <li>
+          <a href="list-randomizer.html">List Randomizer</a>
+          <span>Pick a random name or shuffle a list.</span>
+        </li>
+        <li>
+          <a href="timer.html">Stopwatch &amp; Timer</a>
+          <span>Set a timer for turns or timed rounds.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/dice-roller.js"></script>
+</body>
+</html>

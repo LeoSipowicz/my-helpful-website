@@ -104,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'timestamp-converter': 'unix epoch time date timestamp to date date to timestamp seconds milliseconds iso 8601 2038',
       'number-base-converter': 'binary octal decimal hex',
       'random-number-generator': 'random number dice range',
+      'dice-roller': 'dice roll d4 d6 d8 d10 d12 d20 d100 rpg tabletop damage modifier drop lowest history',
       'date-calculator': 'days between dates duration',
       'age-calculator': 'birthday how old age',
       'qr-code-generator': 'qr code link url barcode',
