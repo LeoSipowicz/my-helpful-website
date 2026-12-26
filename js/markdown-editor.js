@@ -7,7 +7,17 @@ const wordCount = document.getElementById('word-count');
 const charCount = document.getElementById('char-count');
 
 function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function sanitizeUrl(raw, allowContact) {
+  const cleaned = raw.replace(/&amp;/g, '&').replace(/[\u0000-\u0020\u007F]+/g, '');
+  const match = cleaned.match(/^([a-z][a-z0-9+.-]*):/i);
+  if (!match) return raw;
+  const scheme = match[1].toLowerCase();
+  const allowed = allowContact ? ['http', 'https', 'mailto', 'tel'] : ['http', 'https'];
+  return allowed.indexOf(scheme) !== -1 ? raw : null;
 }
 
 function renderMarkdown(text) {
@@ -95,14 +105,6 @@ function renderMarkdown(text) {
       continue;
     }
 
-    // Inline code
-    const icMatch = line.match(/^`(.+)`$/);
-    if (icMatch) {
-      closeList();
-      html += '<p><code>' + escapeHtml(icMatch[1]) + '</code></p>\n';
-      continue;
-    }
-
     // Empty line
     if (line === '') {
       closeList();
@@ -121,19 +123,34 @@ function renderMarkdown(text) {
 function processInline(text) {
   let result = escapeHtml(text);
 
-  // Extract inline code spans first so markdown syntax inside them is preserved
-  const codeSpans = [];
-  result = result.replace(/`([^`]+)`/g, function(match, content) {
-    const placeholder = '%%%CODE' + codeSpans.length + '%%%';
-    codeSpans.push(placeholder, '<code>' + content + '</code>');
+  // Stash rendered spans so emphasis rules never alter tag attributes or URLs.
+  let prefix = '%%%MD';
+  while (result.indexOf(prefix) !== -1) prefix += 'X';
+  const tokens = [];
+  function stash(html) {
+    const placeholder = prefix + tokens.length + '%%%';
+    tokens.push(html);
     return placeholder;
+  }
+
+  // Inline code
+  result = result.replace(/`([^`]+)`/g, function(match, content) {
+    return stash('<code>' + content + '</code>');
   });
 
   // Images: ![alt](src)
-  result = result.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+  result = result.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function(match, alt, src) {
+    const safeSrc = sanitizeUrl(src, false);
+    if (safeSrc === null) return alt;
+    return stash('<img src="' + safeSrc + '" alt="' + alt + '">');
+  });
 
   // Links: [text](url)
-  result = result.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  result = result.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(match, label, href) {
+    const safeHref = sanitizeUrl(href, true);
+    if (safeHref === null) return label;
+    return stash('<a href="' + safeHref + '">' + label + '</a>');
+  });
 
   // Bold: **text** or __text__
   result = result.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -146,9 +163,9 @@ function processInline(text) {
   // Strikethrough: ~~text~~
   result = result.replace(/~~([^~]+)~~/g, '<del>$1</del>');
 
-  // Restore code spans
-  for (let i = 0; i < codeSpans.length; i += 2) {
-    result = result.split(codeSpans[i]).join(codeSpans[i + 1]);
+  // Restore spans in reverse so nested placeholders resolve correctly.
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    result = result.split(prefix + i + '%%%').join(tokens[i]);
   }
 
   return result;
