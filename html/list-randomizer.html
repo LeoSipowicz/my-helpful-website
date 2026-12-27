@@ -63,6 +63,48 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How do I pick a random winner from a list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste one name or item per line, leave Pick count at 1, and click Pick Random. The winner appears in the result box and is added to Draw history."
+      }
+    },{
+      "@type": "Question",
+      "name": "Can I draw several winners without repeats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Turn on Remove picked items from the list, set Pick count, and click Pick Multiple. Picked entries are removed from Your List, and Undo last draw restores the previous list, result, and history."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is the random selection fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each draw uses the browser's cryptographic random number generator with rejection sampling, and shuffling uses Fisher-Yates. Every remaining entry has the same chance of being picked on each draw."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is my list saved or uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your list, pick count, result, and draw history are saved only in this browser, so they survive a refresh. Nothing is sent to a server. Click Clear to wipe the saved list, results, and history."
+      }
+    },{
+      "@type": "Question",
+      "name": "What is the difference between Pick Random, Pick Multiple, and Shuffle List?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick Random chooses one entry. Pick Multiple chooses the number in Pick count from one shuffle, limited to the number of entries. Shuffle List reorders the whole list in Results and does not add winners to Draw history."
+      }
+    }]
+  }
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
   <script>
@@ -230,6 +272,18 @@
       font-size: 0.8rem;
       line-height: 1.5;
     }
+    .tool-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .tool-guide ol { margin: 0 0 1.25rem 1.25rem; }
+    .tool-guide li { margin-bottom: 0.35rem; }
+    .tool-faq { margin: 0; }
+    .tool-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .tool-faq dd { margin: 0.2rem 0 0 0; }
   </style>
 <script src="../js/nav.js" defer></script></head>
 <body>
@@ -377,6 +431,31 @@
           <span id="history-feedback" aria-live="polite" style="display:none;">Copied!</span>
         </div>
       </div>
+    </section>
+
+    <section class="tool-guide">
+      <h2>How to pick a random winner from a list</h2>
+      <ol>
+        <li>Paste or type your entries into <strong>Your List</strong>, one per line. Blank lines are ignored and the item count updates as you type.</li>
+        <li>For one winner, leave <strong>Pick count</strong> at 1 and click <strong>Pick Random</strong>. For several winners, set Pick count and click <strong>Pick Multiple</strong>.</li>
+        <li>Turn on <strong>Remove picked items from the list</strong> to draw without repeats. Each winner is removed after the draw, so the next draw only considers the remaining entries.</li>
+        <li>Click <strong>Undo last draw</strong> to restore the list and result from before the last pick, or <strong>Clear</strong> to reset the list, results, and history.</li>
+      </ol>
+      <h3>How the random selection works</h3>
+      <p>Every draw uses your browser's built-in cryptographic random number generator. A single pick maps that random value evenly across the remaining items, and Pick Multiple and Shuffle List use a Fisher-Yates shuffle, so no item is favored by its position in the list. The draw runs on your device, not on a server, and your list and history stay in this browser's local storage until you clear them.</p>
+      <h3>Common questions</h3>
+      <dl class="tool-faq">
+        <dt>How do I pick a random winner from a list?</dt>
+        <dd>Paste one name or item per line, leave Pick count at 1, and click Pick Random. The winner appears in the result box and is added to Draw history.</dd>
+        <dt>Can I draw several winners without repeats?</dt>
+        <dd>Yes. Turn on Remove picked items from the list, set Pick count, and click Pick Multiple. Picked entries are removed from Your List, and Undo last draw restores the previous list, result, and history.</dd>
+        <dt>Is the random selection fair?</dt>
+        <dd>Yes. Each draw uses the browser's cryptographic random number generator with rejection sampling, and shuffling uses Fisher-Yates. Every remaining entry has the same chance of being picked on each draw.</dd>
+        <dt>Is my list saved or uploaded?</dt>
+        <dd>Your list, pick count, result, and draw history are saved only in this browser, so they survive a refresh. Nothing is sent to a server. Click Clear to wipe the saved list, results, and history.</dd>
+        <dt>What is the difference between Pick Random, Pick Multiple, and Shuffle List?</dt>
+        <dd>Pick Random chooses one entry. Pick Multiple chooses the number in Pick count from one shuffle, limited to the number of entries. Shuffle List reorders the whole list in Results and does not add winners to Draw history.</dd>
+      </dl>
     </section>
 
     <section class="related-tools">
