@@ -111,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'unit-converter': 'units length weight temperature metric imperial kg lbs celsius fahrenheit cm inches km miles liters gallons',
       'percentage-calculator': 'percent discount tip change increase decrease',
       'tip-calculator': 'tip bill split restaurant gratuity waiter share per person',
+      'recipe-scale-calculator': 'recipe scale servings ingredients cooking baking fractions double half portions',
       'calculator': 'scientific math arithmetic calculate expression trigonometry trig sin cos tan log ln sqrt power factorial memory radians degrees',
       'timer': 'stopwatch countdown alarm minutes seconds',
       'compound-interest': 'savings investment interest growth',

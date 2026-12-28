@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Recipe Scale Calculator - Scale Ingredients for Any Servings</title>
+  <meta name="description" content="Scale a recipe up or down by servings. Adjust whole numbers, fractions, and decimals in each ingredient line. Free, private, and works in your browser." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/recipe-scale-calculator.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Recipe Scale Calculator - Scale Ingredients for Any Servings" />
+  <meta property="og:description" content="Scale a recipe up or down by servings. Adjust whole numbers, fractions, and decimals in each ingredient line. Free and private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/recipe-scale-calculator.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Recipe Scale Calculator - Scale Ingredients for Any Servings" />
+  <meta name="twitter:description" content="Scale a recipe up or down by servings. Adjust whole numbers, fractions, and decimals in each ingredient line. Free and private." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Recipe Scale Calculator",
+      "item": "https://www.helpful-website.com/html/recipe-scale-calculator.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Recipe Scale Calculator",
+    "applicationCategory": "UtilityApplication",
+    "description": "A browser-based recipe scaler that adjusts ingredient amounts for any number of servings or multiplier.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How do I scale a recipe up or down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the number of servings the recipe makes and the number you want to serve, then paste the ingredients one per line. The scaled amounts update as you type, and you can click Copy scaled list to paste them elsewhere."
+      }
+    },{
+      "@type": "Question",
+      "name": "Does the calculator handle fractions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It reads whole numbers, decimals, fractions such as 1/2, mixed numbers such as 1 1/2, and unicode fraction characters. Results use whole numbers, common fractions, or decimals when no close fraction fits."
+      }
+    },{
+      "@type": "Question",
+      "name": "Which parts of an ingredient line are scaled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the amount at the start of each line, including both ends of a range such as 2-3. The rest of the line, including amounts inside parentheses or later in the text, stays as written. Lines without a leading amount are copied unchanged."
+      }
+    },{
+      "@type": "Question",
+      "name": "Should I change cooking time or pan size when scaling a recipe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No tool can scale those automatically. Cooking time, temperature, and pan size usually need separate adjustments for a larger or smaller batch. Check food earlier than usual when scaling up and adjust as it cooks."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is my recipe saved or uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculator runs entirely in your browser. Ingredients are not uploaded, saved, or sent anywhere, and they are cleared when you reload or close the page."
+      }
+    }]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .rs-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: -0.25rem 0 1rem 0;
+    }
+    .rs-quick-btn { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+    .rs-quick-btn.active { background: var(--onyx); color: var(--sand); }
+    .rs-factor {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .rs-error {
+      color: #a5281c;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    #rs-ingredients {
+      min-height: 11rem;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .rs-hint {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin: -0.5rem 0 1rem 0;
+    }
+    .rs-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .rs-feedback {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+    .rs-output {
+      border: 2px solid var(--onyx);
+      padding: 1rem 1.1rem;
+      min-height: 4rem;
+    }
+    .rs-line { padding: 0.2rem 0; overflow-wrap: anywhere; }
+    .rs-line + .rs-line { border-top: 1px solid rgba(21,21,21,0.12); }
+    .rs-qty { font-weight: bold; color: var(--blue); }
+    .rs-empty { opacity: 0.75; font-size: 0.95rem; }
+    .rs-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .rs-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .rs-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .rs-guide ol { margin: 0 0 0 1.25rem; }
+    .rs-table-wrap { overflow-x: auto; border: 2px solid var(--onyx); margin: 0.75rem 0 0.5rem; }
+    .rs-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .rs-table th,
+    .rs-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .rs-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .rs-table tr:last-child td { border-bottom: none; }
+    .rs-faq { margin: 0; }
+    .rs-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .rs-faq dd { margin: 0.2rem 0 0 0; }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+            <li><a href="image-converter.html">Image Converter</a></li>
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="color-palette.html">Color Palette</a></li>
+            <li><a href="color-replacer.html">Color Replacer</a></li>
+            <li><a href="image-cropper.html">Image Cropper</a></li>
+            <li><a href="aspect-ratio-calculator.html">Aspect Ratio Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+            <li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+            <li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="calculator.html">Scientific Calculator</a></li>
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+            <li><a href="base64-encoder.html">Base64 Encoder</a></li>
+            <li><a href="url-encoder.html">URL Encoder</a></li>
+            <li><a href="html-entity-encoder.html">HTML Entities</a></li>
+            <li><a href="jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="uuid-generator.html">UUID Generator</a></li>
+            <li><a href="color-converter.html">Color Converter</a></li>
+            <li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+            <li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+            <li><a href="markdown-editor.html">Markdown Editor</a></li>
+            <li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+            <li><a href="number-base-converter.html">Number Base Converter</a></li>
+            <li><a href="random-number-generator.html">Random Number Generator</a></li>
+            <li><a href="dice-roller.html">Dice Roller</a></li>
+            <li><a href="date-calculator.html">Date Calculator</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+            <li><a href="tip-calculator.html">Tip Calculator</a></li>
+            <li><a href="recipe-scale-calculator.html">Recipe Scale Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+            <li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">Recipe Scale Calculator</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Recipe Scale Calculator</h2>
+      <p>Scale a recipe for more or fewer servings. Enter the servings the recipe makes and the servings you want, paste your ingredients, and copy the adjusted amounts. Everything runs in your browser.</p>
+    </section>
+
+    <section>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="rs-original">Recipe serves</label>
+          <input type="text" id="rs-original" value="4" inputmode="decimal" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="form-group">
+          <label for="rs-desired">I want to serve</label>
+          <input type="text" id="rs-desired" value="6" inputmode="decimal" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="rs-quick" role="group" aria-label="Quick scale">
+        <button type="button" class="rs-quick-btn" data-factor="0.5">1/2x</button>
+        <button type="button" class="rs-quick-btn" data-factor="1">1x</button>
+        <button type="button" class="rs-quick-btn" data-factor="2">2x</button>
+        <button type="button" class="rs-quick-btn" data-factor="3">3x</button>
+      </div>
+
+      <p class="rs-factor" id="rs-factor">Scaling by 1.5x</p>
+      <p class="rs-error" id="rs-error" role="alert" hidden></p>
+
+      <label for="rs-ingredients">Ingredients (one per line)</label>
+      <textarea id="rs-ingredients" rows="10" placeholder="2 cups flour&#10;1/2 tsp salt&#10;2 large eggs" spellcheck="false"></textarea>
+      <p class="rs-hint">Start each line with the amount. Fractions like 1/2 and 1 1/2 work.</p>
+
+      <div class="rs-actions">
+        <button type="button" id="rs-example">Load example</button>
+        <button type="button" id="rs-reset">Reset</button>
+        <button type="button" id="rs-copy" class="btn-primary" disabled>Copy scaled list</button>
+        <span id="rs-copy-feedback" class="rs-feedback" style="display:none">Copied!</span>
+      </div>
+
+      <h3>Scaled ingredients</h3>
+      <div class="rs-output" id="rs-output" aria-label="Scaled ingredients"></div>
+    </section>
+
+    <section class="rs-guide">
+      <h2>How to scale a recipe</h2>
+      <ol>
+        <li>Enter how many servings the recipe makes and how many you want. Use the multiplier buttons to halve, double, or triple it in one click.</li>
+        <li>Paste your ingredients with one item per line, starting each line with the amount.</li>
+        <li>Read the scaled amounts and click Copy scaled list to use them in your notes or shopping list.</li>
+      </ol>
+
+      <h3>What gets scaled</h3>
+      <p>Only the amount at the start of each line is scaled. Ranges such as 2-3 are scaled at both ends. Anything after the amount, and lines that do not start with a number, stay as written. Amounts in parentheses or later in the line are also left unchanged.</p>
+      <p>Scaling ingredients does not scale cooking time, temperature, or pan size. Those usually need separate adjustment, so check food earlier when making a much larger or smaller batch.</p>
+
+      <h3>Common recipe conversions</h3>
+      <div class="rs-table-wrap">
+        <table class="rs-table">
+          <thead>
+            <tr>
+              <th>Original</th>
+              <th>Half</th>
+              <th>Double</th>
+              <th>Triple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1/4</td>
+              <td>1/8</td>
+              <td>1/2</td>
+              <td>3/4</td>
+            </tr>
+            <tr>
+              <td>1/3</td>
+              <td>1/6</td>
+              <td>2/3</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>1/2</td>
+              <td>1/4</td>
+              <td>1</td>
+              <td>1 1/2</td>
+            </tr>
+            <tr>
+              <td>3/4</td>
+              <td>3/8</td>
+              <td>1 1/2</td>
+              <td>2 1/4</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>1/2</td>
+              <td>2</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>1 1/2</td>
+              <td>3/4</td>
+              <td>3</td>
+              <td>4 1/2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Questions</h3>
+      <dl class="rs-faq">
+        <dt>How do I scale a recipe up or down?</dt>
+        <dd>Enter the number of servings the recipe makes and the number you want to serve, then paste the ingredients one per line. The scaled amounts update as you type, and you can click Copy scaled list to paste them elsewhere.</dd>
+        <dt>Does the calculator handle fractions?</dt>
+        <dd>Yes. It reads whole numbers, decimals, fractions such as 1/2, mixed numbers such as 1 1/2, and unicode fraction characters. Results use whole numbers, common fractions, or decimals when no close fraction fits.</dd>
+        <dt>Which parts of an ingredient line are scaled?</dt>
+        <dd>Only the amount at the start of each line, including both ends of a range such as 2-3. The rest of the line, including amounts inside parentheses or later in the text, stays as written. Lines without a leading amount are copied unchanged.</dd>
+        <dt>Should I change cooking time or pan size when scaling a recipe?</dt>
+        <dd>No tool can scale those automatically. Cooking time, temperature, and pan size usually need separate adjustments for a larger or smaller batch. Check food earlier than usual when scaling up and adjust as it cooks.</dd>
+        <dt>Is my recipe saved or uploaded?</dt>
+        <dd>No. The calculator runs entirely in your browser. Ingredients are not uploaded, saved, or sent anywhere, and they are cleared when you reload or close the page.</dd>
+      </dl>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="percentage-calculator.html">Percentage Calculator</a>
+          <span>Double a batch or take a percentage of an ingredient.</span>
+        </li>
+        <li>
+          <a href="unit-converter.html">Unit Converter</a>
+          <span>Convert cups, ounces, grams, and other cooking measurements.</span>
+        </li>
+        <li>
+          <a href="timer.html">Stopwatch &amp; Timer</a>
+          <span>Time cooking steps and baking with a countdown.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/recipe-scale-calculator.js"></script>
+</body>
+</html>
