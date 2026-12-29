@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalWeeks = document.getElementById('total-weeks');
   const totalDays = document.getElementById('total-days');
   const nextBirthday = document.getElementById('next-birthday');
+  const birthWeekday = document.getElementById('birth-weekday');
 
   function formatDateInput(date) {
     const y = date.getFullYear();
@@ -23,6 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function formatDateDisplay(date) {
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     return months[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear();
+  }
+
+  function formatWeekday(date) {
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return days[date.getDay()];
   }
 
   function isLeapYear(y) {
@@ -60,20 +66,19 @@ document.addEventListener('DOMContentLoaded', () => {
     return { years, months, days };
   }
 
-  function nextBirthdayDate(birth, from) {
-    let year = from.getFullYear();
-    let month = birth.getMonth();
-    let day = birth.getDate();
+  function birthdayInYear(month, day, year) {
     if (month === 1 && day === 29 && !isLeapYear(year)) {
-      day = 28;
+      return new Date(year, 1, 28);
     }
-    let bday = new Date(year, month, day);
+    return new Date(year, month, day);
+  }
+
+  function nextBirthdayDate(birth, from) {
+    const month = birth.getMonth();
+    const day = birth.getDate();
+    let bday = birthdayInYear(month, day, from.getFullYear());
     if (bday < from) {
-      year++;
-      if (month === 1 && day === 29 && !isLeapYear(year)) {
-        day = 28;
-      }
-      bday = new Date(year, month, day);
+      bday = birthdayInYear(month, day, from.getFullYear() + 1);
     }
     return bday;
   }
@@ -133,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? 'Today'
       : (daysToNext === 1 ? 'Tomorrow' : 'in ' + daysToNext.toLocaleString() + ' days');
     nextBirthday.textContent = formatDateDisplay(nb) + ' (' + nbText + ')';
+    birthWeekday.textContent = formatWeekday(birth) + ', ' + formatDateDisplay(birth);
 
     resultBlock.style.display = '';
   }

@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Age Calculator - Free Online Age From Date of Birth</title>
-  <meta name="description" content="Calculate your exact age in years, months, and days from your date of birth, plus total days old and your next birthday. Free, private, and browser-based." />
+  <meta name="description" content="Calculate exact age in years, months, and days from a date of birth, plus total days, the weekday you were born, and your next birthday. Free and private." />
   <link rel="canonical" href="https://www.helpful-website.com/html/age-calculator.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Age Calculator - Free Online Age From Date of Birth" />
-  <meta property="og:description" content="Calculate your exact age in years, months, and days from your date of birth, plus total days old and your next birthday. Free, private, and browser-based." />
+  <meta property="og:description" content="Calculate exact age in years, months, and days from a date of birth, plus total days, the weekday you were born, and your next birthday. Free and private." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/age-calculator.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Age Calculator - Free Online Age From Date of Birth" />
-  <meta name="twitter:description" content="Calculate your exact age in years, months, and days from your date of birth, plus total days old and your next birthday. Free, private, and browser-based." />
+  <meta name="twitter:description" content="Calculate exact age in years, months, and days from a date of birth, plus total days, the weekday you were born, and your next birthday. Free and private." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +61,48 @@
       "price": "0",
       "priceCurrency": "USD"
     }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How is age calculated from a date of birth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator counts whole calendar years from the birth date to the age-on date, then whole months, then the remaining days. A person born on March 10, 1990 turns 35 on March 10, 2025, so the day before shows 34 years, 11 months, and 27 days."
+      }
+    },{
+      "@type": "Question",
+      "name": "How do you count age for a February 29 birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The exact age still counts calendar days from February 29. In the next birthday row, a non-leap year shows February 28, and a leap year shows February 29."
+      }
+    },{
+      "@type": "Question",
+      "name": "Why does the Total Months card differ from the age in months?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The main line counts whole calendar months of different lengths. The Total Months card divides the total days by 30.437, the average month length, so it is a quick comparison rather than a calendar count."
+      }
+    },{
+      "@type": "Question",
+      "name": "Can I calculate age on a past or future date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Change the Age On date to any date on or after the birth date to see the age on that day, the totals, and the next birthday from that date. A birth date after the Age On date shows an error."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is the birth date sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All calculations run in your browser, so dates never leave your device."
+      }
+    }]
   }
   </script>
   <!-- Google tag (gtag.js) -->
@@ -133,23 +175,24 @@
       letter-spacing: 0.05em;
       font-size: 0.75rem;
     }
-    #next-birthday-wrap {
+    .birthday-row {
       border: 2px solid var(--onyx);
       padding: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
-    #next-birthday-label {
+    .birthday-row:last-child { margin-bottom: 0; }
+    .birthday-label {
       font-family: Impact, sans-serif;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-size: 0.8rem;
     }
-    #next-birthday {
+    .birthday-value {
       font-size: 0.95rem;
       text-align: right;
     }
@@ -161,6 +204,20 @@
       letter-spacing: 0.05em;
       margin-left: 0.75rem;
     }
+    .age-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .age-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .age-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .age-guide ol { margin: 0 0 1.25rem 1.25rem; }
+    .age-guide li { margin-bottom: 0.35rem; }
+    .age-faq { margin: 0; }
+    .age-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .age-faq dd { margin: 0.2rem 0 0 0; }
   </style>
 <script src="../js/nav.js" defer></script></head>
 <body>
@@ -271,8 +328,8 @@
       </div>
 
       <div class="btn-group">
-        <button id="today-btn">Use Today</button>
-        <button id="copy-btn">Copy Result</button>
+        <button type="button" id="today-btn">Use Today</button>
+        <button type="button" id="copy-btn">Copy Result</button>
         <span id="copy-feedback" style="display:none;">Copied!</span>
       </div>
 
@@ -288,11 +345,42 @@
           <div class="duration-card"><div class="duration-value" id="total-days">0</div><div class="duration-label">Total Days</div></div>
         </div>
 
-        <div id="next-birthday-wrap">
-          <span id="next-birthday-label">Next Birthday</span>
-          <span id="next-birthday"></span>
+        <div id="next-birthday-wrap" class="birthday-row">
+          <span class="birthday-label">Next Birthday</span>
+          <span id="next-birthday" class="birthday-value"></span>
+        </div>
+
+        <div id="birth-weekday-wrap" class="birthday-row">
+          <span class="birthday-label">Born On</span>
+          <span id="birth-weekday" class="birthday-value"></span>
         </div>
       </div>
+    </section>
+
+    <section class="age-guide">
+      <h2>How to calculate age from a date of birth</h2>
+      <ol>
+        <li>Enter a date of birth and the date you want the age on. Age On defaults to today; click Use Today to return to it.</li>
+        <li>Read the main line for the exact age in calendar years, months, and days as of that date.</li>
+        <li>Use the cards for total years, months, weeks, and days, then check Next Birthday and Born On. Copy Result copies the main line.</li>
+      </ol>
+
+      <h3>How age is counted</h3>
+      <p>The calculator counts whole calendar years first, then whole months, then the remaining days, so a birthday lands on an exact number of years. The Total Months and Years cards divide the days between the two dates by average lengths of 30.437 and 365.25 days, which is why they may not match the calendar breakdown. All math uses calendar dates without time zones, so daylight saving changes cannot add or remove a day.</p>
+
+      <h3>Common questions</h3>
+      <dl class="age-faq">
+        <dt>How is age calculated from a date of birth?</dt>
+        <dd>The calculator counts whole calendar years from the birth date to the age-on date, then whole months, then the remaining days. A person born on March 10, 1990 turns 35 on March 10, 2025, so the day before shows 34 years, 11 months, and 27 days.</dd>
+        <dt>How do you count age for a February 29 birthday?</dt>
+        <dd>The exact age still counts calendar days from February 29. In the next birthday row, a non-leap year shows February 28, and a leap year shows February 29.</dd>
+        <dt>Why does the Total Months card differ from the age in months?</dt>
+        <dd>The main line counts whole calendar months of different lengths. The Total Months card divides the total days by 30.437, the average month length, so it is a quick comparison rather than a calendar count.</dd>
+        <dt>Can I calculate age on a past or future date?</dt>
+        <dd>Yes. Change the Age On date to any date on or after the birth date to see the age on that day, the totals, and the next birthday from that date. A birth date after the Age On date shows an error.</dd>
+        <dt>Is the birth date sent to a server?</dt>
+        <dd>No. All calculations run in your browser, so dates never leave your device.</dd>
+      </dl>
     </section>
 
     <section class="related-tools">
