@@ -152,6 +152,29 @@ input[type="file"] {
   cursor: pointer;
 }
 
+.drop-zone {
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+#upload.drop-zone {
+  border: 2px dashed var(--onyx);
+  padding: 1.25rem;
+}
+.drop-zone:hover,
+.drop-zone:focus-within {
+  border-color: var(--blue);
+}
+.drop-zone.drop-active {
+  border-color: var(--blue);
+  border-style: solid;
+  background: rgba(109, 114, 195, 0.12);
+}
+.drop-hint {
+  font-size: 0.9rem;
+  margin: 0.4rem 0 0 0;
+  color: rgba(21, 21, 21, 0.75);
+}
+
 /* ── Range Sliders ── */
 input[type="range"] {
   -webkit-appearance: none;
