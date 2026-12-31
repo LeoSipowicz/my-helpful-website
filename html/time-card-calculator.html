@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <title>Time Card Calculator - Weekly Work Hours and Pay</title>
+  <meta name="description" content="Add up work hours and pay for the week. Enter start and end times, unpaid breaks, and an hourly rate. Handles overnight shifts and overtime. Free and private." />
+  <link rel="canonical" href="https://www.helpful-website.com/html/time-card-calculator.html" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#E6E1C5" />
+  <meta property="og:title" content="Time Card Calculator - Weekly Work Hours and Pay" />
+  <meta property="og:description" content="Add up work hours and pay for the week. Enter start and end times, unpaid breaks, and an hourly rate. Handles overnight shifts and overtime. Free and private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.helpful-website.com/html/time-card-calculator.html" />
+  <meta property="og:site_name" content="A Helpful Website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Time Card Calculator - Weekly Work Hours and Pay" />
+  <meta name="twitter:description" content="Add up work hours and pay for the week. Enter start and end times, unpaid breaks, and an hourly rate. Handles overnight shifts and overtime. Free and private." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://www.helpful-website.com/"
+    },{
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Time Card Calculator",
+      "item": "https://www.helpful-website.com/html/time-card-calculator.html"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Time Card Calculator",
+    "applicationCategory": "UtilityApplication",
+    "description": "A browser-based time card calculator that totals weekly work hours, unpaid breaks, overtime, and estimated gross pay.",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "How do I calculate my weekly work hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter a start and end time and any unpaid break in minutes for each day you worked. The calculator adds the shifts, subtracts breaks, and shows total, regular, and overtime hours for the week."
+      }
+    },{
+      "@type": "Question",
+      "name": "How does the time card calculator handle overtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With overtime turned on, hours over 40 in the week are counted as overtime and paid at the multiplier you enter, 1.5 by default. Regular hours stay at 40. Turn the setting off if your job does not pay weekly overtime."
+      }
+    },{
+      "@type": "Question",
+      "name": "Are unpaid breaks deducted from my hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter the break in minutes for each day and it is subtracted from that day's shift. Leave the break at 0 if you were paid for the break or did not take one."
+      }
+    },{
+      "@type": "Question",
+      "name": "What happens if a shift ends after midnight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An end time earlier than the start time is treated as the next day. A shift from 10:00 PM to 6:00 AM with a 30 minute break counts as 7.5 hours."
+      }
+    },{
+      "@type": "Question",
+      "name": "Is my time card saved or uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs in your browser and clears when you reload or close the page. Your hours, rate, and pay are never uploaded, saved, or sent anywhere."
+      }
+    }]
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NMW91VYPW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4NMW91VYPW');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1928586694916423"
+     crossorigin="anonymous"></script>
+  <style>
+    .tc-error {
+      color: #a5281c;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    .tc-hint {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin: -0.5rem 0 1rem 0;
+    }
+    #tc-multiplier:disabled { opacity: 0.5; cursor: not-allowed; }
+    .tc-head,
+    .tc-row {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr 1fr 1fr 4.5rem;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .tc-head {
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--onyx);
+    }
+    .tc-head span {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .tc-head span:last-child { text-align: right; }
+    .tc-row {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .tc-day {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.9rem;
+    }
+    .tc-row input { margin-bottom: 0; }
+    .tc-inline-label { display: none; }
+    .tc-day-hours {
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    .tc-has-hours { color: var(--blue); }
+    .tc-threshold {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .tc-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .tc-card {
+      border: 2px solid var(--onyx);
+      padding: 0.75rem 0.9rem;
+    }
+    .tc-card-total { border-width: 3px; }
+    .tc-card-label {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+      margin-bottom: 0.2rem;
+    }
+    .tc-card-value {
+      font-family: 'Courier New', monospace;
+      font-size: 1.5rem;
+      font-weight: bold;
+      word-break: break-word;
+    }
+    .tc-card-value.tc-small {
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: normal;
+    }
+    .tc-pay-line {
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+    .tc-pay-note {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-bottom: 0.75rem;
+    }
+    .tc-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .tc-feedback {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+      color: var(--blue);
+    }
+    .tc-guide { border-top: 3px solid var(--onyx); padding-top: 1.25rem; }
+    .tc-guide h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .tc-guide h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    .tc-guide ol { margin: 0 0 0 1.25rem; }
+    .tc-table-wrap { overflow-x: auto; border: 2px solid var(--onyx); margin: 0.75rem 0 0.5rem; }
+    .tc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .tc-table th,
+    .tc-table td {
+      text-align: left;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid rgba(21,21,21,0.15);
+    }
+    .tc-table th {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+    }
+    .tc-table tr:last-child td { border-bottom: none; }
+    .tc-faq { margin: 0; }
+    .tc-faq dt {
+      font-family: Impact, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+    .tc-faq dd { margin: 0.2rem 0 0 0; }
+    @media (max-width: 640px) {
+      .tc-head { display: none; }
+      .tc-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem 0.75rem;
+        padding: 0.85rem 0;
+        align-items: end;
+      }
+      .tc-day { grid-column: 1 / -1; }
+      .tc-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .tc-inline-label {
+        display: block;
+        font-family: Impact, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-size: 0.7rem;
+      }
+      .tc-day-hours { text-align: right; padding-bottom: 0.6rem; }
+    }
+  </style>
+<script src="../js/nav.js" defer></script></head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header>
+    <div class="header-top">
+      <h1><a href="../index.html" class="site-title">A Helpful Website</a></h1>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html" class="nav-item">Home</a></li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Image Tools</button>
+          <ul class="dropdown">
+            <li><a href="image-resizer.html">Image Resizer</a></li>
+            <li><a href="image-converter.html">Image Converter</a></li>
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="color-palette.html">Color Palette</a></li>
+            <li><a href="color-replacer.html">Color Replacer</a></li>
+            <li><a href="image-cropper.html">Image Cropper</a></li>
+            <li><a href="aspect-ratio-calculator.html">Aspect Ratio Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Text Tools</button>
+          <ul class="dropdown">
+            <li><a href="text-case-converter.html">Case Converter</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="text-cleaner.html">Text Cleaner</a></li>
+            <li><a href="text-diff.html">Text Diff</a></li>
+            <li><a href="regex-tester.html">Regex Tester</a></li>
+            <li><a href="lorem-ipsum.html">Lorem Ipsum</a></li>
+            <li><a href="list-randomizer.html">List Randomizer</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle active" aria-expanded="false">Developer Tools</button>
+          <ul class="dropdown">
+            <li><a href="calculator.html">Scientific Calculator</a></li>
+            <li><a href="json-formatter.html">JSON Formatter</a></li>
+            <li><a href="csv-json-converter.html">CSV &amp; JSON Converter</a></li>
+            <li><a href="base64-encoder.html">Base64 Encoder</a></li>
+            <li><a href="url-encoder.html">URL Encoder</a></li>
+            <li><a href="html-entity-encoder.html">HTML Entities</a></li>
+            <li><a href="jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="uuid-generator.html">UUID Generator</a></li>
+            <li><a href="color-converter.html">Color Converter</a></li>
+            <li><a href="color-contrast-checker.html">Color Contrast Checker</a></li>
+            <li><a href="gradient-generator.html">CSS Gradient Generator</a></li>
+            <li><a href="markdown-editor.html">Markdown Editor</a></li>
+            <li><a href="timestamp-converter.html">Timestamp Converter</a></li>
+            <li><a href="number-base-converter.html">Number Base Converter</a></li>
+            <li><a href="random-number-generator.html">Random Number Generator</a></li>
+            <li><a href="dice-roller.html">Dice Roller</a></li>
+            <li><a href="date-calculator.html">Date Calculator</a></li>
+            <li><a href="age-calculator.html">Age Calculator</a></li>
+            <li><a href="qr-code-generator.html">QR Code Generator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="timer.html">Stopwatch &amp; Timer</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="loan-calculator.html">Loan Calculator</a></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+            <li><a href="tip-calculator.html">Tip Calculator</a></li>
+            <li><a href="recipe-scale-calculator.html">Recipe Scale Calculator</a></li>
+            <li><a href="time-card-calculator.html">Time Card Calculator</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-toggle" aria-expanded="false">Security Tools</button>
+          <ul class="dropdown">
+            <li><a href="password-generator.html">Password Generator</a></li>
+            <li><a href="hash-generator.html">Hash Generator</a></li>
+          </ul>
+        </li>
+        <li><a href="../about.html" class="nav-item">About</a></li>
+        <li><a href="../privacy.html" class="nav-item">Privacy</a></li>
+        <li><a href="../contact.html" class="nav-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span>Developer Tools</span></li>
+        <li><span aria-current="page">Time Card Calculator</span></li>
+      </ol>
+    </nav>
+    <section>
+      <h2>Time Card Calculator</h2>
+      <p>Add up your work hours and pay for the week. Enter a start and end time and any unpaid break for each day, then add your hourly rate. The calculator handles overnight shifts and weekly overtime, and everything runs in your browser.</p>
+    </section>
+
+    <section>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tc-rate">Hourly rate ($)</label>
+          <input type="number" id="tc-rate" min="0" step="0.01" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="tc-multiplier">Overtime multiplier</label>
+          <input type="number" id="tc-multiplier" min="1" step="0.05" value="1.5" inputmode="decimal" autocomplete="off" />
+        </div>
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="tc-overtime" checked />
+        Pay overtime after 40 hours per week
+      </label>
+
+      <p class="tc-hint">Leave the rate blank to calculate hours only. A shift that ends before it starts counts past midnight.</p>
+
+      <p class="tc-error" id="tc-error" role="alert" hidden></p>
+
+      <div class="tc-head" aria-hidden="true">
+        <span>Day</span>
+        <span>Start</span>
+        <span>End</span>
+        <span>Break (min)</span>
+        <span>Hours</span>
+      </div>
+
+      <div class="tc-row" data-day="mon">
+        <div class="tc-day">Monday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-mon-start" aria-label="Monday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-mon-end" aria-label="Monday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-mon-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Monday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-mon-hours">0 h</div>
+      </div>
+      <div class="tc-row" data-day="tue">
+        <div class="tc-day">Tuesday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-tue-start" aria-label="Tuesday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-tue-end" aria-label="Tuesday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-tue-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Tuesday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-tue-hours">0 h</div>
+      </div>
+      <div class="tc-row" data-day="wed">
+        <div class="tc-day">Wednesday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-wed-start" aria-label="Wednesday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-wed-end" aria-label="Wednesday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-wed-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Wednesday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-wed-hours">0 h</div>
+      </div>
+      <div class="tc-row" data-day="thu">
+        <div class="tc-day">Thursday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-thu-start" aria-label="Thursday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-thu-end" aria-label="Thursday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-thu-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Thursday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-thu-hours">0 h</div>
+      </div>
+      <div class="tc-row" data-day="fri">
+        <div class="tc-day">Friday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-fri-start" aria-label="Friday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-fri-end" aria-label="Friday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-fri-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Friday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-fri-hours">0 h</div>
+      </div>
+      <div class="tc-row" data-day="sat">
+        <div class="tc-day">Saturday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-sat-start" aria-label="Saturday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-sat-end" aria-label="Saturday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-sat-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Saturday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-sat-hours">0 h</div>
+      </div>
+      <div class="tc-row" data-day="sun">
+        <div class="tc-day">Sunday</div>
+        <div class="tc-field"><span class="tc-inline-label">Start</span><input type="time" id="tc-sun-start" aria-label="Sunday start time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">End</span><input type="time" id="tc-sun-end" aria-label="Sunday end time" /></div>
+        <div class="tc-field"><span class="tc-inline-label">Break (min)</span><input type="number" id="tc-sun-break" value="0" min="0" step="1" inputmode="numeric" aria-label="Sunday unpaid break in minutes" /></div>
+        <div class="tc-day-hours" id="tc-sun-hours">0 h</div>
+      </div>
+
+      <div class="tc-actions">
+        <button type="button" id="tc-example">Load example</button>
+        <button type="button" id="tc-clear">Clear week</button>
+      </div>
+
+      <h3>Weekly summary</h3>
+      <div class="tc-summary" aria-label="Weekly totals">
+        <div class="tc-card tc-card-total">
+          <div class="tc-card-label">Total hours</div>
+          <div class="tc-card-value" id="tc-total-hours">0</div>
+        </div>
+        <div class="tc-card">
+          <div class="tc-card-label">Regular hours</div>
+          <div class="tc-card-value" id="tc-regular-hours">0</div>
+        </div>
+        <div class="tc-card">
+          <div class="tc-card-label">Overtime hours</div>
+          <div class="tc-card-value" id="tc-ot-hours">0</div>
+        </div>
+        <div class="tc-card">
+          <div class="tc-card-label">Estimated pay</div>
+          <div class="tc-card-value tc-small" id="tc-pay">Add rate</div>
+        </div>
+      </div>
+      <p class="tc-pay-line" id="tc-pay-line" hidden></p>
+      <p class="tc-pay-note" id="tc-pay-note">Enter an hourly rate to estimate gross pay.</p>
+
+      <div class="tc-actions">
+        <button type="button" id="tc-copy" class="btn-primary" disabled>Copy summary</button>
+        <span class="tc-feedback" id="tc-copy-feedback" role="status" style="display:none">Copied!</span>
+      </div>
+    </section>
+
+    <section class="tc-guide">
+      <h2>How to add up your work hours</h2>
+      <ol>
+        <li>Enter a start and end time for each day you worked. Add the unpaid break in minutes if you took one.</li>
+        <li>Enter your hourly rate and keep Pay overtime after 40 hours per week on if your job pays weekly overtime.</li>
+        <li>Read your total, regular, and overtime hours and the estimated gross pay, then click Copy summary to keep the breakdown.</li>
+      </ol>
+
+      <h3>Hours, breaks, and overtime</h3>
+      <p>Time is totaled in minutes and shown as decimal hours, so 7 hours and 30 minutes is 7.5 hours. Unpaid breaks are subtracted from each shift. A shift whose end time is earlier than its start time counts as ending the next day, so 10:00 PM to 6:00 AM is an 8 hour overnight shift.</p>
+      <p>Overtime is the time over 40 hours in the week, paid at the multiplier you enter, 1.5 by default. Turn overtime off if your job does not pay weekly overtime. Estimated pay is gross pay before taxes and deductions, and it does not include shift differentials, holiday premiums, or rules that count overtime by the day instead of the week.</p>
+
+      <h3>Minutes to decimal hours</h3>
+      <div class="tc-table-wrap">
+        <table class="tc-table">
+          <thead>
+            <tr>
+              <th>Minutes</th>
+              <th>Decimal hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10</td>
+              <td>0.17</td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>0.25</td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>0.33</td>
+            </tr>
+            <tr>
+              <td>30</td>
+              <td>0.5</td>
+            </tr>
+            <tr>
+              <td>45</td>
+              <td>0.75</td>
+            </tr>
+            <tr>
+              <td>60</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Common questions</h3>
+      <dl class="tc-faq">
+        <dt>How do I calculate my weekly work hours?</dt>
+        <dd>Enter a start and end time and any unpaid break in minutes for each day you worked. The calculator adds the shifts, subtracts breaks, and shows total, regular, and overtime hours for the week.</dd>
+        <dt>How does the time card calculator handle overtime?</dt>
+        <dd>With overtime turned on, hours over 40 in the week are counted as overtime and paid at the multiplier you enter, 1.5 by default. Regular hours stay at 40. Turn the setting off if your job does not pay weekly overtime.</dd>
+        <dt>Are unpaid breaks deducted from my hours?</dt>
+        <dd>Yes. Enter the break in minutes for each day and it is subtracted from that day's shift. Leave the break at 0 if you were paid for the break or did not take one.</dd>
+        <dt>What happens if a shift ends after midnight?</dt>
+        <dd>An end time earlier than the start time is treated as the next day. A shift from 10:00 PM to 6:00 AM with a 30 minute break counts as 7.5 hours.</dd>
+        <dt>Is my time card saved or uploaded?</dt>
+        <dd>No. Everything runs in your browser and clears when you reload or close the page. Your hours, rate, and pay are never uploaded, saved, or sent anywhere.</dd>
+      </dl>
+    </section>
+
+    <section class="related-tools">
+      <h2>Related tools</h2>
+      <ul class="related-list">
+        <li>
+          <a href="date-calculator.html">Date Duration Calculator</a>
+          <span>Count the days in a pay period or between two dates.</span>
+        </li>
+        <li>
+          <a href="time-zone-converter.html">Time Zone Converter</a>
+          <span>Compare shift times across time zones.</span>
+        </li>
+        <li>
+          <a href="timer.html">Stopwatch &amp; Timer</a>
+          <span>Track the hours you work as they pass.</span>
+        </li>
+      </ul>
+      <p class="related-all"><a href="../index.html">Browse all tools</a></p>
+    </section>
+  </main>
+
+    <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <p>&copy; 2026 A Helpful Website. All tools are free and open source.</p>
+  </footer>
+
+  <script src="../js/time-card-calculator.js"></script>
+</body>
+</html>

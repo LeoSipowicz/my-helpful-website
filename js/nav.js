@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'percentage-calculator': 'percent discount tip change increase decrease',
       'tip-calculator': 'tip bill split restaurant gratuity waiter share per person',
       'recipe-scale-calculator': 'recipe scale servings ingredients cooking baking fractions double half portions',
+      'time-card-calculator': 'time card work hours weekly pay hourly rate overtime timesheet shift break overnight gross pay',
       'calculator': 'scientific math arithmetic calculate expression trigonometry trig sin cos tan log ln sqrt power factorial memory radians degrees',
       'timer': 'stopwatch countdown alarm minutes seconds',
       'compound-interest': 'savings investment interest growth',
