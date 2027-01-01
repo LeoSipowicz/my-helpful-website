@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalMonths = Math.max(1, Math.round(years * 12));
     const contribMonths = contribFreq === 'monthly' ? 1 : contribFreq === 'quarterly' ? 3 : 12;
     const block = 12 / k;
-    const monthlyRate = k >= 12 ? Math.pow(1 + rate / k, k / 12) - 1 : 0;
+    const annualRate = rate / 100;
+    const monthlyRate = k >= 12 ? Math.pow(1 + annualRate / k, k / 12) - 1 : 0;
 
     let balance = principal;
     let totalContributions = principal;
@@ -71,8 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
         yearInterest += balance * monthlyRate;
         balance *= 1 + monthlyRate;
       } else if (m % block === 0) {
-        yearInterest += balance * (rate / k);
-        balance *= 1 + rate / k;
+        yearInterest += balance * (annualRate / k);
+        balance *= 1 + annualRate / k;
       }
       if (!atStart && isContribMonth) {
         balance += contrib;
