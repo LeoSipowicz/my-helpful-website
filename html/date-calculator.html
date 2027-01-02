@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.google-analytics.com" />
   <title>Date Duration Calculator - Free Online Days Between Dates</title>
-  <meta name="description" content="Calculate the exact calendar duration between two dates in years, months, and days, plus total days, weeks, months, and years. Free and private." />
+  <meta name="description" content="Calculate the exact calendar duration between two dates in years, months, and days, plus total days, weekdays, weeks, months, and years. Free and private." />
   <link rel="canonical" href="https://www.helpful-website.com/html/date-calculator.html" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#E6E1C5" />
   <meta property="og:title" content="Date Duration Calculator - Free Online Days Between Dates" />
-  <meta property="og:description" content="Calculate the exact calendar duration between two dates in years, months, and days, plus total days, weeks, months, and years. Free and private." />
+  <meta property="og:description" content="Calculate the exact calendar duration between two dates in years, months, and days, plus total days, weekdays, weeks, months, and years. Free and private." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.helpful-website.com/html/date-calculator.html" />
   <meta property="og:site_name" content="A Helpful Website" />
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://www.helpful-website.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Date Duration Calculator - Free Online Days Between Dates" />
-  <meta name="twitter:description" content="Calculate the exact calendar duration between two dates in years, months, and days, plus total days, weeks, months, and years. Free and private." />
+  <meta name="twitter:description" content="Calculate the exact calendar duration between two dates in years, months, and days, plus total days, weekdays, weeks, months, and years. Free and private." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "@type": "SoftwareApplication",
     "name": "Date Duration Calculator",
     "applicationCategory": "DeveloperApplication",
-    "description": "A browser-based tool to calculate the exact duration between two dates in days, weeks, months, and years.",
+    "description": "A browser-based tool to calculate the exact duration between two dates in days, weekdays, weeks, months, and years.",
     "operatingSystem": "All",
     "offers": {
       "@type": "Offer",
@@ -94,6 +94,13 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. It works from calendar dates, so February 29 in a leap year is counted and daylight saving changes do not add or remove a day. Everything runs in your browser and no dates are sent to a server."
+      }
+    },{
+      "@type": "Question",
+      "name": "How are weekdays counted in the date span?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Weekdays card counts Monday through Friday dates in the span and leaves out Saturdays and Sundays. It does not subtract public holidays. With Include end date on, the end date is counted too."
       }
     }]
   }
@@ -294,7 +301,7 @@
     </nav>
     <section>
       <h2>Date Duration Calculator</h2>
-      <p>Pick a start date and an end date to see the exact calendar duration in years, months, and days, plus the total days, weeks, months, and years. Results update as you change the dates. All processing happens in your browser - nothing is sent to any server.</p>
+      <p>Pick a start date and an end date to see the date span in years, months, and days, plus total days, weekdays, weeks, months, and years. Results update as you change the dates. All processing happens in your browser - nothing is sent to any server.</p>
     </section>
 
     <section>
@@ -323,8 +330,8 @@
       </label>
 
       <div class="btn-group">
-        <button id="swap-btn">Swap Dates</button>
-        <button id="clear-btn">Reset</button>
+        <button type="button" id="swap-btn">Swap Dates</button>
+        <button type="button" id="clear-btn">Reset</button>
       </div>
 
       <div id="result-block" style="display:none;">
@@ -332,13 +339,14 @@
 
         <div class="duration-grid">
           <div class="duration-card"><div class="duration-value" id="total-days">0</div><div class="duration-label">Days</div></div>
+          <div class="duration-card"><div class="duration-value" id="total-weekdays">0</div><div class="duration-label">Weekdays</div></div>
           <div class="duration-card"><div class="duration-value" id="total-weeks">0</div><div class="duration-label">Weeks</div></div>
           <div class="duration-card"><div class="duration-value" id="total-months">0</div><div class="duration-label">Months</div></div>
           <div class="duration-card"><div class="duration-value" id="total-years">0</div><div class="duration-label">Years</div></div>
         </div>
 
         <div class="btn-group">
-          <button id="copy-btn">Copy Result</button>
+          <button type="button" id="copy-btn">Copy Result</button>
           <span id="copy-feedback" style="display:none;">Copied!</span>
         </div>
       </div>
@@ -349,7 +357,7 @@
       <ol>
         <li>Choose a start date and an end date. Results appear instantly as you change either field.</li>
         <li>Turn on Include end date if both the first and last day should count, such as counting every day of a vacation.</li>
-        <li>Use Copy Result to keep the breakdown in years, months, and days, or read the total days, weeks, months, and years cards below it.</li>
+        <li>Use Copy Result to copy the full breakdown with totals, or read the total days, weekdays, weeks, months, and years cards below it.</li>
       </ol>
 
       <h3>Counting the end date</h3>
@@ -357,6 +365,9 @@
 
       <h3>Calendar months versus average months</h3>
       <p>The main result counts whole calendar months and years, then the remaining days, so January 31 to March 31 is exactly 2 months. The Total Months and Total Years cards divide total days by average lengths of 30.437 days and 365.25 days, which is better for comparing durations than for contract dates.</p>
+
+      <h3>Weekdays in a date span</h3>
+      <p>The Weekdays card counts Monday through Friday dates and ignores Saturdays and Sundays. From Friday to the following Monday is 3 days and 1 weekday by default; with Include end date on it is 4 days and 2 weekdays. Public holidays are not subtracted, so treat the weekdays count as a workday estimate, not a payroll total.</p>
 
       <h3>Common questions</h3>
       <dl class="date-faq">
@@ -368,6 +379,8 @@
         <dd>The main result counts whole calendar months and years and then the leftover days, so January 31 to March 31 is 2 months. The Total Months and Total Years cards divide the total days by average lengths of 30.437 days and 365.25 days for quick comparison.</dd>
         <dt>Does the date calculator handle leap years and daylight saving time?</dt>
         <dd>Yes. It works from calendar dates, so February 29 in a leap year is counted and daylight saving changes do not add or remove a day. Everything runs in your browser and no dates are sent to a server.</dd>
+        <dt>How are weekdays counted in the date span?</dt>
+        <dd>The Weekdays card counts Monday through Friday dates in the span and leaves out Saturdays and Sundays. It does not subtract public holidays. With Include end date on, the end date is counted too.</dd>
       </dl>
     </section>
 

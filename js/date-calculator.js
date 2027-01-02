@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultBlock = document.getElementById('result-block');
   const resultDisplay = document.getElementById('result-display');
   const totalDays = document.getElementById('total-days');
+  const totalWeekdays = document.getElementById('total-weekdays');
   const totalWeeks = document.getElementById('total-weeks');
   const totalMonths = document.getElementById('total-months');
   const totalYears = document.getElementById('total-years');
@@ -22,7 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function formatDateDisplay(date) {
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return months[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear();
+    const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return weekdays[date.getDay()] + ', ' + months[date.getMonth()] + ' ' + date.getDate() + ', ' + date.getFullYear();
   }
 
   function daysInMonth(year, month) {
@@ -45,6 +47,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const ms = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())
              - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
     return Math.round(ms / 86400000);
+  }
+
+  function countWeekdays(start, endExclusive) {
+    const days = utcDaysBetween(start, endExclusive);
+    if (days <= 0) return 0;
+    const startDay = new Date(Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())).getUTCDay();
+    const fullWeeks = Math.floor(days / 7);
+    let count = fullWeeks * 5;
+    const remainder = days % 7;
+    for (let i = 0; i < remainder; i++) {
+      const day = (startDay + i) % 7;
+      if (day >= 1 && day <= 5) count++;
+    }
+    return count;
   }
 
   function decompose(start, end) {
@@ -115,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       + (inclusive ? ' (end date included)' : '');
 
     totalDays.textContent = dayDiff.toLocaleString();
+    totalWeekdays.textContent = countWeekdays(start, spanEnd).toLocaleString();
     totalWeeks.textContent = (dayDiff / 7).toFixed(1);
     totalMonths.textContent = (dayDiff / 30.436875).toFixed(1);
     totalYears.textContent = (dayDiff / 365.25).toFixed(1);
@@ -164,7 +181,15 @@ document.addEventListener('DOMContentLoaded', () => {
   copyBtn.addEventListener('click', () => {
     const text = resultDisplay.textContent;
     if (!text) return;
-    navigator.clipboard.writeText(text).then(() => {
+    const lines = [
+      text,
+      'Total days: ' + totalDays.textContent,
+      'Weekdays: ' + totalWeekdays.textContent,
+      'Weeks: ' + totalWeeks.textContent,
+      'Months: ' + totalMonths.textContent,
+      'Years: ' + totalYears.textContent
+    ];
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
       copyFeedback.style.display = '';
       setTimeout(() => { copyFeedback.style.display = 'none'; }, 2000);
     }).catch(() => {});
